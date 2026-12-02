@@ -1,0 +1,16 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "D": { "item": "styleoversubstance:denim_fabric" }
+  },
+  "pattern": [
+    " DDD ",
+    " DD  ",
+    "   D ",
+    " D D "
+  ],
+  "result": {
+    "id": "styleoversubstance:ripped_jeans",
+    "count": 1
+  }
+}

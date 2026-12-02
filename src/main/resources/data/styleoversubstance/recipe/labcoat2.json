@@ -1,0 +1,23 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "S": {
+      "item": "styleoversubstance:basic_fabric"
+    },
+    "X": {
+      "item": "createcybernetics:titaniumnugget"
+    }
+  },
+  "pattern": [
+    "     ",
+    " SSS ",
+    "SXSSS",
+    "SSSSS",
+    "SX SS"
+  ],
+  "result": {
+    "id": "styleoversubstance:labcoat1",
+    "count": 1
+  }
+}

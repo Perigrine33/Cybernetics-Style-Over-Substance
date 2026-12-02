@@ -1,0 +1,18 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "S": { "item": "styleoversubstance:synthweave_fabric" }
+  },
+  "pattern": [
+    "LL LL",
+    "SS SS",
+    "SSSSS",
+    "S S S",
+    "S S S"
+  ],
+  "result": {
+    "id": "styleoversubstance:trenchcoat",
+    "count": 1
+  }
+}

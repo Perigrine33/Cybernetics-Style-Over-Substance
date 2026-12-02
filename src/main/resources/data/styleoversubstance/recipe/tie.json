@@ -1,0 +1,20 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "X": {
+      "item": "styleoversubstance:basic fabric"
+    }
+  },
+  "pattern": [
+    " XX  ",
+    " X X ",
+    " XX  ",
+    " XX  ",
+    "  X  "
+  ],
+  "result": {
+    "id": "styleoversubstance:tie",
+    "count": 1
+  }
+}

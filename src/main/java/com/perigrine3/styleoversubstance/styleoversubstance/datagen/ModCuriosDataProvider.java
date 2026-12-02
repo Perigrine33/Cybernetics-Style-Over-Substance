@@ -4,6 +4,7 @@ import com.perigrine3.styleoversubstance.styleoversubstance.Styleoversubstance;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import top.theillusivec4.curios.api.CuriosDataProvider;
 
@@ -17,6 +18,10 @@ public class ModCuriosDataProvider extends CuriosDataProvider {
 
     @Override
     public void generate(HolderLookup.Provider registries, ExistingFileHelper fileHelper) {
+        createEntities("zombies")
+                .addEntities(EntityType.ZOMBIE, EntityType.SKELETON, com.perigrine3.createcybernetics.entity.ModEntities.CYBERZOMBIE.get(), com.perigrine3.createcybernetics.entity.ModEntities.CYBERSKELETON.get())
+                .addSlots("head", "necklace", "back", "body", "pants", "feet");
+
         createEntities("player")
                 .addPlayer()
                 .addSlots(

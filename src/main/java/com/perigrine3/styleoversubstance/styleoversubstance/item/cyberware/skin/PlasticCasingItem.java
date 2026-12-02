@@ -41,7 +41,7 @@ public class PlasticCasingItem extends Item implements ICyberwareItem {
 
     @Override
     public boolean replacesOrgan() {
-        return false;
+        return true;
     }
 
     @Override

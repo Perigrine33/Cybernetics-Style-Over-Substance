@@ -9,10 +9,10 @@ import com.perigrine3.styleoversubstance.styleoversubstance.client.model.attachm
 import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -43,6 +43,24 @@ public final class PlayerAttachmentManager {
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/cap_dye2.png");
 
     private static CapAttachmentModel CAP_MODEL;
+    private static CowboyHatAttachmentModel cowboyHatModel;
+    private static GunslingerHatAttachmentModel gunslingerHatModel;
+
+    private static CowboyHatAttachmentModel cowboyHatModel() {
+        if (cowboyHatModel == null) {
+            cowboyHatModel = new CowboyHatAttachmentModel(
+                    Minecraft.getInstance().getEntityModels().bakeLayer(CowboyHatAttachmentModel.LAYER));
+        }
+        return cowboyHatModel;
+    }
+
+    private static GunslingerHatAttachmentModel gunslingerHatModel() {
+        if (gunslingerHatModel == null) {
+            gunslingerHatModel = new GunslingerHatAttachmentModel(
+                    Minecraft.getInstance().getEntityModels().bakeLayer(GunslingerHatAttachmentModel.LAYER));
+        }
+        return gunslingerHatModel;
+    }
 
     public static CapAttachmentModel capModel() {
         if (CAP_MODEL == null) {
@@ -131,6 +149,29 @@ public final class PlayerAttachmentManager {
     }
 
     // =========================
+    // ONI MASK
+    // =========================
+    public static final ResourceLocation NETRUNNER_HELM_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/netrunner_helm.png");
+
+    public static final ResourceLocation NETRUNNER_HELM_HIGHLIGHT_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/netrunner_helm_highlight.png");
+
+    public static final ResourceLocation NETRUNNER_HELM_DYE2_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/netrunner_helm_dye2.png");
+
+    private static NetrunnerHelmAttachmentModel NETRUNNER_HELM_MODEL;
+
+    public static NetrunnerHelmAttachmentModel netrunnerHelmModel() {
+        if (NETRUNNER_HELM_MODEL == null) {
+            var baked = Minecraft.getInstance().getEntityModels().bakeLayer(NetrunnerHelmAttachmentModel.LAYER);
+            NETRUNNER_HELM_MODEL = new NetrunnerHelmAttachmentModel(baked);
+        }
+
+        return NETRUNNER_HELM_MODEL;
+    }
+
+    // =========================
     // FUNNEL COLLAR
     // =========================
     public static final ResourceLocation FUNNEL_COLLAR_EMTJACKET =
@@ -142,6 +183,15 @@ public final class PlayerAttachmentManager {
     public static final ResourceLocation FUNNEL_COLLAR_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/funnel_collar.png");
 
+    public static final ResourceLocation FUNNEL_COLLAR_TRENCHCOAT =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/funnel_collar_trenchcoat.png");
+
+    public static final ResourceLocation FUNNEL_COLLAR_TRENCHCOAT_DYE1 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/funnel_collar_trenchcoat_dye1.png");
+
+    public static final ResourceLocation FUNNEL_COLLAR_TRENCHCOAT_HIGHLIGHT =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/funnel_collar_trenchcoat_highlight.png");
+
     public static final ResourceLocation FUNNEL_COLLAR_DYE1_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/funnel_collar_dye1.png");
 
@@ -149,8 +199,9 @@ public final class PlayerAttachmentManager {
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/funnel_collar_dye2.png");
 
     private static final List<FunnelCollarSource> FUNNEL_COLLAR_SOURCES = List.of(
-            new FunnelCollarSource(ModItems.EMT_JACKET, "back", FUNNEL_COLLAR_EMTJACKET, FUNNEL_COLLAR_EMTJACKET_HIGHLIGHT),
-            new FunnelCollarSource(ModItems.LEATHER_JACKET1, "back", FUNNEL_COLLAR_TEXTURE, null)
+            new FunnelCollarSource(ModItems.EMT_JACKET, "back", FUNNEL_COLLAR_EMTJACKET, FUNNEL_COLLAR_DYE1_TEXTURE, FUNNEL_COLLAR_EMTJACKET_HIGHLIGHT),
+            new FunnelCollarSource(ModItems.LEATHER_JACKET1, "back", FUNNEL_COLLAR_TEXTURE, FUNNEL_COLLAR_DYE1_TEXTURE, null),
+            new FunnelCollarSource(ModItems.LEATHER_TRENCHCOAT, "back", FUNNEL_COLLAR_TRENCHCOAT, FUNNEL_COLLAR_TRENCHCOAT_DYE1, FUNNEL_COLLAR_TRENCHCOAT_HIGHLIGHT)
     );
 
     private static FunnelCollarAttachmentModel FUNNEL_COLLAR_MODEL;
@@ -172,9 +223,27 @@ public final class PlayerAttachmentManager {
         PlayerAttachmentState state = STATES.computeIfAbsent(player.getUUID(), id -> new PlayerAttachmentState());
         state.clear();
 
+        return addAttachments(player, state);
+    }
+
+    public static PlayerAttachmentState getMobState(LivingEntity mob) {
+        return addAttachments(mob, new PlayerAttachmentState());
+    }
+
+    private static PlayerAttachmentState addAttachments(LivingEntity player, PlayerAttachmentState state) {
         ItemStack cap = StyleClothingApi.getSpecificItem(player, ModItems.CAP.get(), "head");
         if (!cap.isEmpty()) {
             state.add(new CapAttachment(cap));
+        }
+
+        ItemStack cowboyHat = StyleClothingApi.getSpecificItem(player, ModItems.COWBOY_HAT.get(), "head");
+        if (!cowboyHat.isEmpty()) {
+            state.add(new HatAttachment(cowboyHat, cowboyHatModel(), "cowboy_hat"));
+        }
+
+        ItemStack gunslingerHat = StyleClothingApi.getSpecificItem(player, ModItems.GUNSLINGER_HAT.get(), "head");
+        if (!gunslingerHat.isEmpty()) {
+            state.add(new HatAttachment(gunslingerHat, gunslingerHatModel(), "gunslinger_hat"));
         }
 
         ItemStack visor1 = StyleClothingApi.getSpecificItem(player, ModItems.VISOR1.get(), "head");
@@ -192,6 +261,11 @@ public final class PlayerAttachmentManager {
             state.add(new OniMaskAttachment(oniMask));
         }
 
+        ItemStack netrunnerHelm = StyleClothingApi.getSpecificItem(player, ModItems.NETRUNNER_HELM.get(), "head");
+        if (!netrunnerHelm.isEmpty()) {
+            state.add(new NetrunnerHelmAttachment(netrunnerHelm));
+        }
+
         ResolvedFunnelCollarSource funnelCollarSource = findFunnelCollarSource(player);
         if (funnelCollarSource != null) {
             state.add(new FunnelCollarAttachment(funnelCollarSource));
@@ -200,7 +274,7 @@ public final class PlayerAttachmentManager {
         return state;
     }
 
-    private static ResolvedGlassesSource findGlassesSource(AbstractClientPlayer player) {
+    private static ResolvedGlassesSource findGlassesSource(LivingEntity player) {
         for (GlassesSource source : GLASSES_SOURCES) {
             ItemStack stack = StyleClothingApi.getSpecificItem(player, source.item().get(), source.slot());
 
@@ -212,12 +286,12 @@ public final class PlayerAttachmentManager {
         return null;
     }
 
-    private static ResolvedFunnelCollarSource findFunnelCollarSource(AbstractClientPlayer player) {
+    private static ResolvedFunnelCollarSource findFunnelCollarSource(LivingEntity player) {
         for (FunnelCollarSource source : FUNNEL_COLLAR_SOURCES) {
             ItemStack stack = StyleClothingApi.getSpecificItem(player, source.item().get(), source.slot());
 
             if (!stack.isEmpty()) {
-                return new ResolvedFunnelCollarSource(stack.copyWithCount(1), source.undyedPrimaryTexture(), source.undyedSecondaryHighlightTexture());
+                return new ResolvedFunnelCollarSource(stack.copyWithCount(1), source.undyedPrimaryTexture(), source.primaryDyeTexture(), source.undyedSecondaryHighlightTexture());
             }
         }
 
@@ -252,6 +326,14 @@ public final class PlayerAttachmentManager {
     }
 
     public static void applyOniMaskTransform(PoseStack poseStack) {
+        poseStack.translate(0.0F, 0.05F, 0.0F);
+        poseStack.mulPose(Axis.XP.rotationDegrees(0.0F));
+        poseStack.mulPose(Axis.YP.rotationDegrees(0.0F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(0.0F));
+        poseStack.scale(1.0F, 1.0F, 1.0F);
+    }
+
+    public static void applyNetrunnerHelmTransform(PoseStack poseStack) {
         poseStack.translate(0.0F, 0.05F, 0.0F);
         poseStack.mulPose(Axis.XP.rotationDegrees(0.0F));
         poseStack.mulPose(Axis.YP.rotationDegrees(0.0F));
@@ -312,8 +394,39 @@ public final class PlayerAttachmentManager {
         }
 
         @Override
-        public void setupPose(PoseStack poseStack, AbstractClientPlayer player, PlayerModel<AbstractClientPlayer> parentModel, PlayerSkin.Model modelType, float partialTick) {
+        public void setupPose(PoseStack poseStack) {
             applyCapTransform(poseStack);
+        }
+    }
+
+    private record HatAttachment(ItemStack garment, Model hatModel, String textureName) implements PlayerAttachment {
+        @Override
+        public AttachmentAnchor anchor() {
+            return AttachmentAnchor.HEAD;
+        }
+
+        @Override
+        public Model model(PlayerSkin.Model modelType) {
+            return hatModel;
+        }
+
+        @Override
+        public List<AttachmentRenderLayer> renderLayers(PlayerSkin.Model modelType) {
+            List<AttachmentRenderLayer> layers = new ArrayList<>();
+            layers.add(new AttachmentRenderLayer(texture(""), 0xFFFFFFFF));
+
+            if (GarmentData.hasPrimaryColor(garment)) {
+                layers.add(new AttachmentRenderLayer(texture("_dye1"), GarmentData.getPrimaryColor(garment, 0xFFFFFFFF)));
+            }
+            if (GarmentData.hasSecondaryColor(garment)) {
+                layers.add(new AttachmentRenderLayer(texture("_dye2"), GarmentData.getSecondaryColor(garment, 0xFFFFFFFF)));
+            }
+            return layers;
+        }
+
+        private ResourceLocation texture(String suffix) {
+            return ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID,
+                    "textures/entity/attachments/" + textureName + suffix + ".png");
         }
     }
 
@@ -359,7 +472,7 @@ public final class PlayerAttachmentManager {
         }
 
         @Override
-        public void setupPose(PoseStack poseStack, AbstractClientPlayer player, PlayerModel<AbstractClientPlayer> parentModel, PlayerSkin.Model modelType, float partialTick) {
+        public void setupPose(PoseStack poseStack) {
             applyVisor1Transform(poseStack);
         }
     }
@@ -405,7 +518,7 @@ public final class PlayerAttachmentManager {
         }
 
         @Override
-        public void setupPose(PoseStack poseStack, AbstractClientPlayer player, PlayerModel<AbstractClientPlayer> parentModel, PlayerSkin.Model modelType, float partialTick) {
+        public void setupPose(PoseStack poseStack) {
             applyGlassesTransform(poseStack);
         }
     }
@@ -452,19 +565,65 @@ public final class PlayerAttachmentManager {
         }
 
         @Override
-        public void setupPose(PoseStack poseStack, AbstractClientPlayer player, PlayerModel<AbstractClientPlayer> parentModel, PlayerSkin.Model modelType, float partialTick) {
+        public void setupPose(PoseStack poseStack) {
             applyOniMaskTransform(poseStack);
+        }
+    }
+
+    private static final class NetrunnerHelmAttachment implements PlayerAttachment {
+        private final ItemStack garment;
+
+        private NetrunnerHelmAttachment(ItemStack garment) {
+            this.garment = garment.copyWithCount(1);
+        }
+
+        @Override
+        public AttachmentAnchor anchor() {
+            return AttachmentAnchor.HEAD;
+        }
+
+        @Override
+        public Model model(PlayerSkin.Model modelType) {
+            return netrunnerHelmModel();
+        }
+
+        @Override
+        public List<AttachmentRenderLayer> renderLayers(PlayerSkin.Model modelType) {
+            List<AttachmentRenderLayer> layers = new ArrayList<>();
+
+            layers.add(new AttachmentRenderLayer(NETRUNNER_HELM_TEXTURE, 0xFFFFFFFF));
+
+            if (GarmentData.hasSecondaryColor(garment)) {
+                int secondaryColor = GarmentData.getSecondaryColor(garment, 0xFFFFFFFF);
+                layers.add(new AttachmentRenderLayer(NETRUNNER_HELM_DYE2_TEXTURE, secondaryColor, AttachmentRenderLayer.RenderMode.EMISSIVE));
+            } else {
+                layers.add(new AttachmentRenderLayer(NETRUNNER_HELM_HIGHLIGHT_TEXTURE, 0xFFFFFFFF, AttachmentRenderLayer.RenderMode.EMISSIVE));
+            }
+
+            return layers;
+        }
+
+        @Override
+        public boolean thirdPersonOnly() {
+            return false;
+        }
+
+        @Override
+        public void setupPose(PoseStack poseStack) {
+            applyNetrunnerHelmTransform(poseStack);
         }
     }
 
     private static final class FunnelCollarAttachment implements PlayerAttachment {
         private final ItemStack garment;
         private final ResourceLocation undyedPrimaryTexture;
+        private final ResourceLocation primaryDyeTexture;
         private final @Nullable ResourceLocation undyedSecondaryHighlightTexture;
 
         private FunnelCollarAttachment(ResolvedFunnelCollarSource source) {
             this.garment = source.garment();
             this.undyedPrimaryTexture = source.undyedPrimaryTexture();
+            this.primaryDyeTexture = source.primaryDyeTexture();
             this.undyedSecondaryHighlightTexture = source.undyedSecondaryHighlightTexture();
         }
 
@@ -488,7 +647,7 @@ public final class PlayerAttachmentManager {
 
             if (hasPrimaryColor) {
                 int primaryColor = GarmentData.getPrimaryColor(garment, 0xFFFFFFFF);
-                layers.add(new AttachmentRenderLayer(FUNNEL_COLLAR_DYE1_TEXTURE, primaryColor));
+                layers.add(new AttachmentRenderLayer(primaryDyeTexture, primaryColor));
             }
 
             if (hasSecondaryColor) {
@@ -507,13 +666,13 @@ public final class PlayerAttachmentManager {
         }
 
         @Override
-        public void setupPose(PoseStack poseStack, AbstractClientPlayer player, PlayerModel<AbstractClientPlayer> parentModel, PlayerSkin.Model modelType, float partialTick) {
+        public void setupPose(PoseStack poseStack) {
             applyFunnelCollarTransform(poseStack);
         }
     }
 
     private record GlassesSource(Supplier<? extends Item> item, String slot, ResourceLocation texture, @Nullable ResourceLocation dye1Texture) {}
     private record ResolvedGlassesSource(ItemStack garment, ResourceLocation texture, @Nullable ResourceLocation dye1Texture) {}
-    private record FunnelCollarSource(Supplier<? extends Item> item, String slot, ResourceLocation undyedPrimaryTexture, @Nullable ResourceLocation undyedSecondaryHighlightTexture) {}
-    private record ResolvedFunnelCollarSource(ItemStack garment, ResourceLocation undyedPrimaryTexture, @Nullable ResourceLocation undyedSecondaryHighlightTexture) {}
+    private record FunnelCollarSource(Supplier<? extends Item> item, String slot, ResourceLocation undyedPrimaryTexture, ResourceLocation primaryDyeTexture, @Nullable ResourceLocation undyedSecondaryHighlightTexture) {}
+    private record ResolvedFunnelCollarSource(ItemStack garment, ResourceLocation undyedPrimaryTexture, ResourceLocation primaryDyeTexture, @Nullable ResourceLocation undyedSecondaryHighlightTexture) {}
 }

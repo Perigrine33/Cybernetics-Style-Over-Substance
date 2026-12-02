@@ -6,6 +6,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
 
+import static com.perigrine3.createcybernetics.item.ModItems.BRAINUPGRADES_RAMDECK;
+
 public final class GarmentModules {
     public static final int BATTERY_CAPACITY = 2500;
     public static final double ARMOR_PER_PLATE = 2.0;
@@ -18,7 +20,7 @@ public final class GarmentModules {
     public static boolean isModule(ItemStack stack) {
         return stack.is(ModItems.MODULE_LEDS.get()) || stack.is(ModItems.MODULE_BATTERY.get())
                 || stack.is(ModItems.MODULE_ARMOREDPLATING.get()) || stack.is(ModItems.MODULE_FIREPROOFGEL.get())
-                || stack.is(ModItems.MODULE_FARADAYTHREADING.get());
+                || stack.is(ModItems.MODULE_FARADAYTHREADING.get()) || stack.is(BRAINUPGRADES_RAMDECK.get());
     }
 
     public static int countInstalled(ItemStack garment, Item module) {
@@ -31,7 +33,6 @@ public final class GarmentModules {
     }
 
     public static int countWorn(LivingEntity entity, Item module, String slotIdentifier) {
-        // Query the actual wearer's functional inventory, never a visual proxy or cosmetic slots.
         return CuriosApi.getCuriosInventory(entity).map(handler -> handler.findCurios(GarmentData::isGarment)
                 .stream().filter(result -> !result.slotContext().cosmetic())
                 .filter(result -> slotIdentifier == null || slotIdentifier.equals(result.slotContext().identifier()))

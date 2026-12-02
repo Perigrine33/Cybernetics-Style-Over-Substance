@@ -1,5 +1,6 @@
 package com.perigrine3.styleoversubstance.styleoversubstance.client.skin;
 
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
@@ -288,6 +289,10 @@ public class SkinModifier {
 
     public ResourceLocation getTexture(PlayerSkin.Model modelType) {
         return modelType == PlayerSkin.Model.SLIM ? slimTexture : wideTexture;
+    }
+
+    RenderType getRenderType(ResourceLocation texture) {
+        return RenderType.entityTranslucent(texture);
     }
 
     public int getColor() {

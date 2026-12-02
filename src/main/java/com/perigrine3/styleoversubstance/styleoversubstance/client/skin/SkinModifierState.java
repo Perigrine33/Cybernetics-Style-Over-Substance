@@ -8,6 +8,58 @@ public class SkinModifierState {
     private final List<SkinModifier> modifiers = new ArrayList<>();
     private final List<SkinHighlight> highlights = new ArrayList<>();
 
+    private final List<SkinModifier> pantsModifiers = new ArrayList<>();
+    private final List<SkinModifier> pantsCoveringModifiers = new ArrayList<>();
+    private final List<SkinHighlight> jacketHighlights = new ArrayList<>();
+
+    private final List<SkinModifier> jacketModifiers = new ArrayList<>();
+    private final List<SkinModifier> necklaceModifiers = new ArrayList<>();
+
+    void addJacketModifier(SkinModifier modifier) {
+        addPantsCoveringModifier(modifier);
+        jacketModifiers.add(modifier);
+    }
+
+    void addNecklaceModifier(SkinModifier modifier) {
+        addModifier(modifier);
+        necklaceModifiers.add(modifier);
+    }
+
+    List<SkinModifier> getJacketModifiers() {
+        return jacketModifiers;
+    }
+
+    boolean isNecklaceModifier(SkinModifier modifier) {
+        return necklaceModifiers.contains(modifier);
+    }
+
+    void addPantsModifier(SkinModifier modifier) {
+        addModifier(modifier);
+        pantsModifiers.add(modifier);
+    }
+
+    void addPantsCoveringModifier(SkinModifier modifier) {
+        addModifier(modifier);
+        pantsCoveringModifiers.add(modifier);
+    }
+
+    void addJacketHighlight(SkinHighlight highlight) {
+        addHighlight(highlight);
+        jacketHighlights.add(highlight);
+    }
+
+    boolean isPantsModifier(SkinModifier modifier) {
+        return pantsModifiers.contains(modifier);
+    }
+
+    List<SkinModifier> getPantsCoveringModifiers() {
+        return pantsCoveringModifiers;
+    }
+
+    List<SkinHighlight> getJacketHighlights() {
+        return jacketHighlights;
+    }
+
     public void addModifier(SkinModifier modifier) {
         if (modifier != null) {
             modifiers.add(modifier);
@@ -16,12 +68,20 @@ public class SkinModifierState {
 
     public boolean removeModifier(SkinModifier modifier) {
         if (modifier == null) return false;
+        pantsModifiers.remove(modifier);
+        jacketModifiers.remove(modifier);
+        necklaceModifiers.remove(modifier);
+        pantsCoveringModifiers.remove(modifier);
         return modifiers.remove(modifier);
     }
 
     public void clearModifiers() {
         modifiers.clear();
-        highlights.clear();
+        pantsModifiers.clear();
+        jacketModifiers.clear();
+        necklaceModifiers.clear();
+        pantsCoveringModifiers.clear();
+        clearHighlights();
     }
 
     public boolean hasModifiers() {
@@ -55,6 +115,7 @@ public class SkinModifierState {
 
     public void clearHighlights() {
         highlights.clear();
+        jacketHighlights.clear();
     }
 
     public boolean hasHighlights() {

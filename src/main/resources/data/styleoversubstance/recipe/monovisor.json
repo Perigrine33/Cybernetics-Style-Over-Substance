@@ -1,0 +1,27 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+      "P": {
+        "item": "createcybernetics:component_plating"
+      },
+      "S": {
+        "item": "createcybernetics:component_storage"
+      },
+      "G": {
+        "tag": "c:glass_panes"
+      }
+    },
+
+    "pattern": [
+      "     ",
+      " PPP ",
+      "PGGGP",
+      " PPPS",
+      "     "
+    ],
+  "result": {
+    "id": "styleoversubstance:monovisor",
+    "count": 1
+  }
+}

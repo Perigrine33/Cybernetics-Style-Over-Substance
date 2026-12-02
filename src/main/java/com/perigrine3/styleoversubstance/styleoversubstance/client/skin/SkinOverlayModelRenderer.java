@@ -3,14 +3,13 @@ package com.perigrine3.styleoversubstance.styleoversubstance.client.skin;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.PlayerModel;
-import net.minecraft.client.player.AbstractClientPlayer;
 
 public final class SkinOverlayModelRenderer {
 
     private SkinOverlayModelRenderer() {}
 
     public static void renderModifier(
-            PlayerModel<AbstractClientPlayer> model,
+            PlayerModel<?> model,
             SkinModifier modifier,
             PoseStack poseStack,
             VertexConsumer vc,
@@ -82,7 +81,7 @@ public final class SkinOverlayModelRenderer {
     }
 
     public static void renderFirstPersonArmModifier(
-            PlayerModel<AbstractClientPlayer> model,
+            PlayerModel<?> model,
             SkinModifier modifier,
             boolean rightArm,
             PoseStack poseStack,

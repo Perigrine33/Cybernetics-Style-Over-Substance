@@ -1,0 +1,29 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "Z": {
+      "item": "styleoversubstance:module_leds"
+    },
+    "P": {
+      "item": "createcybernetics:plastic_sheet"
+    },
+    "L": {
+      "item": "styleoversubstance:synthweave_fabric"
+    },
+    "S": {
+      "item": "styleoversubstance:basic_fabric"
+    }
+  },
+  "pattern": [
+    "LZZZL",
+    " PPP ",
+    "PLSLP",
+    "LLLLL",
+    "SS SS"
+  ],
+  "result": {
+    "id": "styleoversubstance:emt_jacket",
+    "count": 1
+  }
+}

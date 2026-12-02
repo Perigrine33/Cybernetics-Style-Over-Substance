@@ -23,18 +23,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
 
 //SHAPED RECIPES
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.GARMENT_TABLE.get(), 4)
-                .pattern(" F ")
-                .pattern("FEF")
-                .pattern("SF ")
-                .define('E', com.perigrine3.createcybernetics.block.ModBlocks.ENGINEERING_TABLE.get())
-                .define('F', ModItems.BASIC_FABRIC)
-                .define('S', Items.SHEARS)
-                .unlockedBy("has_fabric", has(ModItems.BASIC_FABRIC))
-                .save(recipeOutput);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BASIC_FABRIC.get(), 4)
                 .pattern("STT")
                 .define('T', Items.WHITE_WOOL)
+                .define('S', Items.STICK)
+                .unlockedBy("has_whitewool", has(Items.WHITE_WOOL))
+                .save(recipeOutput);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.DENIM_FABRIC.get(), 4)
+                .pattern("STX")
+                .define('T', ModItems.BASIC_FABRIC.get())
+                .define('X', Items.STRING)
                 .define('S', Items.STICK)
                 .unlockedBy("has_whitewool", has(Items.WHITE_WOOL))
                 .save(recipeOutput);

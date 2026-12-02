@@ -1,0 +1,16 @@
+{
+  "entities": [
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "createcybernetics:cyberzombie",
+    "createcybernetics:cyberskeleton"
+  ],
+  "slots": [
+    "head",
+    "necklace",
+    "back",
+    "body",
+    "pants",
+    "feet"
+  ]
+}

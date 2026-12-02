@@ -1,0 +1,18 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "B": { "item": "styleoversubstance:basic_fabric" },
+    "S": { "item": "styleoversubstance:synthweave_fabric" }
+  },
+  "pattern": [
+    "B S B",
+    "BSSSB",
+    " SSS ",
+    " S S ",
+    " B B "
+  ],
+  "result": {
+    "id": "styleoversubstance:jumpsuit",
+    "count": 1
+  }
+}

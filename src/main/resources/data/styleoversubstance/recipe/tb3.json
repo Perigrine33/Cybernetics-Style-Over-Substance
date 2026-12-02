@@ -1,0 +1,26 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "S": {
+      "item": "createcybernetics:plastic_sheet"
+    },
+    "G": {
+      "tag": "minecraft:glass_blocks"
+    },
+    "X": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "     ",
+    " XXX ",
+    "SXXXS",
+    "XGGGX",
+    " XXX "
+  ],
+  "result": {
+    "id": "styleoversubstance:tb3",
+    "count": 1
+  }
+}

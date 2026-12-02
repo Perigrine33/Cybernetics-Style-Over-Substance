@@ -1,0 +1,23 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "F": {
+      "item": "styleoversubstance:basic_fabric"
+    },
+    "L": {
+      "item": "styleoversubstance:leather_fabric"
+    }
+  },
+  "pattern": [
+    " L L ",
+    " FLF ",
+    "LLLLL",
+    "     ",
+    "     "
+  ],
+  "result": {
+    "id": "styleoversubstance:cowboy_hat",
+    "count": 1
+  }
+}

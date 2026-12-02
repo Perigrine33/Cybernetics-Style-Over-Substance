@@ -1,0 +1,14 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "B": { "item": "styleoversubstance:basic_fabric" }
+  },
+  "pattern": [
+    " BBB ",
+    " B B ",
+    " B   ",
+    "     ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:scarf", "count": 1 }
+}

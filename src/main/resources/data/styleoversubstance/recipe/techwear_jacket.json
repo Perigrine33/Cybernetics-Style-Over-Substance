@@ -1,0 +1,17 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "S": { "item": "styleoversubstance:synthweave_fabric" }
+  },
+  "pattern": [
+    "S S S",
+    "SL LS",
+    "SSSSS",
+    " SLS "
+  ],
+  "result": {
+    "id": "styleoversubstance:techwear_jacket",
+    "count": 1
+  }
+}

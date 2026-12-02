@@ -1,0 +1,29 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "L": {
+      "item": "styleoversubstance:module_leds"
+    },
+    "S": {
+      "item": "styleoversubstance:synthweave_fabric"
+    },
+    "Z": {
+      "item": "styleoversubstance:leather_fabric"
+    },
+    "X": {
+      "item": "createcybernetics:titaniumnugget"
+    }
+  },
+  "pattern": [
+    "XL LX",
+    " ZSZ ",
+    " SSS ",
+    " S S ",
+    "XZ ZX"
+  ],
+  "result": {
+    "id": "styleoversubstance:netrunning_unitard",
+    "count": 1
+  }
+}

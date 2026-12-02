@@ -125,11 +125,11 @@ dependencies {
     compileOnly "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1:api"
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
 
-    //implementation "curse.maven:cybernetics-1430192:8536560"
-    implementation "com.perigrine3.createcybernetics:createcybernetics:${cybernetics_version}"
+    implementation "curse.maven:cybernetics-1430192:9701739"
+    //implementation "com.perigrine3.createcybernetics:createcybernetics:${cybernetics_version}"
 
 //SOFT DEPENDENCIES
-    implementation "curse.maven:cybernetics-cyberchems-1520237:8435925"
+    implementation "curse.maven:cybernetics-cyberchems-1520237:9530862"
 
     implementation "curse.maven:jei-238222:8527020"
 }

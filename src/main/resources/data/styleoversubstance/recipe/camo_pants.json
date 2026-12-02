@@ -1,0 +1,23 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "L": {
+      "item": "styleoversubstance:leather_fabric"
+    },
+    "S": {
+      "item": "styleoversubstance:synthweave_fabric"
+    }
+  },
+  "pattern": [
+    "     ",
+    " LSL ",
+    " S S ",
+    " L L ",
+    " S S "
+  ],
+  "result": {
+    "id": "styleoversubstance:camo_pants",
+    "count": 1
+  }
+}

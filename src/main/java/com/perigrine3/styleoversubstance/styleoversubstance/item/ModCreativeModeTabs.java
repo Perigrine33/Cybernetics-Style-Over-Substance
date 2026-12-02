@@ -22,6 +22,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.GARMENT_TABLE);
 
                         output.accept(ModItems.BASIC_FABRIC);
+                        output.accept(ModItems.DENIM_FABRIC);
                         output.accept(ModItems.LEATHER_FABRIC);
                         output.accept(ModItems.SYNTHWEAVE_FABRIC);
 
@@ -36,7 +37,7 @@ public class ModCreativeModeTabs {
 
 
     public static final Supplier<CreativeModeTab> STYLE_OVER_SUBSTANCE_TAB = CREATIVE_MODE_TAB.register("style_over_substance_tab",
-            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.SYNTHWEAVE_FABRIC.get()))
+            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.LEATHER_JACKET1.get()))
                     .title(Component.translatable("creativetab.styleoversubstance.style_over_substance_tab"))
                     .displayItems((itemDisplayParameters, output) -> {
                 //HEAD
@@ -51,6 +52,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.MAXTAC_HELMET);
                         output.accept(ModItems.TRAUMA_TEAM_HELMET);
                         output.accept(ModItems.ONI_MASK);
+                        output.accept(ModItems.NETRUNNER_HELM);
+                        output.accept(ModItems.COWBOY_HAT);
+                        output.accept(ModItems.GUNSLINGER_HAT);
                 //BACK
                         output.accept(ModItems.LEATHER_JACKET1);
                         output.accept(ModItems.EMT_JACKET);
@@ -58,16 +62,37 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.LABCOAT1);
                         output.accept(ModItems.LABCOAT2);
                         output.accept(ModItems.BAGGY_SWEATSHIRT);
+                        output.accept(ModItems.DENIM_JACKET);
+                        output.accept(ModItems.SUIT_JACKET);
+                        output.accept(ModItems.BOMBER_JACKET);
+                        output.accept(ModItems.TRENCHCOAT);
+                        output.accept(ModItems.LEATHER_TRENCHCOAT);
+                        output.accept(ModItems.TECHWEAR_JACKET);
                 //BODY
                         output.accept(ModItems.NETRUNNING_BODYSUIT);
                         output.accept(ModItems.NETRUNNING_UNITARD);
                         output.accept(ModItems.MAXTAC_BODYSUIT);
                         output.accept(ModItems.TRAUMA_TEAM_PADDED_ARMOR);
+                        output.accept(ModItems.DRESS_SHIRT);
+                        output.accept(ModItems.JUMPSUIT);
+                        output.accept(ModItems.TANK_TOP);
                 //NECKLACE
                         output.accept(ModItems.MESSY_TIE);
                         output.accept(ModItems.TIE);
+                        output.accept(ModItems.SCARF);
+                        output.accept(ModItems.GOLD_CHAIN);
                 //PANTS
                         output.accept(ModItems.CAMO_PANTS);
+                        output.accept(ModItems.SUIT_TROUSERS);
+                        output.accept(ModItems.JEANS);
+                        output.accept(ModItems.RIPPED_JEANS);
+                        output.accept(ModItems.TECHWEAR_PANTS);
+                //FEET
+                        output.accept(ModItems.SNEAKERS);
+                        output.accept(ModItems.HIGH_TOP_SNEAKERS);
+                        output.accept(ModItems.COMBAT_BOOTS);
+                        output.accept(ModItems.LEATHER_COMBAT_BOOTS);
+                        output.accept(ModItems.LEATHER_HEELED_BOOTS);
 
 
                     }).build());

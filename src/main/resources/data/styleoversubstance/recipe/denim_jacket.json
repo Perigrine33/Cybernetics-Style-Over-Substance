@@ -1,0 +1,21 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "D": {
+      "item": "styleoversubstance:denim_fabric"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    " DDD ",
+    "DIDDD",
+    "DDDDD",
+    " I D "
+  ],
+  "result": {
+    "id": "styleoversubstance:denim_jacket",
+    "count": 1
+  }
+}

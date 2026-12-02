@@ -1,0 +1,23 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "S": {
+      "item": "createcybernetics:plastic_sheet"
+    },
+    "G": {
+      "item": "minecraft:tinted_glass"
+    }
+  },
+  "pattern": [
+    "     ",
+    "S   S",
+    "S   S",
+    "GGSGG",
+    "GG GG"
+  ],
+  "result": {
+    "id": "styleoversubstance:glasses2",
+    "count": 1
+  }
+}

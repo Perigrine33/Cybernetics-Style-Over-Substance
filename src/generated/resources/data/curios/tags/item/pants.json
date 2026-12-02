@@ -1,5 +1,9 @@
 {
   "values": [
-    "styleoversubstance:camo_pants"
+    "styleoversubstance:camo_pants",
+    "styleoversubstance:suit_trousers",
+    "styleoversubstance:jeans",
+    "styleoversubstance:ripped_jeans",
+    "styleoversubstance:techwear_pants"
   ]
 }

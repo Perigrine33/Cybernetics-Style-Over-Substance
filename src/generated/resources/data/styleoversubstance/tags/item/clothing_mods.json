@@ -4,6 +4,7 @@
     "styleoversubstance:module_battery",
     "styleoversubstance:module_armoredplating",
     "styleoversubstance:module_fireproofgel",
-    "styleoversubstance:module_faradaythreading"
+    "styleoversubstance:module_faradaythreading",
+    "createcybernetics:brainupgrades_ramdeck"
   ]
 }

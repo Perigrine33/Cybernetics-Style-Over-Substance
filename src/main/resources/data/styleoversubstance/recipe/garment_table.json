@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:loom"
+    },
+    "B": {
+      "item": "createcybernetics:component_ssd"
+    },
+    "W": {
+      "item": "createcybernetics:component_wiring"
+    },
+    "T": {
+      "item": "createcybernetics:titaniumingot"
+    },
+    "S": {
+      "item": "minecraft:shears"
+    }
+  },
+  "pattern": [
+    "SBW",
+    "TLT",
+    "WBW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "styleoversubstance:garment_table"
+  }
+}

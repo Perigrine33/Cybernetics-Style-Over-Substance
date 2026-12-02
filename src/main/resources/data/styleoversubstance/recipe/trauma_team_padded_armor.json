@@ -1,0 +1,26 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "S": {
+      "item": "createcybernetics:plastic_sheet"
+    },
+    "F": {
+      "item": "styleoversubstance:synthweave_fabric"
+    },
+    "I": {
+      "item": "createcybernetics:titaniumingot"
+    }
+  },
+  "pattern": [
+    "     ",
+    "SISIS",
+    "FSISF",
+    "SF FS",
+    "IF FI"
+  ],
+  "result": {
+    "id": "styleoversubstance:trauma_team_padded_armor",
+    "count": 1
+  }
+}

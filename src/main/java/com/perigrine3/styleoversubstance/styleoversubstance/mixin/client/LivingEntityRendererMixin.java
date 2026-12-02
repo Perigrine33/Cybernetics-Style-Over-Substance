@@ -1,6 +1,8 @@
 package com.perigrine3.styleoversubstance.styleoversubstance.mixin.client;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.ChemSkinTint;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.SkinModifier;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.SkinModifierManager;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.SkinModifierState;
@@ -16,12 +18,20 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.EnumSet;
 
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T>> {
+
+    @ModifyArg(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V"), index = 4)
+    private int styleoversubstance$tintBaseSkin(int color, @Local(argsOnly = true) LivingEntity entity) {
+        return (Object) this instanceof PlayerRenderer && entity instanceof AbstractClientPlayer player
+                ? ChemSkinTint.apply(player, color) : color;
+    }
 
     @Shadow
     protected M model;

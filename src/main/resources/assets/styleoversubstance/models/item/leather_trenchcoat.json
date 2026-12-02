@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/leather_trenchcoat",
+    "layer1": "styleoversubstance:item/leather_trenchcoat_dye"
+  }
+}

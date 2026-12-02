@@ -10,7 +10,15 @@
     "OutgoingQuickhackMixin"
   ],
   "client": [
-    "client.LivingEntityRendererMixin"
+    "client.CyberneticsFirstPersonHighlightMixin",
+    "client.CyberneticsFirstPersonSkinMixin",
+    "client.CyberneticsSkinHighlightLayerMixin",
+    "client.CyberneticsSkinLayerMixin",
+    "client.CyberneticsSkinModifierManagerMixin",
+    "client.CyberspaceColorConfigScreenMixin",
+    "client.LivingEntityRendererMixin",
+    "client.ItemInHandRendererMixin",
+    "client.PlayerRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

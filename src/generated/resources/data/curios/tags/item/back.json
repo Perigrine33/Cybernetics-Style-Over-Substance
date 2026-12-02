@@ -5,6 +5,12 @@
     "styleoversubstance:high_cropped_leather_jacket",
     "styleoversubstance:labcoat1",
     "styleoversubstance:labcoat2",
-    "styleoversubstance:baggy_sweatshirt"
+    "styleoversubstance:baggy_sweatshirt",
+    "styleoversubstance:denim_jacket",
+    "styleoversubstance:suit_jacket",
+    "styleoversubstance:bomber_jacket",
+    "styleoversubstance:trenchcoat",
+    "styleoversubstance:leather_trenchcoat",
+    "styleoversubstance:techwear_jacket"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/tanktop",
+    "layer1": "styleoversubstance:item/tanktop_dye"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "values": [
+    "styleoversubstance:balaclava",
+    "styleoversubstance:cap",
+    "styleoversubstance:visor1",
+    "styleoversubstance:monovisor",
+    "styleoversubstance:maxtac_helmet",
+    "styleoversubstance:oni_mask",
+    "styleoversubstance:netrunner_helm",
+    "styleoversubstance:cowboy_hat",
+    "styleoversubstance:gunslinger_hat",
+    "styleoversubstance:leather_jacket1",
+    "styleoversubstance:emt_jacket",
+    "styleoversubstance:high_cropped_leather_jacket",
+    "styleoversubstance:labcoat1",
+    "styleoversubstance:baggy_sweatshirt",
+    "styleoversubstance:suit_jacket",
+    "styleoversubstance:bomber_jacket",
+    "styleoversubstance:trenchcoat",
+    "styleoversubstance:techwear_jacket",
+    "styleoversubstance:netrunning_bodysuit",
+    "styleoversubstance:netrunning_unitard",
+    "styleoversubstance:trauma_team_padded_armor",
+    "styleoversubstance:dress_shirt",
+    "styleoversubstance:jumpsuit",
+    "styleoversubstance:camo_pants",
+    "styleoversubstance:techwear_pants",
+    "styleoversubstance:sneakers",
+    "styleoversubstance:high_top_sneakers",
+    "styleoversubstance:combat_boots"
+  ]
+}

@@ -38,10 +38,10 @@ public class GarmentTableRecipe implements Recipe<GarmentTableRecipeInput> {
 
         this.acceptMirrored = acceptMirrored;
         this.key = Map.copyOf(key);
-        this.pattern = List.copyOf(pattern);
+        this.pattern = trimEmptyBorders(pattern);
         this.result = result.copy();
-        this.width = pattern.getFirst().length();
-        this.height = pattern.size();
+        this.width = this.pattern.getFirst().length();
+        this.height = this.pattern.size();
         this.ingredients = compileIngredients(this.key, this.pattern, width, height);
     }
 
@@ -98,6 +98,10 @@ public class GarmentTableRecipe implements Recipe<GarmentTableRecipeInput> {
             }
         }
 
+        if (usedSymbols.isEmpty()) {
+            throw new IllegalArgumentException("Garment Table recipe pattern must contain an ingredient");
+        }
+
         for (String symbolKey : key.keySet()) {
             if (symbolKey.length() != 1) {
                 throw new IllegalArgumentException("Garment Table recipe keys must contain exactly one character");
@@ -111,6 +115,29 @@ public class GarmentTableRecipe implements Recipe<GarmentTableRecipeInput> {
                 throw new IllegalArgumentException("Garment Table recipe defines unused symbol '" + symbolKey + "'");
             }
         }
+    }
+
+    private static List<String> trimEmptyBorders(List<String> pattern) {
+        int left = pattern.getFirst().length();
+        int right = 0;
+        int top = pattern.size();
+        int bottom = 0;
+
+        for (int y = 0; y < pattern.size(); y++) {
+            String row = pattern.get(y);
+            for (int x = 0; x < row.length(); x++) {
+                if (row.charAt(x) == ' ') continue;
+
+                left = Math.min(left, x);
+                right = Math.max(right, x + 1);
+                top = Math.min(top, y);
+                bottom = y + 1;
+            }
+        }
+
+        int start = left;
+        int end = right;
+        return pattern.subList(top, bottom).stream().map(row -> row.substring(start, end)).toList();
     }
 
     private static NonNullList<Ingredient> compileIngredients(Map<String, Ingredient> key, List<String> pattern, int width, int height) {

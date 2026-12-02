@@ -1,0 +1,19 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "G": { "item": "minecraft:gold_ingot" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "pattern": [
+    " L L ",
+    "LLILL",
+    "LLILL",
+    "LL GL",
+    "LL LL"
+  ],
+  "result": {
+    "id": "styleoversubstance:leather_trenchcoat",
+    "count": 1
+  }
+}

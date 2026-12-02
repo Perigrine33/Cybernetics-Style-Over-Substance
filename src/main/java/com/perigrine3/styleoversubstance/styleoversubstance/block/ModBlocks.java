@@ -19,7 +19,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> GARMENT_TABLE = registerBlock("garment_table",
             () -> new GarmentTableBlock(BlockBehaviour.Properties.of().strength(6, 6)
-                    .noOcclusion().sound(SoundType.METAL)), true);
+                    .sound(SoundType.METAL)), true);
 
 
 

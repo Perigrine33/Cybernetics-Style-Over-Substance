@@ -1,0 +1,26 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "S": {
+      "item": "createcybernetics:plastic_sheet"
+    },
+    "F": {
+      "item": "styleoversubstance:synthweave_fabric"
+    },
+    "I": {
+      "item": "createcybernetics:titaniumingot"
+    }
+  },
+  "pattern": [
+    " S S ",
+    "FISIF",
+    "F I F",
+    " F F ",
+    "IF FI"
+  ],
+  "result": {
+    "id": "styleoversubstance:maxtac_bodysuit",
+    "count": 1
+  }
+}

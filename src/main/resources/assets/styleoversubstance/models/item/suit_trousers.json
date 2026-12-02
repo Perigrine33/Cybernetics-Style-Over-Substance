@@ -1,0 +1,7 @@
+{
+    "parent":  "minecraft:item/generated",
+    "textures":  {
+                     "layer0":  "styleoversubstance:item/suit_trousers",
+                     "layer1":  "styleoversubstance:item/suit_trousers_dye1"
+                 }
+}

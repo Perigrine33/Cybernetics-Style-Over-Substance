@@ -1,0 +1,20 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "B": { "item": "styleoversubstance:basic_fabric" },
+    "S": { "item": "styleoversubstance:synthweave_fabric" },
+    "P": { "item": "createcybernetics:plastic_sheet" },
+    "T": { "item": "createcybernetics:tar" }
+  },
+  "pattern": [
+    "B   B",
+    "SB BS",
+    "TP PT",
+    "     ",
+    "     "
+  ],
+  "result": {
+    "id": "styleoversubstance:high_top_sneakers",
+    "count": 1
+  }
+}

@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class OutgoingQuickhackMixin {
     // The cast is validated and its cooldown applied before the actual quickhack is attempted.
     @Inject(method = "lambda$handle$0", at = @At(value = "INVOKE",
-            target = "Lcom/perigrine3/createcybernetics/network/handler/CastCyberdeckQuickhackHandler;applyQuickhack(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)Z"), cancellable = true)
+            target = "Lcom/perigrine3/createcybernetics/common/quickhack/QuickhackExecutor;execute(Lcom/perigrine3/createcybernetics/common/quickhack/QuickhackExecutionContext;)Lcom/perigrine3/createcybernetics/common/quickhack/QuickhackExecutionResult;"), cancellable = true)
     private static void styleoversubstance$faradayInterference(IPayloadContext context,
             CastCyberdeckQuickhackPayload payload, CallbackInfo ci) {
         if (context.player() instanceof ServerPlayer player && GarmentModules.blocksOutgoingQuickhack(player)) {

@@ -20,7 +20,11 @@ public interface PlayerAttachment {
                            AbstractClientPlayer player,
                            PlayerModel<AbstractClientPlayer> parentModel,
                            PlayerSkin.Model modelType,
-                           float partialTick) {}
+                           float partialTick) {
+        setupPose(poseStack);
+    }
+
+    default void setupPose(PoseStack poseStack) {}
 
     default boolean respectsInvisibility() {
         return true;

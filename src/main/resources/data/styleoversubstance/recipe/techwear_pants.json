@@ -1,0 +1,18 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "S": { "item": "styleoversubstance:synthweave_fabric" },
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "I": { "item": "minecraft:iron_nugget" }
+  },
+  "pattern": [
+    " SLS ",
+    " ISI ",
+    " L L ",
+    " S S "
+  ],
+  "result": {
+    "id": "styleoversubstance:techwear_pants",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "createcybernetics:engineering_table",
+  "accept_mirrored": true,
+  "category": "misc",
+
+  "key": {
+    "X": {
+      "item": "createcybernetics:plastic_sheet"
+    },
+    "S": {
+      "item": "createcybernetics:skinupgrades_synthskin"
+    },
+    "N": {
+      "item": "createcybernetics:component_synthnerves"
+    }
+  },
+
+  "pattern": [
+    "     ",
+    "     ",
+    "XXXXX",
+    "NSNSN",
+    "     "
+  ],
+
+  "result": {
+    "count": 1,
+    "id": "createcybernetics:skinupgrades_plasticcasing"
+  }
+}

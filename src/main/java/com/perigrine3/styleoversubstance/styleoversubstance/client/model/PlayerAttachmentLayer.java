@@ -57,21 +57,26 @@ public final class PlayerAttachmentLayer extends RenderLayer<AbstractClientPlaye
                 anchorPart.translateAndRotate(poseStack);
                 attachment.setupPose(poseStack, player, playerModel, modelType, partialTick);
 
-                for (AttachmentRenderLayer renderLayer : attachment.renderLayers(modelType)) {
-                    if (renderLayer == null) continue;
-
-                    RenderType renderType = resolveRenderType(attachmentModel, renderLayer);
-                    int layerLight = resolvePackedLight(renderLayer, packedLight);
-                    var vertexConsumer = buffer.getBuffer(renderType);
-
-                    attachmentModel.renderToBuffer(poseStack, vertexConsumer, layerLight, OverlayTexture.NO_OVERLAY, renderLayer.color());
-
-                    if (renderLayer.renderMode() == AttachmentRenderLayer.RenderMode.STRONG_EMISSIVE) {
-                        attachmentModel.renderToBuffer(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, renderLayer.color());
-                    }
-                }
+                drawAttachment(attachment, attachmentModel, modelType, poseStack, buffer, packedLight);
             } finally {
                 poseStack.popPose();
+            }
+        }
+    }
+
+    public static void drawAttachment(PlayerAttachment attachment, Model attachmentModel, PlayerSkin.Model modelType,
+                                      PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        for (AttachmentRenderLayer renderLayer : attachment.renderLayers(modelType)) {
+            if (renderLayer == null) continue;
+
+            RenderType renderType = resolveRenderType(attachmentModel, renderLayer);
+            int layerLight = resolvePackedLight(renderLayer, packedLight);
+            var vertexConsumer = buffer.getBuffer(renderType);
+
+            attachmentModel.renderToBuffer(poseStack, vertexConsumer, layerLight, OverlayTexture.NO_OVERLAY, renderLayer.color());
+
+            if (renderLayer.renderMode() == AttachmentRenderLayer.RenderMode.STRONG_EMISSIVE) {
+                attachmentModel.renderToBuffer(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, renderLayer.color());
             }
         }
     }
@@ -90,7 +95,7 @@ public final class PlayerAttachmentLayer extends RenderLayer<AbstractClientPlaye
         };
     }
 
-    private static ModelPart resolveAnchor(PlayerModel<?> playerModel, AttachmentAnchor anchor) {
+    public static ModelPart resolveAnchor(PlayerModel<?> playerModel, AttachmentAnchor anchor) {
         if (playerModel == null || anchor == null) return null;
 
         return switch (anchor) {

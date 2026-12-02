@@ -1,0 +1,26 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "S": {
+      "item": "createcybernetics:plastic_sheet"
+    },
+    "X": {
+      "item": "styleoversubstance:synthweave_fabric"
+    },
+    "I": {
+      "item": "createcybernetics:titaniumingot"
+    }
+  },
+  "pattern": [
+    "     ",
+    "XXXXX",
+    "S   S",
+    "SISIS",
+    " SSS "
+  ],
+  "result": {
+    "id": "styleoversubstance:oni_mask",
+    "count": 1
+  }
+}

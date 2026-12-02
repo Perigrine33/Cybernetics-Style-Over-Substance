@@ -1,9 +1,9 @@
-// 1.21.1	2026-08-05T17:41:16.9277506	Recipes
+// 1.21.1	2026-11-30T15:14:30.0375877	Recipes
 e15bda848d5e63118c1d9aca70ef8fa7d89e3d0a data/styleoversubstance/advancement/recipes/misc/basic_fabric.json
-977d96afc2bae6156643eee9a2cdc37c672f56c8 data/styleoversubstance/advancement/recipes/misc/garment_table.json
+f95becaade6c525167f31c0bc465ce5b5ed2a9f9 data/styleoversubstance/advancement/recipes/misc/denim_fabric.json
 513677875ced2ae99c405bb7ebeba173b3a0e8ad data/styleoversubstance/advancement/recipes/misc/leather_fabric.json
 33f6f4f6800cfc0fc8be50ef1dd7b312971da697 data/styleoversubstance/advancement/recipes/misc/synthweave_fabric.json
 804ae13c5671a0af92bef885e50f34cd32e62539 data/styleoversubstance/recipe/basic_fabric.json
-641bde46ecad933202efc276ef622b838514599f data/styleoversubstance/recipe/garment_table.json
+2c6f4f302b3889d07eb418e1e7d3ce48c66d4c6a data/styleoversubstance/recipe/denim_fabric.json
 91b4f0eb9405fca271765ec96288455ae2f0b3cd data/styleoversubstance/recipe/leather_fabric.json
 6ee6e03ef4a5e92df59edafe4e41e070c1d594c3 data/styleoversubstance/recipe/synthweave_fabric.json

@@ -1,160 +1,83 @@
 package com.perigrine3.styleoversubstance.styleoversubstance.client.skin;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.perigrine3.createcybernetics.client.render.CyberwareLimbHider;
-import com.perigrine3.styleoversubstance.styleoversubstance.Styleoversubstance;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.PlayerSkin;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.PlayerModelPart;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderArmEvent;
 
-@EventBusSubscriber(modid = Styleoversubstance.MODID, value = Dist.CLIENT)
+import java.util.BitSet;
+
 public final class StyleFirstPersonOverlayRender {
-
     private StyleFirstPersonOverlayRender() {}
 
-    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
-    public static void onRenderArm(RenderArmEvent event) {
-        AbstractClientPlayer player = event.getPlayer();
-        if (player == null || player.isInvisible()) return;
-
-        HumanoidArm arm = event.getArm();
-
-        if (arm == HumanoidArm.LEFT && !CyberwareLimbHider.shouldRenderLeftArm(player)) return;
-        if (arm == HumanoidArm.RIGHT && !CyberwareLimbHider.shouldRenderRightArm(player)) return;
+    public static void render(AbstractClientPlayer player, HumanoidArm side, ModelPart arm, ModelPart sleeve,
+                              PoseStack poseStack, MultiBufferSource buffer, int light) {
+        if (player.isInvisible() || !arm.visible) return;
+        boolean right = side == HumanoidArm.RIGHT;
+        if (right ? !CyberwareLimbHider.shouldRenderRightArm(player) : !CyberwareLimbHider.shouldRenderLeftArm(player)) return;
 
         SkinModifierState state = SkinModifierManager.getPlayerSkinState(player);
         if (state == null || (!state.hasModifiers() && !state.hasHighlights())) return;
 
-        Minecraft minecraft = Minecraft.getInstance();
-        EntityRenderer<? super AbstractClientPlayer> renderer = minecraft.getEntityRenderDispatcher().getRenderer(player);
-        if (!(renderer instanceof PlayerRenderer playerRenderer)) return;
-
-        PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();
-        PlayerSkin.Model modelType = player.getSkin().model();
-
-        ModelPart armPart = arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
-        ModelPart sleevePart = arm == HumanoidArm.RIGHT ? model.rightSleeve : model.leftSleeve;
-
-        SkinModifier.OverlayPart armOverlayPart = arm == HumanoidArm.RIGHT ? SkinModifier.OverlayPart.RIGHT_ARM : SkinModifier.OverlayPart.LEFT_ARM;
-        SkinModifier.OverlayPart sleeveOverlayPart = arm == HumanoidArm.RIGHT ? SkinModifier.OverlayPart.RIGHT_SLEEVE : SkinModifier.OverlayPart.LEFT_SLEEVE;
-
-        boolean sleeveEnabled = arm == HumanoidArm.RIGHT ? SkinVanillaWearVisibility.isModelPartShownNow(player, PlayerModelPart.RIGHT_SLEEVE) : SkinVanillaWearVisibility.isModelPartShownNow(player, PlayerModelPart.LEFT_SLEEVE);
-
-        var previousRightPose = model.rightArmPose;
-        var previousLeftPose = model.leftArmPose;
-        boolean previousCrouching = model.crouching;
-        float previousSwimAmount = model.swimAmount;
-        float previousAttackTime = model.attackTime;
-
-        PoseStack poseStack = event.getPoseStack();
-        MultiBufferSource buffer = event.getMultiBufferSource();
-
-        poseStack.pushPose();
+        var model = player.getSkin().model();
+        BitSet bodysuitCoverage = null;
+        BitSet pantsCoverage = null;
+        BitSet necklaceCoverage = null;
+        var armOverlay = right ? SkinModifier.OverlayPart.RIGHT_ARM : SkinModifier.OverlayPart.LEFT_ARM;
+        var sleeveOverlay = right ? SkinModifier.OverlayPart.RIGHT_SLEEVE : SkinModifier.OverlayPart.LEFT_SLEEVE;
+        var sleeveOption = right ? PlayerModelPart.RIGHT_SLEEVE : PlayerModelPart.LEFT_SLEEVE;
+        boolean previousSleeveVisibility = sleeve.visible;
+        // Clothing sleeves follow the player's sleeve option even if a modifier hides vanilla sleeve pixels.
+        sleeve.visible = SkinVanillaWearVisibility.isModelPartShownNow(player, sleeveOption);
 
         try {
-            model.attackTime = 0.0F;
-            model.crouching = false;
-            model.swimAmount = 0.0F;
-            model.rightArmPose = HumanoidModel.ArmPose.EMPTY;
-            model.leftArmPose = HumanoidModel.ArmPose.EMPTY;
-            model.setupAnim(player, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
-
             for (SkinModifier modifier : state.getModifiers()) {
-                if (modifier == null) continue;
+                if (modifier instanceof PlasticCasingSkinModifier) continue;
 
-                boolean renderArm = modifier.rendersOverlayPart(armOverlayPart);
-                boolean renderSleeve = sleeveEnabled && modifier.rendersOverlayPart(sleeveOverlayPart);
+                boolean drawArm = modifier.rendersOverlayPart(armOverlay);
+                boolean drawSleeve = sleeve.visible && modifier.rendersOverlayPart(sleeveOverlay);
+                if (!drawArm && !drawSleeve) continue;
 
-                if (!renderArm && !renderSleeve) continue;
-
-                ResourceLocation texture = modifier.getTexture(modelType);
-                RenderType baseRenderType = RenderType.entityTranslucent(texture);
-                var baseVertexConsumer = buffer.getBuffer(baseRenderType);
-
-                if (renderArm) {
-                    armPart.render(poseStack, baseVertexConsumer, event.getPackedLight(), OverlayTexture.NO_OVERLAY, modifier.getColor());
+                var texture = modifier.getTexture(model);
+                if (modifier instanceof BodysuitSkinModifier) {
+                    if (bodysuitCoverage == null) bodysuitCoverage = ClothingPixelMask.forBodysuit(player, model, state);
+                    texture = ClothingPixelMask.mask(texture, bodysuitCoverage);
+                } else if (state.isNecklaceModifier(modifier)) {
+                    if (necklaceCoverage == null) necklaceCoverage = ClothingPixelMask.forNecklace(player, model, state);
+                    texture = ClothingPixelMask.mask(texture, necklaceCoverage);
+                } else if (state.isPantsModifier(modifier)) {
+                    if (pantsCoverage == null) pantsCoverage = ClothingPixelMask.forPants(player, model, state);
+                    texture = ClothingPixelMask.mask(texture, pantsCoverage);
                 }
-
-                if (renderSleeve) {
-                    sleevePart.render(poseStack, baseVertexConsumer, event.getPackedLight(), OverlayTexture.NO_OVERLAY, modifier.getColor());
-                }
+                var vertices = buffer.getBuffer(modifier.getRenderType(texture));
+                if (drawArm) arm.render(poseStack, vertices, light, OverlayTexture.NO_OVERLAY, modifier.getColor());
+                if (drawSleeve) sleeve.render(poseStack, vertices, light, OverlayTexture.NO_OVERLAY, modifier.getColor());
 
                 if (modifier.hasGlint()) {
-                    RenderType glintRenderType = SkinRenderTypes.translucentGlintOverlay(texture);
-                    var glintVertexConsumer = buffer.getBuffer(glintRenderType);
-
-                    if (renderArm) {
-                        armPart.render(poseStack, glintVertexConsumer, event.getPackedLight(), OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
-                    }
-
-                    if (renderSleeve) {
-                        sleevePart.render(poseStack, glintVertexConsumer, event.getPackedLight(), OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
-                    }
+                    var glint = buffer.getBuffer(SkinRenderTypes.translucentGlintOverlay(texture));
+                    if (drawArm) arm.render(poseStack, glint, light, OverlayTexture.NO_OVERLAY);
+                    if (drawSleeve) sleeve.render(poseStack, glint, light, OverlayTexture.NO_OVERLAY);
                 }
             }
-
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
 
             for (SkinHighlight highlight : state.getHighlights()) {
-                if (highlight == null) continue;
-
-                ResourceLocation texture = highlight.getTexture(modelType);
-                RenderType renderType;
-                int light;
-                int color;
-
-                if (highlight.isEmissive()) {
-                    light = 0x00F000F0;
-
-                    if (highlight.tintOnEmissive()) {
-                        renderType = SkinRenderTypes.emissiveTinted(texture);
-                        color = highlight.getColor();
-                    } else {
-                        renderType = RenderType.entityTranslucent(texture);
-                        color = 0xFFFFFFFF;
-                    }
-                } else {
-                    light = event.getPackedLight();
-                    renderType = RenderType.entityTranslucent(texture);
-                    color = highlight.getColor();
-                }
-
-                var vertexConsumer = buffer.getBuffer(renderType);
-                armPart.render(poseStack, vertexConsumer, light, OverlayTexture.NO_OVERLAY, color);
-
-                if (sleeveEnabled) {
-                    sleevePart.render(poseStack, vertexConsumer, light, OverlayTexture.NO_OVERLAY, color);
-                }
+                var texture = highlight.getTexture(model);
+                boolean tintedEmissive = highlight.isEmissive() && highlight.tintOnEmissive();
+                var renderType = tintedEmissive ? SkinRenderTypes.emissiveTinted(texture) : RenderType.entityTranslucent(texture);
+                int highlightLight = highlight.isEmissive() ? LightTexture.FULL_BRIGHT : light;
+                int color = highlight.isEmissive() && !tintedEmissive ? -1 : highlight.getColor();
+                var vertices = buffer.getBuffer(renderType);
+                arm.render(poseStack, vertices, highlightLight, OverlayTexture.NO_OVERLAY, color);
+                if (sleeve.visible) sleeve.render(poseStack, vertices, highlightLight, OverlayTexture.NO_OVERLAY, color);
             }
         } finally {
-            RenderSystem.defaultBlendFunc();
-            RenderSystem.disableBlend();
-
-            model.rightArmPose = previousRightPose;
-            model.leftArmPose = previousLeftPose;
-            model.crouching = previousCrouching;
-            model.swimAmount = previousSwimAmount;
-            model.attackTime = previousAttackTime;
-
-            poseStack.popPose();
+            sleeve.visible = previousSleeveVisibility;
         }
     }
 }

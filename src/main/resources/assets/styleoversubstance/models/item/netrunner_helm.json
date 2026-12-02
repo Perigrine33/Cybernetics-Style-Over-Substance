@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/netrunner_helm",
+    "layer1": "styleoversubstance:item/netrunner_helm_dye1",
+    "layer2": "styleoversubstance:item/netrunner_helm_dye2"
+  }
+}

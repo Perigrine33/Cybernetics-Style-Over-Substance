@@ -35,6 +35,9 @@ public final class StyleItemColors {
                 ModItems.MAXTAC_HELMET.get(),
                 ModItems.TRAUMA_TEAM_HELMET.get(),
                 ModItems.ONI_MASK.get(),
+                ModItems.NETRUNNER_HELM.get(),
+                ModItems.COWBOY_HAT.get(),
+                ModItems.GUNSLINGER_HAT.get(),
 
                 ModItems.LEATHER_JACKET1.get(),
                 ModItems.EMT_JACKET.get(),
@@ -42,15 +45,34 @@ public final class StyleItemColors {
                 ModItems.LABCOAT1.get(),
                 ModItems.LABCOAT2.get(),
                 ModItems.BAGGY_SWEATSHIRT.get(),
+                ModItems.SUIT_JACKET.get(),
+                ModItems.BOMBER_JACKET.get(),
+                ModItems.TRENCHCOAT.get(),
+                ModItems.LEATHER_TRENCHCOAT.get(),
+                ModItems.TECHWEAR_JACKET.get(),
+                ModItems.DENIM_JACKET.get(),
 
                 ModItems.NETRUNNING_BODYSUIT.get(),
                 ModItems.NETRUNNING_UNITARD.get(),
                 ModItems.MAXTAC_BODYSUIT.get(),
+                ModItems.DRESS_SHIRT.get(),
+                ModItems.JUMPSUIT.get(),
+                ModItems.TANK_TOP.get(),
                 ModItems.TRAUMA_TEAM_PADDED_ARMOR.get(),
 
                 ModItems.MESSY_TIE.get(),
                 ModItems.TIE.get(),
+                ModItems.SCARF.get(),
 
+                ModItems.SUIT_TROUSERS.get(),
+                ModItems.JEANS.get(),
+                ModItems.RIPPED_JEANS.get(),
+                ModItems.TECHWEAR_PANTS.get(),
+                ModItems.SNEAKERS.get(),
+                ModItems.HIGH_TOP_SNEAKERS.get(),
+                ModItems.COMBAT_BOOTS.get(),
+                ModItems.LEATHER_COMBAT_BOOTS.get(),
+                ModItems.LEATHER_HEELED_BOOTS.get(),
                 ModItems.CAMO_PANTS.get()
         );
     }

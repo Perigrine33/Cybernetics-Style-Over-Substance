@@ -1,0 +1,32 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "Z": {
+      "item": "styleoversubstance:module_leds"
+    },
+    "P": {
+      "item": "createcybernetics:plastic_sheet"
+    },
+    "L": {
+      "item": "styleoversubstance:leather_fabric"
+    },
+    "S": {
+      "item": "styleoversubstance:synthweave_fabric"
+    },
+    "X": {
+      "item": "createcybernetics:titaniumnugget"
+    }
+  },
+  "pattern": [
+    "LZZZL",
+    " PPP ",
+    "PLSLP",
+    "LLSLL",
+    "LSXSL"
+  ],
+  "result": {
+    "id": "styleoversubstance:leather_jacket1",
+    "count": 1
+  }
+}

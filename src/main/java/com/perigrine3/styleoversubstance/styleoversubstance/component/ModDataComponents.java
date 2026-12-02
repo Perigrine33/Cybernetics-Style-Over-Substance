@@ -19,6 +19,9 @@ public class ModDataComponents {
             builder -> builder.persistent(ItemContainerContents.CODEC).networkSynchronized(ItemContainerContents.STREAM_CODEC));
 
 
+    public static final Supplier<DataComponentType<DatapackClothing>> DATAPACK_CLOTHING =
+            DATA_COMPONENTS.registerComponentType("clothing", builder -> builder.persistent(DatapackClothing.CODEC));
+
     public static void register(IEventBus eventBus) {
         DATA_COMPONENTS.register(eventBus);
     }

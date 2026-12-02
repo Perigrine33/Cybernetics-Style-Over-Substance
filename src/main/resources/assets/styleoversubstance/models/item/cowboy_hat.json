@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/cowboy_hat",
+    "layer1": "styleoversubstance:item/cowboy_hat_dye1",
+    "layer2": "styleoversubstance:item/cowboy_hat_dye2"
+  }
+}

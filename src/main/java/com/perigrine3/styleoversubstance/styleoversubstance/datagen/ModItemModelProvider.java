@@ -14,6 +14,7 @@ public class ModItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         basicItem(ModItems.BASIC_FABRIC.get());
+        basicItem(ModItems.DENIM_FABRIC.get());
         basicItem(ModItems.LEATHER_FABRIC.get());
         basicItem(ModItems.SYNTHWEAVE_FABRIC.get());
 

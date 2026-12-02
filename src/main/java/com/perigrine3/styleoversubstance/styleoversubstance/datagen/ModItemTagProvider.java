@@ -22,6 +22,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
         tag(ModTags.Items.FABRICS)
                 .add(ModItems.BASIC_FABRIC.get())
+                .add(ModItems.DENIM_FABRIC.get())
                 .add(ModItems.LEATHER_FABRIC.get())
                 .add(ModItems.SYNTHWEAVE_FABRIC.get());
 
@@ -30,7 +31,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.MODULE_BATTERY.get())
                 .add(ModItems.MODULE_ARMOREDPLATING.get())
                 .add(ModItems.MODULE_FIREPROOFGEL.get())
-                .add(ModItems.MODULE_FARADAYTHREADING.get());
+                .add(ModItems.MODULE_FARADAYTHREADING.get())
+                .add(com.perigrine3.createcybernetics.item.ModItems.BRAINUPGRADES_RAMDECK.get());
 
 
 
@@ -45,11 +47,16 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.TB3.get())
                 .add(ModItems.MAXTAC_HELMET.get())
                 .add(ModItems.TRAUMA_TEAM_HELMET.get())
-                .add(ModItems.ONI_MASK.get());
+                .add(ModItems.ONI_MASK.get())
+                .add(ModItems.NETRUNNER_HELM.get())
+                .add(ModItems.COWBOY_HAT.get())
+                .add(ModItems.GUNSLINGER_HAT.get());
 
         tag(ModTags.Items.NECKLACE)
                 .add(ModItems.MESSY_TIE.get())
-                .add(ModItems.TIE.get());
+                .add(ModItems.TIE.get())
+                .add(ModItems.SCARF.get())
+                .add(ModItems.GOLD_CHAIN.get());
 
 
         tag(ModTags.Items.BACK)
@@ -58,7 +65,13 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.HIGH_CROPPED_LEATHER_JACKET.get())
                 .add(ModItems.LABCOAT1.get())
                 .add(ModItems.LABCOAT2.get())
-                .add(ModItems.BAGGY_SWEATSHIRT.get());
+                .add(ModItems.BAGGY_SWEATSHIRT.get())
+                .add(ModItems.DENIM_JACKET.get())
+                .add(ModItems.SUIT_JACKET.get())
+                .add(ModItems.BOMBER_JACKET.get())
+                .add(ModItems.TRENCHCOAT.get())
+                .add(ModItems.LEATHER_TRENCHCOAT.get())
+                .add(ModItems.TECHWEAR_JACKET.get());
 
         tag(ModTags.Items.BANGLE);
 
@@ -66,7 +79,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.NETRUNNING_BODYSUIT.get())
                 .add(ModItems.NETRUNNING_UNITARD.get())
                 .add(ModItems.MAXTAC_BODYSUIT.get())
-                .add(ModItems.TRAUMA_TEAM_PADDED_ARMOR.get());
+                .add(ModItems.TRAUMA_TEAM_PADDED_ARMOR.get())
+                .add(ModItems.DRESS_SHIRT.get())
+                .add(ModItems.JUMPSUIT.get())
+                .add(ModItems.TANK_TOP.get());
 
         tag(ModTags.Items.BUNDLE);
 
@@ -81,9 +97,18 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ModTags.Items.CHARM);
 
         tag(ModTags.Items.PANTS)
-                .add(ModItems.CAMO_PANTS.get());
+                .add(ModItems.CAMO_PANTS.get())
+                .add(ModItems.SUIT_TROUSERS.get())
+                .add(ModItems.JEANS.get())
+                .add(ModItems.RIPPED_JEANS.get())
+                .add(ModItems.TECHWEAR_PANTS.get());
 
-        tag(ModTags.Items.FEET);
+        tag(ModTags.Items.FEET)
+                .add(ModItems.SNEAKERS.get())
+                .add(ModItems.HIGH_TOP_SNEAKERS.get())
+                .add(ModItems.COMBAT_BOOTS.get())
+                .add(ModItems.LEATHER_COMBAT_BOOTS.get())
+                .add(ModItems.LEATHER_HEELED_BOOTS.get());
 
 
 

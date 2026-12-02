@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -22,9 +21,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class GarmentTableBlock extends BaseEntityBlock {
@@ -32,49 +28,9 @@ public class GarmentTableBlock extends BaseEntityBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
-    private static final VoxelShape BASE = box(0, 0, 0, 16, 16, 16);
-    private static final VoxelShape ARM_TALL = box(4, 16, 0, 12, 32, 4);
-    private static final VoxelShape TOP_TALL = box(4, 24, 4, 12, 32, 12);
-
-    private static final VoxelShape SHAPE_NORTH = Shapes.or(BASE, ARM_TALL, TOP_TALL);
-    private static final VoxelShape SHAPE_EAST = rotateYClockwise(SHAPE_NORTH);
-    private static final VoxelShape SHAPE_SOUTH = rotateYClockwise(SHAPE_EAST);
-    private static final VoxelShape SHAPE_WEST = rotateYClockwise(SHAPE_SOUTH);
-
     public GarmentTableBlock(Properties props) {
         super(props);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    private static VoxelShape shapeForFacing(Direction facing) {
-        return switch (facing) {
-            case NORTH -> SHAPE_SOUTH;
-            case EAST -> SHAPE_WEST;
-            case SOUTH -> SHAPE_NORTH;
-            case WEST -> SHAPE_EAST;
-            default -> SHAPE_NORTH;
-        };
-    }
-
-    private static VoxelShape rotateYClockwise(VoxelShape shape) {
-        final VoxelShape[] out = new VoxelShape[]{Shapes.empty()};
-        shape.forAllBoxes((minX, minY, minZ, maxX, maxY, maxZ) -> {
-            out[0] = Shapes.or(out[0], Shapes.box(
-                    1.0D - maxZ, minY, minX,
-                    1.0D - minZ, maxY, maxX
-            ));
-        });
-        return out[0];
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shapeForFacing(state.getValue(FACING));
-    }
-
-    @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shapeForFacing(state.getValue(FACING));
     }
 
     @Override

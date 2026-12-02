@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Map;
@@ -16,6 +17,34 @@ public final class SkinRenderTypes {
 
     private static final Map<ResourceLocation, RenderType> EMISSIVE_TINTED_CACHE = new ConcurrentHashMap<>();
     private static final Map<ResourceLocation, RenderType> OVERLAY_GLINT_CACHE = new ConcurrentHashMap<>();
+
+    private static final Map<ResourceLocation, RenderType> PLASTIC_CASING_CACHE = new ConcurrentHashMap<>();
+    private static ShaderInstance plasticCasingShader;
+
+    static void setPlasticCasingShader(ShaderInstance shader) {
+        plasticCasingShader = shader;
+    }
+
+    static RenderType plasticCasingGloss(ResourceLocation skin) {
+        return PLASTIC_CASING_CACHE.computeIfAbsent(skin, texture ->
+                RenderType.create(
+                        "plastic_casing_gloss",
+                        DefaultVertexFormat.NEW_ENTITY,
+                        VertexFormat.Mode.QUADS,
+                        256,
+                        false,
+                        true,
+                        RenderType.CompositeState.builder()
+                                .setShaderState(new RenderStateShard.ShaderStateShard(() -> plasticCasingShader))
+                                .setTextureState(new RenderStateShard.TextureStateShard(texture, false, false))
+                                .setTransparencyState(CC_ADDITIVE_ALPHA)
+                                .setLightmapState(RenderStateShard.LIGHTMAP)
+                                .setDepthTestState(RenderStateShard.EQUAL_DEPTH_TEST)
+                                .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                                .createCompositeState(false)
+                )
+        );
+    }
 
     private static final RenderStateShard.TransparencyStateShard CC_ADDITIVE_ALPHA =
             new RenderStateShard.TransparencyStateShard("cc_additive_alpha",

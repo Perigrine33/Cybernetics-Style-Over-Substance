@@ -9,6 +9,7 @@ import com.perigrine3.styleoversubstance.styleoversubstance.gui.ModMenuTypes;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.screen.GarmentTableScreen;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.ModCreativeModeTabs;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
+import com.perigrine3.styleoversubstance.styleoversubstance.network.ChemSkinColor;
 import com.perigrine3.styleoversubstance.styleoversubstance.recipe.ModRecipes;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.api.distmarker.Dist;
@@ -47,6 +48,7 @@ public class Styleoversubstance {
         ModRecipes.register(eventBus);
         ModMenuTypes.register(eventBus);
         ModDataComponents.register(eventBus);
+        ChemSkinColor.ATTACHMENTS.register(eventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
@@ -56,7 +58,7 @@ public class Styleoversubstance {
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == com.perigrine3.createcybernetics.item.ModCreativeModeTabs.CREATE_CYBERNETICS_UPGRADES_TAB) {
+        if (event.getTab() == com.perigrine3.createcybernetics.item.ModCreativeModeTabs.CYBERNETICS_UPGRADES_TAB.get()) {
 
             event.insertAfter(
                     com.perigrine3.createcybernetics.item.ModItems.SKINUPGRADES_SYNTHSKIN.get().getDefaultInstance(),
@@ -83,7 +85,7 @@ public class Styleoversubstance {
             );
         }
 
-        if (event.getTabKey() == com.perigrine3.createcybernetics.item.ModCreativeModeTabs.CREATE_CYBERNETICS_TAB) {
+        if (event.getTab() == com.perigrine3.createcybernetics.item.ModCreativeModeTabs.CYBERNETICS_TAB.get()) {
 
             event.insertAfter(
                     com.perigrine3.createcybernetics.item.ModItems.SCAVENGED_SYNTHSKIN.get().getDefaultInstance(),

@@ -1,0 +1,26 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "L": {
+      "item": "styleoversubstance:module_leds"
+    },
+    "S": {
+      "item": "styleoversubstance:synthweave_fabric"
+    },
+    "X": {
+      "item": "createcybernetics:titaniumnugget"
+    }
+  },
+  "pattern": [
+    " L L ",
+    "LXSXL",
+    "S S S",
+    " S S ",
+    "XS SX"
+  ],
+  "result": {
+    "id": "styleoversubstance:netrunning_bodysuit",
+    "count": 1
+  }
+}

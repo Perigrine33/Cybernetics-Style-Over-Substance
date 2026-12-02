@@ -1,0 +1,29 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "S": {
+      "item": "createcybernetics:plastic_sheet"
+    },
+    "L": {
+      "item": "styleoversubstance:module_leds"
+    },
+    "F": {
+      "item": "styleoversubstance:synthweave_fabric"
+    },
+    "I": {
+      "item": "createcybernetics:titaniumingot"
+    }
+  },
+  "pattern": [
+    " SSS ",
+    "SLILS",
+    "SILIS",
+    "FLILF",
+    " FFF "
+  ],
+  "result": {
+    "id": "styleoversubstance:trauma_team_helmet",
+    "count": 1
+  }
+}

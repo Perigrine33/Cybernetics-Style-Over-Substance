@@ -2,20 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "E": {
-      "item": "createcybernetics:engineering_table"
-    },
-    "F": {
-      "item": "styleoversubstance:basic_fabric"
-    },
     "S": {
-      "item": "minecraft:shears"
+      "item": "minecraft:stick"
+    },
+    "T": {
+      "item": "minecraft:white_wool"
     }
   },
   "pattern": [
-    "SF ",
-    "FEF",
-    " F "
+    "STT"
   ],
   "result": {
     "count": 4,

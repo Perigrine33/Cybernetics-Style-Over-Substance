@@ -6,15 +6,17 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerModelPart;
+
+import java.util.BitSet;
 
 public final class SkinLayerHandler extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
@@ -86,7 +88,14 @@ public final class SkinLayerHandler extends RenderLayer<AbstractClientPlayer, Pl
         copyModelPose(parentModel, this.overlayModel);
         applyOverlayVisibility(player, this.overlayModel);
 
-        PlayerSkin.Model modelType = player.getSkin().model();
+        renderOverlays(player, player.getSkin().model(), overlayModel, state, poseStack, buffer, packedLight);
+    }
+
+    static void renderOverlays(LivingEntity player, PlayerSkin.Model modelType, PlayerModel<?> overlayModel,
+                               SkinModifierState state, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        BitSet bodysuitCoverage = null;
+        BitSet pantsCoverage = null;
+        BitSet necklaceCoverage = null;
 
         for (SkinModifier modifier : state.getModifiers()) {
             if (modifier == null) continue;
@@ -95,14 +104,24 @@ public final class SkinLayerHandler extends RenderLayer<AbstractClientPlayer, Pl
 
             try {
                 ResourceLocation texture = modifier.getTexture(modelType);
+                if (modifier instanceof BodysuitSkinModifier) {
+                    if (bodysuitCoverage == null) bodysuitCoverage = ClothingPixelMask.forBodysuit(player, modelType, state);
+                    texture = ClothingPixelMask.mask(texture, bodysuitCoverage);
+                } else if (state.isNecklaceModifier(modifier)) {
+                    if (necklaceCoverage == null) necklaceCoverage = ClothingPixelMask.forNecklace(player, modelType, state);
+                    texture = ClothingPixelMask.mask(texture, necklaceCoverage);
+                } else if (state.isPantsModifier(modifier)) {
+                    if (pantsCoverage == null) pantsCoverage = ClothingPixelMask.forPants(player, modelType, state);
+                    texture = ClothingPixelMask.mask(texture, pantsCoverage);
+                }
                 int color = modifier.getColor();
 
-                var baseVertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(texture));
-                SkinOverlayModelRenderer.renderModifier(this.overlayModel, modifier, poseStack, baseVertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, color);
+                var baseVertexConsumer = buffer.getBuffer(modifier.getRenderType(texture));
+                SkinOverlayModelRenderer.renderModifier(overlayModel, modifier, poseStack, baseVertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, color);
 
                 if (modifier.hasGlint()) {
                     var glintVertexConsumer = buffer.getBuffer(SkinRenderTypes.translucentGlintOverlay(texture));
-                    SkinOverlayModelRenderer.renderModifier(this.overlayModel, modifier, poseStack, glintVertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+                    SkinOverlayModelRenderer.renderModifier(overlayModel, modifier, poseStack, glintVertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
                 }
             } finally {
                 poseStack.popPose();

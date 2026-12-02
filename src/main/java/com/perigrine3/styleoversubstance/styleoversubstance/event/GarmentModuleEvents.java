@@ -1,5 +1,6 @@
 package com.perigrine3.styleoversubstance.styleoversubstance.event;
 
+import com.perigrine3.createcybernetics.common.attributes.ModAttributes;
 import com.perigrine3.createcybernetics.effect.ModEffects;
 import com.perigrine3.styleoversubstance.styleoversubstance.Styleoversubstance;
 import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentModules;
@@ -28,9 +29,12 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import static com.perigrine3.createcybernetics.item.ModItems.BRAINUPGRADES_RAMDECK;
+
 @EventBusSubscriber(modid = Styleoversubstance.MODID)
 public final class GarmentModuleEvents {
     private static final ResourceLocation PLATING = ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "garment_plating");
+    private static final ResourceLocation RAMDECK = ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "garment_ramdeck");
 
     private GarmentModuleEvents() {}
 
@@ -43,6 +47,7 @@ public final class GarmentModuleEvents {
         else if (stack.is(ModItems.MODULE_ARMOREDPLATING.get())) description = "plating";
         else if (stack.is(ModItems.MODULE_FIREPROOFGEL.get())) description = "gel";
         else if (stack.is(ModItems.MODULE_FARADAYTHREADING.get())) description = "faraday";
+        else if (stack.is(BRAINUPGRADES_RAMDECK.get())) description = "ramdeck";
         if (description != null) {
             event.getToolTip().add(Component.translatable("tooltip.styleoversubstance.module." + description).withStyle(ChatFormatting.GRAY));
             if (description.equals("faraday")) {
@@ -66,17 +71,21 @@ public final class GarmentModuleEvents {
     public static void onTick(EntityTickEvent.Pre event) {
         if (!(event.getEntity() instanceof LivingEntity entity) || entity.level().isClientSide()) return;
         int plates = GarmentModules.countWorn(entity, ModItems.MODULE_ARMOREDPLATING.get());
-        updateAttribute(entity, Attributes.ARMOR, plates * GarmentModules.ARMOR_PER_PLATE);
-        updateAttribute(entity, Attributes.ARMOR_TOUGHNESS, plates * GarmentModules.TOUGHNESS_PER_PLATE);
+        updateAttribute(entity, Attributes.ARMOR, PLATING, plates * GarmentModules.ARMOR_PER_PLATE);
+        updateAttribute(entity, Attributes.ARMOR_TOUGHNESS, PLATING, plates * GarmentModules.TOUGHNESS_PER_PLATE);
+
+        int ramdecks = GarmentModules.countWorn(entity, BRAINUPGRADES_RAMDECK.get());
+        updateAttribute(entity, ModAttributes.RAM, RAMDECK, ramdecks * 4.0);
+        updateAttribute(entity, ModAttributes.RAM_REGEN, RAMDECK, ramdecks * 4.0);
     }
 
-    private static void updateAttribute(LivingEntity entity, Holder<Attribute> attribute, double amount) {
+    private static void updateAttribute(LivingEntity entity, Holder<Attribute> attribute, ResourceLocation modifierId, double amount) {
         AttributeInstance instance = entity.getAttribute(attribute);
         if (instance == null) return;
-        AttributeModifier current = instance.getModifier(PLATING);
+        AttributeModifier current = instance.getModifier(modifierId);
         if (current != null && current.amount() == amount) return;
-        if (current != null) instance.removeModifier(PLATING);
-        if (amount > 0) instance.addTransientModifier(new AttributeModifier(PLATING, amount, AttributeModifier.Operation.ADD_VALUE));
+        if (current != null) instance.removeModifier(modifierId);
+        if (amount > 0) instance.addTransientModifier(new AttributeModifier(modifierId, amount, AttributeModifier.Operation.ADD_VALUE));
     }
 
     @SubscribeEvent

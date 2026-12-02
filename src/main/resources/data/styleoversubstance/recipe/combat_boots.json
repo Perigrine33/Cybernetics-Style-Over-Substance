@@ -1,0 +1,20 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "S": { "item": "styleoversubstance:synthweave_fabric" },
+    "P": { "item": "createcybernetics:plastic_sheet" },
+    "T": { "item": "createcybernetics:tar" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "pattern": [
+    "S   S",
+    "SSISS",
+    "PSISP",
+    "TP PT",
+    "     "
+  ],
+  "result": {
+    "id": "styleoversubstance:combat_boots",
+    "count": 1
+  }
+}

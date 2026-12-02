@@ -11,6 +11,8 @@ public class ModTags {
     public static class Items {
         public static final TagKey<Item> FABRICS = createModTag("fabrics");
         public static final TagKey<Item> CLOTHING_MODS = createModTag("clothing_mods");
+        public static final TagKey<Item> PRIMARY_DYE_CLOTHING = createModTag("primary_dye_clothing");
+        public static final TagKey<Item> SECONDARY_DYE_CLOTHING = createModTag("secondary_dye_clothing");
 
         public static final TagKey<Item> HEAD = createCuriosTag("head");
         public static final TagKey<Item> NECKLACE = createCuriosTag("necklace");

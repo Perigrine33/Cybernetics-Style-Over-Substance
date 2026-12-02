@@ -1,0 +1,17 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "S": { "item": "styleoversubstance:synthweave_fabric" }
+  },
+  "pattern": [
+    " L L ",
+    "LS SL",
+    "LSSSL",
+    " LLL "
+  ],
+  "result": {
+    "id": "styleoversubstance:bomber_jacket",
+    "count": 1
+  }
+}

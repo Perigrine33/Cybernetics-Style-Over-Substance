@@ -1,0 +1,20 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "P": { "item": "createcybernetics:plastic_sheet" },
+    "T": { "item": "createcybernetics:tar" }
+
+  },
+  "pattern": [
+    "LL LL",
+    "LL LL",
+    "LP PL",
+    "T   T",
+    "     "
+  ],
+  "result": {
+    "id": "styleoversubstance:leather_heeled_boots",
+    "count": 1
+  }
+}

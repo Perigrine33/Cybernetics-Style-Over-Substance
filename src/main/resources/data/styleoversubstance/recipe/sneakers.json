@@ -1,0 +1,18 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "B": { "item": "styleoversubstance:basic_fabric" },
+    "S": { "item": "styleoversubstance:synthweave_fabric" }
+  },
+  "pattern": [
+    "SB BS",
+    "TP PT",
+    "     ",
+    "     ",
+    "     "
+  ],
+  "result": {
+    "id": "styleoversubstance:sneakers",
+    "count": 1
+  }
+}

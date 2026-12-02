@@ -1,0 +1,24 @@
+{
+    "type":  "styleoversubstance:garment_table",
+    "key":  {
+                "S":  {
+                          "item":  "styleoversubstance:synthweave_fabric"
+                      },
+                "B":  {
+                          "item":  "styleoversubstance:basic_fabric"
+                      },
+                "I":  {
+                          "item":  "createcybernetics:plastic_sheet"
+                      }
+            },
+    "pattern":  [
+                    "B S B",
+                    "BBIBB",
+                    " BBB ",
+                    " BIB "
+                ],
+    "result":  {
+                   "id":  "styleoversubstance:dress_shirt",
+                   "count":  1
+               }
+}

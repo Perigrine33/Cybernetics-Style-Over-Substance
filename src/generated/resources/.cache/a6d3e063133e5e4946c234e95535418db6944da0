@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-11T13:59:41.7303934	Tags for minecraft:item mod id styleoversubstance
+// 1.21.1	2026-11-30T21:06:11.0884828	Tags for minecraft:item mod id styleoversubstance
 59770f3603dddaec4d2c7ed7b8ccdc993b0faeed data/createcybernetics/tags/item/cyberware_item.json
 608b340f9340f2f51af5fb93d7d6ca05fd011bee data/createcybernetics/tags/item/scavenged_cyberware.json
 59770f3603dddaec4d2c7ed7b8ccdc993b0faeed data/createcybernetics/tags/item/skin_items.json
@@ -11,10 +11,10 @@
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/curios/tags/item/charm.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/curios/tags/item/feet.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/curios/tags/item/hands.json
-8e3e2e51d7c3d480ef7bcef479381bda89c6b066 data/curios/tags/item/head.json
+b14c9301437c077326272d84b5722508fbdfe0c9 data/curios/tags/item/head.json
 aa62003a631e208678d8af60f6df5b764bf375f0 data/curios/tags/item/necklace.json
 6fc68e5e374beac95d424ed5fa7bfa146841462b data/curios/tags/item/pants.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/curios/tags/item/quiver.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/curios/tags/item/ring.json
-5b0bc737c4404a2097b07b0a3d139c2b74769c84 data/styleoversubstance/tags/item/clothing_mods.json
-762fe6cbe700b8086b044cb5e1d60652bacd0131 data/styleoversubstance/tags/item/fabrics.json
+fe4003bb2ea36c727421f3d6722ee71f448cd069 data/styleoversubstance/tags/item/clothing_mods.json
+70a3c9e33203167ed95bb81565949c13acc904b4 data/styleoversubstance/tags/item/fabrics.json

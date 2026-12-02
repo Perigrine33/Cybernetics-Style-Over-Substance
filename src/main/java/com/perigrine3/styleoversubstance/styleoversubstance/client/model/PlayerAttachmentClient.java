@@ -17,10 +17,13 @@ public final class PlayerAttachmentClient {
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CapAttachmentModel.LAYER, CapAttachmentModel::createLayer);
+        event.registerLayerDefinition(CowboyHatAttachmentModel.LAYER, CowboyHatAttachmentModel::createBodyLayer);
+        event.registerLayerDefinition(GunslingerHatAttachmentModel.LAYER, GunslingerHatAttachmentModel::createBodyLayer);
         event.registerLayerDefinition(Visor1AttachmentModel.LAYER, Visor1AttachmentModel::createLayer);
         event.registerLayerDefinition(Glasses1AttachmentModel.LAYER, Glasses1AttachmentModel::createLayer);
         event.registerLayerDefinition(FunnelCollarAttachmentModel.LAYER, FunnelCollarAttachmentModel::createLayer);
         event.registerLayerDefinition(OniMaskAttachmentModel.LAYER, OniMaskAttachmentModel::createLayer);
+        event.registerLayerDefinition(NetrunnerHelmAttachmentModel.LAYER, NetrunnerHelmAttachmentModel::createLayer);
     }
 
     @SubscribeEvent

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/high_top_sneakers",
+    "layer1": "styleoversubstance:item/high_top_sneakers_dye1",
+    "layer2": "styleoversubstance:item/high_top_sneakers_dye2"
+  }
+}
