@@ -54,16 +54,102 @@ public final class ClothingPixelMask {
         return state == null ? new BitSet() : buildCoverage(player, model, state.getModifiers(), List.of(), false);
     }
 
-    static BitSet forBodysuit(LivingEntity player, PlayerSkin.Model model, SkinModifierState state) {
-        return buildCoverage(player, model, state.getModifiers(), state.getHighlights(), true);
-    }
-
-    static BitSet forNecklace(LivingEntity player, PlayerSkin.Model model, SkinModifierState state) {
+    private static BitSet forJacketCoverage(LivingEntity player, PlayerSkin.Model model, SkinModifierState state) {
         return buildCoverage(player, model, state.getJacketModifiers(), state.getJacketHighlights(), false);
     }
 
-    static BitSet forPants(LivingEntity player, PlayerSkin.Model model, SkinModifierState state) {
+    private static BitSet forPants(LivingEntity player, PlayerSkin.Model model, SkinModifierState state) {
         return buildCoverage(player, model, state.getPantsCoveringModifiers(), state.getJacketHighlights(), false);
+    }
+
+    static final class LayerMasks {
+        private final LivingEntity player;
+        private final PlayerSkin.Model model;
+        private final SkinModifierState state;
+        private BitSet bodysuit;
+        private BitSet pants;
+        private BitSet jacket;
+        private BitSet vest;
+        private BitSet tie;
+        private BitSet bracelets;
+        private BitSet overJacketBracelets;
+
+        LayerMasks(LivingEntity player, PlayerSkin.Model model, SkinModifierState state) {
+            this.player = player;
+            this.model = model;
+            this.state = state;
+        }
+
+        ResourceLocation texture(SkinModifier modifier) {
+            ResourceLocation texture = modifier.getTexture(model);
+            if (modifier instanceof GloveSkinModifier) {
+                if (bracelets == null) {
+                    var layers = state.getModifiers().stream()
+                            .filter(BraceletSkinModifier.class::isInstance)
+                            .toList();
+                    bracelets = buildCoverage(player, model, layers, List.of(), false);
+                }
+                return mask(texture, bracelets);
+            }
+            if (modifier instanceof BodysuitSkinModifier) {
+                if (bodysuit == null) bodysuit = bodysuitCoverage();
+                return mask(texture, bodysuit);
+            }
+            if (state.isNecklaceModifier(modifier)
+                    || modifier instanceof BraceletSkinModifier bracelet && !bracelet.overJacket()) {
+                if (jacket == null) jacket = forJacketCoverage(player, model, state);
+                if (state.getTieModifiers().contains(modifier) && state.getVestTieMask() != null) {
+                    if (tie == null) {
+                        tie = (BitSet) jacket.clone();
+                        tie.or(vestCoverage());
+                    }
+                    return mask(texture, tie);
+                }
+                return mask(texture, jacket);
+            }
+            if (state.isPantsModifier(modifier)) {
+                if (pants == null) pants = forPants(player, model, state);
+                return mask(texture, pants);
+            }
+            return state.getJacketModifiers().contains(modifier) ? mask(texture, overJacketBracelets()) : texture;
+        }
+
+        ResourceLocation texture(SkinHighlight highlight) {
+            ResourceLocation texture = highlight.getTexture(model);
+            return state.getJacketHighlights().contains(highlight) ? mask(texture, overJacketBracelets()) : texture;
+        }
+
+        private BitSet vestCoverage() {
+            if (vest == null) {
+                vest = buildCoverage(player, model, List.of(state.getVestTieMask()), List.of(), false);
+            }
+            return vest;
+        }
+
+        private BitSet bodysuitCoverage() {
+            var ties = state.getTieModifiers();
+            if (ties.isEmpty() || state.getVestTieMask() == null) {
+                return buildCoverage(player, model, state.getModifiers(), state.getHighlights(), true);
+            }
+
+            // Tie pixels hidden by the vest must not cut holes in the shirt or vest layers.
+            var otherModifiers = state.getModifiers().stream().filter(modifier -> !ties.contains(modifier)).toList();
+            var covered = buildCoverage(player, model, otherModifiers, state.getHighlights(), true);
+            var visibleTie = buildCoverage(player, model, ties, List.of(), false);
+            visibleTie.andNot(vestCoverage());
+            covered.or(visibleTie);
+            return covered;
+        }
+
+        private BitSet overJacketBracelets() {
+            if (overJacketBracelets == null) {
+                List<SkinModifier> bracelets = state.getModifiers().stream()
+                        .filter(modifier -> modifier instanceof BraceletSkinModifier bracelet && bracelet.overJacket())
+                        .toList();
+                overJacketBracelets = buildCoverage(player, model, bracelets, List.of(), false);
+            }
+            return overJacketBracelets;
+        }
     }
 
     private static BitSet buildCoverage(LivingEntity player, PlayerSkin.Model model,
@@ -107,7 +193,7 @@ public final class ClothingPixelMask {
         return source.getNamespace().equals(CreateCybernetics.MODID) ? mask(source, covered) : source;
     }
 
-    static ResourceLocation mask(ResourceLocation source, BitSet covered) {
+    public static ResourceLocation mask(ResourceLocation source, BitSet covered) {
         if (covered.isEmpty()) return source;
 
         var texture = Minecraft.getInstance().getTextureManager().getTexture(source, null);

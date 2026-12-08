@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "styleoversubstance:basic_fabric"
+    },
+    "title": {
+      "translate": "advancement.styleoversubstance.stylish.title"
+    },
+    "description": {
+      "translate": "advancement.styleoversubstance.stylish.description"
+    }
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

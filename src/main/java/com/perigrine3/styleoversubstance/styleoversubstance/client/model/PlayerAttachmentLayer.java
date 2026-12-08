@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
@@ -77,6 +78,37 @@ public final class PlayerAttachmentLayer extends RenderLayer<AbstractClientPlaye
 
             if (renderLayer.renderMode() == AttachmentRenderLayer.RenderMode.STRONG_EMISSIVE) {
                 attachmentModel.renderToBuffer(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, renderLayer.color());
+            }
+        }
+    }
+
+    public static void drawMirageAttachments(PlayerAttachmentState state, AbstractClientPlayer player,
+                                            PlayerModel<AbstractClientPlayer> playerModel, PoseStack poseStack,
+                                            MultiBufferSource buffer, int packedLight, int mirageColor, float partialTick) {
+        PlayerSkin.Model modelType = player.getSkin().model();
+        boolean viewerCanSee = shouldRenderToViewer(player);
+        for (PlayerAttachment attachment : state.all()) {
+            if (attachment.respectsInvisibility() && !viewerCanSee) continue;
+
+            Model model = attachment.model(modelType);
+            ModelPart anchor = resolveAnchor(playerModel, attachment.anchor());
+            if (model == null || anchor == null) continue;
+
+            poseStack.pushPose();
+            try {
+                anchor.translateAndRotate(poseStack);
+                attachment.setupPose(poseStack, player, playerModel, modelType, partialTick);
+                for (AttachmentRenderLayer layer : attachment.renderLayers(modelType)) {
+                    if (layer == null) continue;
+
+                    int color = FastColor.ARGB32.multiply(layer.color(), mirageColor);
+                    int light = layer.renderMode() == AttachmentRenderLayer.RenderMode.STRONG_EMISSIVE
+                            ? LightTexture.FULL_BRIGHT : resolvePackedLight(layer, packedLight);
+                    model.renderToBuffer(poseStack, buffer.getBuffer(RenderType.entityTranslucent(layer.texture())),
+                            light, OverlayTexture.NO_OVERLAY, color);
+                }
+            } finally {
+                poseStack.popPose();
             }
         }
     }

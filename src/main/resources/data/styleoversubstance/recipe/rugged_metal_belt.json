@@ -1,0 +1,15 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "N": { "item": "minecraft:iron_nugget" }
+  },
+  "pattern": [
+    " NNN ",
+    "NLLLN",
+    " L L ",
+    "NLLLN",
+    " NNN "
+  ],
+  "result": { "id": "styleoversubstance:rugged_metal_belt", "count": 1 }
+}

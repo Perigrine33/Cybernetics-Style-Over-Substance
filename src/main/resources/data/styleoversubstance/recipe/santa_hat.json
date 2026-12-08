@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:item_exists", "item": "styleoversubstance:santa_hat" }
+  ],
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "F": { "item": "styleoversubstance:basic_fabric" },
+    "R": { "item": "minecraft:red_wool" },
+    "W": { "item": "minecraft:white_wool" }
+  },
+  "pattern": [
+    "  W  ",
+    "  R  ",
+    " RRR ",
+    " WWW ",
+    "     "
+  ],
+  "result": {
+    "id": "styleoversubstance:santa_hat",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "S": { "item": "styleoversubstance:synthweave_fabric" },
+    "F": { "item": "styleoversubstance:basic_fabric" }
+  },
+  "pattern": [
+    " S S ",
+    "SSFSS",
+    " SFS ",
+    "   F ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:poncho", "count": 1 }
+}

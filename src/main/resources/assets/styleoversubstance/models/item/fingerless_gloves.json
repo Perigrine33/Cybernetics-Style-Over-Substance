@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/fingerless_gloves",
+    "layer1": "styleoversubstance:item/fingerless_gloves_dye"
+  }
+}

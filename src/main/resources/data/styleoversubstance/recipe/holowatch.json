@@ -1,0 +1,18 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "E": { "item": "styleoversubstance:module_leds" },
+    "B": { "item": "styleoversubstance:module_battery" },
+    "C": { "item": "minecraft:clock" },
+    "G": { "item": "createcybernetics:component_graphicscard" }
+  },
+  "pattern": [
+    "  E  ",
+    " LCL ",
+    "GL LG",
+    " LBL ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:holowatch", "count": 1 }
+}

@@ -30,6 +30,7 @@
   "item.styleoversubstance.custom_clothing": "Custom Clothing",
   "item.styleoversubstance.cap": "Cap",
   "item.styleoversubstance.cowboy_hat": "Cowboy Hat",
+  "item.styleoversubstance.santa_hat": "Santa Hat",
   "item.styleoversubstance.gunslinger_hat": "Gunslinger Hat",
   "item.styleoversubstance.visor1": "Visor Glasses",
   "item.styleoversubstance.glasses1": "Mirror Shades",
@@ -59,6 +60,25 @@
   "item.styleoversubstance.jeans": "Jeans",
   "item.styleoversubstance.ripped_jeans": "Ripped Jeans",
   "item.styleoversubstance.techwear_pants": "Techwear Pants",
+  "item.styleoversubstance.camo_pants": "Camo Pants",
+  "item.styleoversubstance.ushanka": "Ushanka",
+  "item.styleoversubstance.respirator": "Respirator",
+  "item.styleoversubstance.bike_helmet": "Bike Helmet",
+  "item.styleoversubstance.poncho": "Poncho",
+  "item.styleoversubstance.techwear_poncho": "Techwear Poncho",
+  "item.styleoversubstance.punklin_jacket": "Punklin Jacket",
+  "item.styleoversubstance.tshirt": "T-Shirt",
+  "tooltip.styleoversubstance.tshirt.decal": "Use the secondary dye slot to choose a decal.",
+  "item.styleoversubstance.rugged_metal_belt": "Rugged Metal Belt",
+  "item.styleoversubstance.thick_belt_iron": "Thick Iron Belt",
+  "item.styleoversubstance.thick_belt_gold": "Thick Gold Belt",
+  "item.styleoversubstance.bullskull_belt_iron": "Iron Bull Skull Belt",
+  "item.styleoversubstance.bullskull_belt_gold": "Gold Bull Skull Belt",
+  "item.styleoversubstance.thin_belt_iron": "Thin Iron Belt",
+  "item.styleoversubstance.thin_belt_gold": "Thin Gold Belt",
+  "item.styleoversubstance.strap_belt_gold": "Gold Strap Belt",
+  "item.styleoversubstance.suspenders": "Suspenders",
+  "item.styleoversubstance.leather_pants": "Leather Pants",
   "item.styleoversubstance.sneakers": "Sneakers",
   "item.styleoversubstance.high_top_sneakers": "High-Top Sneakers",
   "item.styleoversubstance.combat_boots": "Combat Boots",
@@ -66,6 +86,7 @@
   "item.styleoversubstance.leather_heeled_boots": "Leather Heeled Boots",
   "item.styleoversubstance.jumpsuit": "Jumpsuit",
   "item.styleoversubstance.tank_top": "Tank Top",
+  "item.styleoversubstance.armored_vest": "Armored Vest",
   "item.styleoversubstance.jean_jacket": "Jean Jacket",
 
   "item.styleoversubstance.netrunning_bodysuit": "Netrunning Bodysuit",
@@ -77,11 +98,14 @@
   "item.styleoversubstance.tie": "Necktie",
   "item.styleoversubstance.scarf": "Scarf",
   "item.styleoversubstance.gold_chain": "Gold Chain",
-
-  "item.styleoversubstance.camo_pants": "Camo Pants",
-  "item.styleoversubstance.jeans": "Jeans",
-  "item.styleoversubstance.ripped_jeans": "Ripped Jeans",
-
+  "item.styleoversubstance.ascot": "Ascot",
+  "item.styleoversubstance.holowatch": "Holowatch",
+  "item.styleoversubstance.fingerless_gloves": "Fingerless Gloves",
+  "item.styleoversubstance.armored_gauntlets": "Armored Gauntlets",
+  "item.styleoversubstance.dress_shirt_and_vest": "Dress Shirt and Vest",
+  "item.styleoversubstance.fancy_dress": "Fancy Dress",
+  "item.styleoversubstance.khaki_pants": "Khaki Pants",
+  "item.styleoversubstance.loafers": "Loafers",
 
 
 
@@ -92,13 +116,13 @@
   "item.styleoversubstance.skinupgrades_plasticcasing": "Plastic Casing",
   "tooltip.styleoversubstance.skinupgrades_plasticcasing.tooltip1": "§7Hides §9Cyberlimbs§r and provides a glossy effect",
   "item.styleoversubstance.skinupgrades_techhair": "TechHair",
-  "tooltip.styleoversubstance.skinupgrades_techhair.tooltip1": "§7Allows the user to access a hairstyle menu to change hairstyles and colors on the fly",
+  "tooltip.styleoversubstance.skinupgrades_techhair.tooltip1": "§7Allows the user to access a hairstyle menu to change hairstyles and colors on the fly (WIP)",
   "item.styleoversubstance.skinupgrades_skinwatch": "SkinWatch",
   "tooltip.styleoversubstance.skinupgrades_skinwatch.tooltip1": "§7Displays a light clock display on the player arm",
   "tooltip.styleoversubstance.skinupgrades_skinwatch.tooltip2": "§7Requires §cSkin§r, §9SynthSkin§r, §9Plastic Casing§r, or §9ChemSkin§r",
   "item.styleoversubstance.skinupgrades_chemskin": "ChemSkin",
   "gui.styleoversubstance.chemskin.title": "ChemSkin Color",
-  "tooltip.styleoversubstance.skinupgrades_chemskin.tooltip1": "§7Allows the user to color shift their skin",
+  "tooltip.styleoversubstance.skinupgrades_chemskin.tooltip1": "§7Allows the user to color shift their skin (Config in Options...)",
   "tooltip.styleoversubstance.skinupgrades_chemskin.tooltip2": "§7Replaces §cSkin",
 
 
@@ -118,12 +142,32 @@
   "tooltip.styleoversubstance.module.leds": "Lighting module. (WIP)",
   "tooltip.styleoversubstance.module.battery": "+2,500 maximum Cybernetics energy per installed module.",
   "tooltip.styleoversubstance.module.ramdeck": "Clothing Module: +4 max RAM and +4 RAM/5s.",
-  "tooltip.styleoversubstance.module.plating": "+2 armor and +2 armor toughness per installed module.",
+  "tooltip.styleoversubstance.module.plating": "+1 armor and +1 armor toughness per installed module.",
   "tooltip.styleoversubstance.module.gel": "+7% chance per installed module to negate fire damage. Does not negate lava damage.",
   "tooltip.styleoversubstance.module.faraday": "+10% chance per installed module to prevent Cybernetics EMP.",
   "tooltip.styleoversubstance.module.faraday_head": "When installed on a head garment, also adds a 10% chance to block your outgoing quickhacks. This stacks.",
   "tooltip.styleoversubstance.module.worn_only": "Active only while the garment is worn in a Curios slot.",
   "tooltip.styleoversubstance.module.installed": "Installed Modules:",
   "tooltip.styleoversubstance.module.entry": "  %s x%s",
-  "message.styleoversubstance.faraday_interference": "Faraday Threading blocked your outgoing quickhack..."
+  "message.styleoversubstance.faraday_interference": "Faraday Threading blocked your outgoing quickhack...",
+
+
+
+
+  "tooltip.styleoversubstance.visor.open_modules": "§7[Shift-right-click] to open Visor Eye Module Slots",
+  "gui.styleoversubstance.visor_module": "%s (Visor)",
+
+
+
+
+  "advancement.styleoversubstance.thrifting_is_fun.title": "Thrifting Is Fun",
+  "advancement.styleoversubstance.thrifting_is_fun.description": "Pick up a piece of clothing dropped by a mob.",
+  "advancement.styleoversubstance.cyber_drip.title": "Cyber... Drip?",
+  "advancement.styleoversubstance.cyber_drip.description": "Spot a mob wearing clothing.",
+  "advancement.styleoversubstance.stylish.title": "Stylish",
+  "advancement.styleoversubstance.stylish.description": "Craft your first piece of clothing.",
+  "advancement.styleoversubstance.the_rule_of_cool.title": "The Rule of Cool",
+  "advancement.styleoversubstance.the_rule_of_cool.description": "Put on a pair of glasses.",
+
+  "curios.modifiers.face": "Face"
 }

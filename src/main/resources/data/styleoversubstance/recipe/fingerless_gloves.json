@@ -1,0 +1,11 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" }
+  },
+  "pattern": [
+    "LL LL",
+    " L L "
+  ],
+  "result": { "id": "styleoversubstance:fingerless_gloves", "count": 1 }
+}

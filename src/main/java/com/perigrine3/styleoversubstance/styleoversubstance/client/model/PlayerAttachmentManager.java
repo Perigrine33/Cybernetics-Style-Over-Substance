@@ -10,6 +10,7 @@ import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,6 +45,7 @@ public final class PlayerAttachmentManager {
 
     private static CapAttachmentModel CAP_MODEL;
     private static CowboyHatAttachmentModel cowboyHatModel;
+    private static final SantaHatAttachmentModel SANTA_HAT_MODEL = new SantaHatAttachmentModel();
     private static GunslingerHatAttachmentModel gunslingerHatModel;
 
     private static CowboyHatAttachmentModel cowboyHatModel() {
@@ -110,8 +112,8 @@ public final class PlayerAttachmentManager {
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/attachments/glasses2_dye1.png");
 
     private static final List<GlassesSource> GLASSES_SOURCES = List.of(
-            new GlassesSource(ModItems.GLASSES1, "head", GLASSES1_TEXTURE, GLASSES1_DYE1_TEXTURE),
-            new GlassesSource(ModItems.GLASSES2, "head", GLASSES2_TEXTURE, GLASSES2_DYE1_TEXTURE)
+            new GlassesSource(ModItems.GLASSES1, "face", GLASSES1_TEXTURE, GLASSES1_DYE1_TEXTURE),
+            new GlassesSource(ModItems.GLASSES2, "face", GLASSES2_TEXTURE, GLASSES2_DYE1_TEXTURE)
     );
 
     private static Glasses1AttachmentModel GLASSES_MODEL;
@@ -237,6 +239,12 @@ public final class PlayerAttachmentManager {
         }
 
         ItemStack cowboyHat = StyleClothingApi.getSpecificItem(player, ModItems.COWBOY_HAT.get(), "head");
+        ModItems.SANTA_HAT.ifPresent(item -> {
+            ItemStack santaHat = StyleClothingApi.getSpecificItem(player, item.get(), "head");
+            if (!santaHat.isEmpty()) {
+                state.add(new SantaHatAttachment());
+            }
+        });
         if (!cowboyHat.isEmpty()) {
             state.add(new HatAttachment(cowboyHat, cowboyHatModel(), "cowboy_hat"));
         }
@@ -246,7 +254,7 @@ public final class PlayerAttachmentManager {
             state.add(new HatAttachment(gunslingerHat, gunslingerHatModel(), "gunslinger_hat"));
         }
 
-        ItemStack visor1 = StyleClothingApi.getSpecificItem(player, ModItems.VISOR1.get(), "head");
+        ItemStack visor1 = StyleClothingApi.getSpecificItem(player, ModItems.VISOR1.get(), "face");
         if (!visor1.isEmpty()) {
             state.add(new Visor1Attachment(visor1));
         }
@@ -256,7 +264,7 @@ public final class PlayerAttachmentManager {
             state.add(new GlassesAttachment(glassesSource));
         }
 
-        ItemStack oniMask = StyleClothingApi.getSpecificItem(player, ModItems.ONI_MASK.get(), "head");
+        ItemStack oniMask = StyleClothingApi.getSpecificItem(player, ModItems.ONI_MASK.get(), "face");
         if (!oniMask.isEmpty()) {
             state.add(new OniMaskAttachment(oniMask));
         }
@@ -396,6 +404,23 @@ public final class PlayerAttachmentManager {
         @Override
         public void setupPose(PoseStack poseStack) {
             applyCapTransform(poseStack);
+        }
+    }
+
+    private record SantaHatAttachment() implements PlayerAttachment {
+        @Override
+        public AttachmentAnchor anchor() {
+            return AttachmentAnchor.HEAD;
+        }
+
+        @Override
+        public Model model(PlayerSkin.Model modelType) {
+            return SANTA_HAT_MODEL;
+        }
+
+        @Override
+        public List<AttachmentRenderLayer> renderLayers(PlayerSkin.Model modelType) {
+            return List.of(new AttachmentRenderLayer(TextureAtlas.LOCATION_BLOCKS, 0xFFFFFFFF));
         }
     }
 

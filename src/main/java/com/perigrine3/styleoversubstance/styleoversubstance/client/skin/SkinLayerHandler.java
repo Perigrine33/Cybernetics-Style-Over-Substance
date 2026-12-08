@@ -16,7 +16,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerModelPart;
 
-import java.util.BitSet;
 
 public final class SkinLayerHandler extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
@@ -93,9 +92,7 @@ public final class SkinLayerHandler extends RenderLayer<AbstractClientPlayer, Pl
 
     static void renderOverlays(LivingEntity player, PlayerSkin.Model modelType, PlayerModel<?> overlayModel,
                                SkinModifierState state, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        BitSet bodysuitCoverage = null;
-        BitSet pantsCoverage = null;
-        BitSet necklaceCoverage = null;
+        var masks = new ClothingPixelMask.LayerMasks(player, modelType, state);
 
         for (SkinModifier modifier : state.getModifiers()) {
             if (modifier == null) continue;
@@ -103,17 +100,7 @@ public final class SkinLayerHandler extends RenderLayer<AbstractClientPlayer, Pl
             poseStack.pushPose();
 
             try {
-                ResourceLocation texture = modifier.getTexture(modelType);
-                if (modifier instanceof BodysuitSkinModifier) {
-                    if (bodysuitCoverage == null) bodysuitCoverage = ClothingPixelMask.forBodysuit(player, modelType, state);
-                    texture = ClothingPixelMask.mask(texture, bodysuitCoverage);
-                } else if (state.isNecklaceModifier(modifier)) {
-                    if (necklaceCoverage == null) necklaceCoverage = ClothingPixelMask.forNecklace(player, modelType, state);
-                    texture = ClothingPixelMask.mask(texture, necklaceCoverage);
-                } else if (state.isPantsModifier(modifier)) {
-                    if (pantsCoverage == null) pantsCoverage = ClothingPixelMask.forPants(player, modelType, state);
-                    texture = ClothingPixelMask.mask(texture, pantsCoverage);
-                }
+                ResourceLocation texture = masks.texture(modifier);
                 int color = modifier.getColor();
 
                 var baseVertexConsumer = buffer.getBuffer(modifier.getRenderType(texture));

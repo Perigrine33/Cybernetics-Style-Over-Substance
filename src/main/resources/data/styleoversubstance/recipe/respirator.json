@@ -1,0 +1,17 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "F": { "item": "styleoversubstance:basic_fabric" },
+    "C": { "item": "minecraft:coal" }
+  },
+  "pattern": [
+    " FLF ",
+    "F   F",
+    "ICICI",
+    " I I ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:respirator", "count": 1 }
+}

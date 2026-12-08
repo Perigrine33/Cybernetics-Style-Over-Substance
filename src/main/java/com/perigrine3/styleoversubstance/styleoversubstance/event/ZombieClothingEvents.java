@@ -4,6 +4,7 @@ import com.perigrine3.createcybernetics.entity.ModEntities;
 import com.perigrine3.styleoversubstance.styleoversubstance.Styleoversubstance;
 import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentData;
 import com.perigrine3.styleoversubstance.styleoversubstance.api.IStyleClothingItem;
+import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
 import com.perigrine3.styleoversubstance.styleoversubstance.util.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,7 +27,7 @@ import java.util.List;
 @EventBusSubscriber(modid = Styleoversubstance.MODID)
 public final class ZombieClothingEvents {
     private static final List<TagKey<Item>> CLOTHING_SLOTS = List.of(
-            ModTags.Items.HEAD, ModTags.Items.NECKLACE, ModTags.Items.BACK,
+            ModTags.Items.HEAD, ModTags.Items.FACE, ModTags.Items.NECKLACE, ModTags.Items.BACK,
             ModTags.Items.BODY, ModTags.Items.PANTS, ModTags.Items.FEET);
 
     private static final DyeColor[] DYES = DyeColor.values();
@@ -51,7 +52,9 @@ public final class ZombieClothingEvents {
                 if (slot == null || slot.getSlots() == 0 || !slot.getStacks().getStackInSlot(0).isEmpty()) continue;
 
                 List<Item> items = BuiltInRegistries.ITEM.getTag(tag).stream().flatMap(holders -> holders.stream())
-                        .map(Holder::value).filter(IStyleClothingItem.class::isInstance).toList();
+                        .map(Holder::value)
+                        .filter(item -> item instanceof IStyleClothingItem && item != ModItems.PUNKLIN_JACKET.get())
+                        .toList();
                 if (!items.isEmpty()) available.add(new ClothingSlot(identifier, items));
             }
 

@@ -92,11 +92,12 @@ public final class SkinHighlightLayer extends RenderLayer<AbstractClientPlayer, 
 
         try {
             PlayerSkin.Model modelType = player.getSkin().model();
+            var masks = new ClothingPixelMask.LayerMasks(player, modelType, state);
 
             for (SkinHighlight highlight : state.getHighlights()) {
                 if (highlight == null) continue;
 
-                ResourceLocation texture = highlight.getTexture(modelType);
+                ResourceLocation texture = masks.texture(highlight);
 
                 RenderType renderType;
                 int light;

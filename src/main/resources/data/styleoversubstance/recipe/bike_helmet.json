@@ -1,0 +1,16 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "P": { "item": "createcybernetics:plastic_sheet" },
+    "F": { "item": "styleoversubstance:basic_fabric" },
+    "G": { "item": "minecraft:tinted_glass" }
+  },
+  "pattern": [
+    " PPP ",
+    "PFPFP",
+    "PGGGP",
+    " PPP ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:bike_helmet", "count": 1 }
+}

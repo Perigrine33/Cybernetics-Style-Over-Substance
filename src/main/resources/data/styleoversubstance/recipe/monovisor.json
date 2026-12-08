@@ -8,6 +8,9 @@
       "S": {
         "item": "createcybernetics:component_storage"
       },
+      "H": {
+        "item": "createcybernetics:eyeupgrades_hudjack"
+      },
       "G": {
         "tag": "c:glass_panes"
       }
@@ -17,8 +20,8 @@
       "     ",
       " PPP ",
       "PGGGP",
-      " PPPS",
-      "     "
+      "SPPPS",
+      " H   "
     ],
   "result": {
     "id": "styleoversubstance:monovisor",

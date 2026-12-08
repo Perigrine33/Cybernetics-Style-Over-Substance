@@ -1,0 +1,15 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "F": { "item": "styleoversubstance:basic_fabric" },
+    "D": { "item": "styleoversubstance:denim_fabric" }
+  },
+  "pattern": [
+    " FDF ",
+    " FFF ",
+    " F F ",
+    " F F ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:khaki_pants", "count": 1 }
+}

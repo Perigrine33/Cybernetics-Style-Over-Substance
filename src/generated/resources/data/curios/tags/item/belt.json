@@ -1,3 +1,13 @@
 {
-  "values": []
+  "values": [
+    "styleoversubstance:rugged_metal_belt",
+    "styleoversubstance:thick_belt_iron",
+    "styleoversubstance:thick_belt_gold",
+    "styleoversubstance:bullskull_belt_iron",
+    "styleoversubstance:bullskull_belt_gold",
+    "styleoversubstance:thin_belt_iron",
+    "styleoversubstance:thin_belt_gold",
+    "styleoversubstance:strap_belt_gold",
+    "styleoversubstance:suspenders"
+  ]
 }

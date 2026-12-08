@@ -54,6 +54,9 @@ public class JEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
-        registration.addRecipeTransferHandler(GarmentTableMenu.class, ModMenuTypes.GARMENT_TABLE.get(), GarmentTableRecipeCategory.RECIPE_TYPE, GarmentTableMenu.CRAFTING_START, 25, GarmentTableMenu.PLAYER_INVENTORY_START, 36);
+        registration.addRecipeTransferHandler(GarmentTableMenu.class, ModMenuTypes.GARMENT_TABLE.get(),
+                GarmentTableRecipeCategory.RECIPE_TYPE,
+                GarmentTableMenu.CRAFTING_START, GarmentTableMenu.STRING_SLOT - GarmentTableMenu.CRAFTING_START + 1,
+                GarmentTableMenu.PLAYER_INVENTORY_START, GarmentTableMenu.HOTBAR_END - GarmentTableMenu.PLAYER_INVENTORY_START);
     }
 }

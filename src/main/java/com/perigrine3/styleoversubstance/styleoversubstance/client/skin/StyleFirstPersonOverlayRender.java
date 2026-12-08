@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.PlayerModelPart;
 
-import java.util.BitSet;
 
 public final class StyleFirstPersonOverlayRender {
     private StyleFirstPersonOverlayRender() {}
@@ -26,9 +25,7 @@ public final class StyleFirstPersonOverlayRender {
         if (state == null || (!state.hasModifiers() && !state.hasHighlights())) return;
 
         var model = player.getSkin().model();
-        BitSet bodysuitCoverage = null;
-        BitSet pantsCoverage = null;
-        BitSet necklaceCoverage = null;
+        var masks = new ClothingPixelMask.LayerMasks(player, model, state);
         var armOverlay = right ? SkinModifier.OverlayPart.RIGHT_ARM : SkinModifier.OverlayPart.LEFT_ARM;
         var sleeveOverlay = right ? SkinModifier.OverlayPart.RIGHT_SLEEVE : SkinModifier.OverlayPart.LEFT_SLEEVE;
         var sleeveOption = right ? PlayerModelPart.RIGHT_SLEEVE : PlayerModelPart.LEFT_SLEEVE;
@@ -44,17 +41,7 @@ public final class StyleFirstPersonOverlayRender {
                 boolean drawSleeve = sleeve.visible && modifier.rendersOverlayPart(sleeveOverlay);
                 if (!drawArm && !drawSleeve) continue;
 
-                var texture = modifier.getTexture(model);
-                if (modifier instanceof BodysuitSkinModifier) {
-                    if (bodysuitCoverage == null) bodysuitCoverage = ClothingPixelMask.forBodysuit(player, model, state);
-                    texture = ClothingPixelMask.mask(texture, bodysuitCoverage);
-                } else if (state.isNecklaceModifier(modifier)) {
-                    if (necklaceCoverage == null) necklaceCoverage = ClothingPixelMask.forNecklace(player, model, state);
-                    texture = ClothingPixelMask.mask(texture, necklaceCoverage);
-                } else if (state.isPantsModifier(modifier)) {
-                    if (pantsCoverage == null) pantsCoverage = ClothingPixelMask.forPants(player, model, state);
-                    texture = ClothingPixelMask.mask(texture, pantsCoverage);
-                }
+                var texture = masks.texture(modifier);
                 var vertices = buffer.getBuffer(modifier.getRenderType(texture));
                 if (drawArm) arm.render(poseStack, vertices, light, OverlayTexture.NO_OVERLAY, modifier.getColor());
                 if (drawSleeve) sleeve.render(poseStack, vertices, light, OverlayTexture.NO_OVERLAY, modifier.getColor());
@@ -67,7 +54,7 @@ public final class StyleFirstPersonOverlayRender {
             }
 
             for (SkinHighlight highlight : state.getHighlights()) {
-                var texture = highlight.getTexture(model);
+                var texture = masks.texture(highlight);
                 boolean tintedEmissive = highlight.isEmissive() && highlight.tintOnEmissive();
                 var renderType = tintedEmissive ? SkinRenderTypes.emissiveTinted(texture) : RenderType.entityTranslucent(texture);
                 int highlightLight = highlight.isEmissive() ? LightTexture.FULL_BRIGHT : light;

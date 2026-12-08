@@ -6,6 +6,7 @@ import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.ChemSkin
 import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.SkinModifier;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.SkinModifierManager;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.SkinModifierState;
+import com.perigrine3.styleoversubstance.styleoversubstance.compat.cybernetics.BodyClothing;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -69,11 +70,16 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
     private void styleoversubstance$hideVanillaOuterLayers(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight, CallbackInfo ci) {
         this.styleoversubstance$visibilityModified = false;
 
-        if (!((Object) this instanceof PlayerRenderer)) return;
-        if (!(entity instanceof AbstractClientPlayer player)) return;
         if (!(this.model instanceof PlayerModel<?> playerModel)) return;
 
-        SkinModifierState state = SkinModifierManager.getPlayerSkinState(player);
+        SkinModifierState state;
+        if ((Object) this instanceof PlayerRenderer && entity instanceof AbstractClientPlayer player) {
+            state = SkinModifierManager.getPlayerSkinState(player);
+        } else if (entity instanceof BodyClothing body && !body.styleoversubstance$getClothing().isEmpty()) {
+            state = SkinModifierManager.getMobSkinState(entity);
+        } else {
+            return;
+        }
         if (state == null) return;
 
         EnumSet<SkinModifier.HideVanilla> hideMask = state.getHideMask();

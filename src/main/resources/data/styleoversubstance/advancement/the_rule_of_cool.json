@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "styleoversubstance:glasses1"
+    },
+    "title": {
+      "translate": "advancement.styleoversubstance.the_rule_of_cool.title"
+    },
+    "description": {
+      "translate": "advancement.styleoversubstance.the_rule_of_cool.description"
+    }
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

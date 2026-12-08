@@ -2,8 +2,10 @@ package com.perigrine3.styleoversubstance.styleoversubstance.item;
 
 import com.perigrine3.createcybernetics.common.attributes.ModAttributes;
 import com.perigrine3.styleoversubstance.styleoversubstance.Styleoversubstance;
+import com.perigrine3.styleoversubstance.styleoversubstance.gui.menu.VisorMenu.Layout;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.clothing.DatapackClothingItem;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.clothing.StyleClothingItem;
+import com.perigrine3.styleoversubstance.styleoversubstance.item.clothing.VisorItem;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.cyberware.skin.ChemSkinItem;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.cyberware.skin.PlasticCasingItem;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.cyberware.skin.SkinWatchItem;
@@ -18,16 +20,24 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.time.Month;
+import java.time.YearMonth;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Styleoversubstance.MODID);
+    private static final Month STARTUP_MONTH = YearMonth.now(ZoneOffset.UTC).getMonth();
+    private static final List<DeferredItem<?>> HOLIDAY_CLOTHING = new ArrayList<>();
+
     public static final DeferredItem<Item> CUSTOM_CLOTHING = ITEMS.register("custom_clothing",
             () -> new DatapackClothingItem(new Item.Properties()));
 
 
-//BASIC ITEMS & COMPONENTS
+//BASIC ITEMS
     //FABRICS
     public static final DeferredItem<Item> BASIC_FABRIC = ITEMS.register("basic_fabric",
             () -> new Item(new Item.Properties()) {
@@ -84,22 +94,14 @@ public class ModItems {
                 public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
                     tooltipComponents.add(Component.translatable("tooltip.styleoversubstance.clothing_module"));
                 }});
-    //COMPONENTS
+    //OTHER
 
 
 
 //HEAD
-    public static final DeferredItem<Item> BALACLAVA = ITEMS.register("balaclava",
+    public static final Optional<DeferredItem<StyleClothingItem>> SANTA_HAT = registerHolidayClothing(Month.DECEMBER, "santa_hat",
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> CAP = ITEMS.register("cap",
-            () -> new StyleClothingItem(new Item.Properties()));
-    public static final DeferredItem<Item> VISOR1 = ITEMS.register("visor1",
-            () -> new StyleClothingItem(new Item.Properties()));
-    public static final DeferredItem<Item> GLASSES1 = ITEMS.register("glasses1",
-            () -> new StyleClothingItem(new Item.Properties()));
-    public static final DeferredItem<Item> GLASSES2 = ITEMS.register("glasses2",
-            () -> new StyleClothingItem(new Item.Properties()));
-    public static final DeferredItem<Item> MONOVISOR = ITEMS.register("monovisor",
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> GM08 = ITEMS.register("gm08",
             () -> new StyleClothingItem(new Item.Properties()));
@@ -111,11 +113,10 @@ public class ModItems {
     public static final DeferredItem<Item> TRAUMA_TEAM_HELMET = ITEMS.register("trauma_team_helmet",
             () -> new StyleClothingItem(new Item.Properties(), "head", new StyleClothingItem.WornModifier(Attributes.ARMOR,
                     new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "trauma_team_helmet_armor"), 2.0, AttributeModifier.Operation.ADD_VALUE))));
-    public static final DeferredItem<Item> ONI_MASK = ITEMS.register("oni_mask",
-            () -> new StyleClothingItem(new Item.Properties(), "head", new StyleClothingItem.WornModifier(Attributes.ARMOR,
-                    new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "oni_mask_armor"), 1.0, AttributeModifier.Operation.ADD_VALUE))));
+    public static final DeferredItem<Item> BIKE_HELMET = ITEMS.register("bike_helmet",
+            () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> NETRUNNER_HELM = ITEMS.register("netrunner_helm",
-            () -> new StyleClothingItem(new Item.Properties(), "head", new StyleClothingItem.WornModifier(ModAttributes.RAM,
+            () -> new VisorItem(new Item.Properties(), Layout.NETRUNNER_HELM, new StyleClothingItem.WornModifier(ModAttributes.RAM,
                             new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "netrunner_helm_ram"), 2.0, AttributeModifier.Operation.ADD_VALUE)),
                     new StyleClothingItem.WornModifier(ModAttributes.RAM_REGEN,
                             new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "netrunner_helm_ram_regen"), 1.0, AttributeModifier.Operation.ADD_VALUE))));
@@ -123,21 +124,42 @@ public class ModItems {
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> GUNSLINGER_HAT = ITEMS.register("gunslinger_hat",
             () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> USHANKA = ITEMS.register("ushanka",
+            () -> new StyleClothingItem(new Item.Properties()));
+
+//FACE
+    public static final DeferredItem<Item> BALACLAVA = ITEMS.register("balaclava",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> VISOR1 = ITEMS.register("visor1",
+            () -> new VisorItem(new Item.Properties(), Layout.VISOR_GLASSES));
+    public static final DeferredItem<Item> GLASSES1 = ITEMS.register("glasses1",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> GLASSES2 = ITEMS.register("glasses2",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> MONOVISOR = ITEMS.register("monovisor",
+            () -> new VisorItem(new Item.Properties(), Layout.MONOVISOR));
+    public static final DeferredItem<Item> ONI_MASK = ITEMS.register("oni_mask",
+            () -> new StyleClothingItem(new Item.Properties(), "face", new StyleClothingItem.WornModifier(Attributes.ARMOR,
+                    new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "oni_mask_armor"), 1.0, AttributeModifier.Operation.ADD_VALUE))));
+    public static final DeferredItem<Item> RESPIRATOR = ITEMS.register("respirator",
+            () -> new StyleClothingItem(new Item.Properties()));
 
 //NECKLACE
     public static final DeferredItem<Item> MESSY_TIE = ITEMS.register("messy_tie",
-            () -> new StyleClothingItem(new Item.Properties(), "head", new StyleClothingItem.WornModifier(ModAttributes.HAGGLING,
+            () -> new StyleClothingItem(new Item.Properties(), "necklace", new StyleClothingItem.WornModifier(ModAttributes.HAGGLING,
                     new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "messy_tie_haggling"), -0.2, AttributeModifier.Operation.ADD_VALUE))));
     public static final DeferredItem<Item> TIE = ITEMS.register("tie",
-            () -> new StyleClothingItem(new Item.Properties(), "head", new StyleClothingItem.WornModifier(Attributes.ARMOR,
+            () -> new StyleClothingItem(new Item.Properties(), "necklace", new StyleClothingItem.WornModifier(Attributes.ARMOR,
                     new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "tie_haggling"), 0.2, AttributeModifier.Operation.ADD_VALUE))));
     public static final DeferredItem<Item> SCARF = ITEMS.register("scarf",
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> GOLD_CHAIN = ITEMS.register("gold_chain",
             () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> ASCOT = ITEMS.register("ascot",
+            () -> new StyleClothingItem(new Item.Properties()));
 
 
-    //BACK
+//BACK
     public static final DeferredItem<Item> LEATHER_JACKET1 = ITEMS.register("leather_jacket1",
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> EMT_JACKET = ITEMS.register("emt_jacket",
@@ -162,38 +184,88 @@ public class ModItems {
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> LEATHER_TRENCHCOAT = ITEMS.register("leather_trenchcoat",
             () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> PONCHO = ITEMS.register("poncho",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> TECHWEAR_PONCHO = ITEMS.register("techwear_poncho",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> PUNKLIN_JACKET = ITEMS.register("punklin_jacket",
+            () -> new StyleClothingItem(new Item.Properties()));
 
 //BRACELET
+    public static final DeferredItem<Item> HOLOWATCH = ITEMS.register("holowatch",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> CHAIN_BRACELET = ITEMS.register("chain_bracelet",
+            () -> new StyleClothingItem(new Item.Properties()));
+
 //BODY
     public static final DeferredItem<Item> NETRUNNING_BODYSUIT = ITEMS.register("netrunning_bodysuit",
-            () -> new StyleClothingItem(new Item.Properties(), "head", new StyleClothingItem.WornModifier(ModAttributes.RAM,
+            () -> new StyleClothingItem(new Item.Properties(), "body", new StyleClothingItem.WornModifier(ModAttributes.RAM,
                             new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "netrunning_bodysuit_ram"), 4.0, AttributeModifier.Operation.ADD_VALUE)),
                     new StyleClothingItem.WornModifier(ModAttributes.RAM_REGEN,
                             new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "netrunning_bodysuit_ram_regen"), 2.0, AttributeModifier.Operation.ADD_VALUE))));
     public static final DeferredItem<Item> NETRUNNING_UNITARD = ITEMS.register("netrunning_unitard",
-            () -> new StyleClothingItem(new Item.Properties(), "head", new StyleClothingItem.WornModifier(ModAttributes.RAM,
+            () -> new StyleClothingItem(new Item.Properties(), "body", new StyleClothingItem.WornModifier(ModAttributes.RAM,
                             new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "netrunning_unitard_ram"), 3.0, AttributeModifier.Operation.ADD_VALUE)),
                     new StyleClothingItem.WornModifier(ModAttributes.RAM_REGEN,
                             new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "netrunning_unitard_ram_regen"), 3.0, AttributeModifier.Operation.ADD_VALUE))));
     public static final DeferredItem<Item> MAXTAC_BODYSUIT = ITEMS.register("maxtac_bodysuit",
-            () -> new StyleClothingItem(new Item.Properties(), "head", new StyleClothingItem.WornModifier(Attributes.ARMOR,
+            () -> new StyleClothingItem(new Item.Properties(), "body", new StyleClothingItem.WornModifier(Attributes.ARMOR,
                             new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "maxtac_bodysuit_armor"), 7.0, AttributeModifier.Operation.ADD_VALUE))));
     public static final DeferredItem<Item> TRAUMA_TEAM_PADDED_ARMOR = ITEMS.register("trauma_team_padded_armor",
-            () -> new StyleClothingItem(new Item.Properties(), "head", new StyleClothingItem.WornModifier(Attributes.ARMOR,
+            () -> new StyleClothingItem(new Item.Properties(), "body", new StyleClothingItem.WornModifier(Attributes.ARMOR,
                             new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "trauma_team_padded_armor_armor"), 5.0, AttributeModifier.Operation.ADD_VALUE))));
     public static final DeferredItem<Item> JUMPSUIT = ITEMS.register("jumpsuit",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> FANCY_DRESS = ITEMS.register("fancy_dress",
             () -> new StyleClothingItem(new Item.Properties()));
 
     public static final DeferredItem<Item> DRESS_SHIRT = ITEMS.register("dress_shirt",
             () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> DRESS_SHIRT_AND_VEST = ITEMS.register("dress_shirt_and_vest",
+            () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> TANK_TOP = ITEMS.register("tank_top",
             () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> TSHIRT = ITEMS.register("tshirt",
+            () -> new StyleClothingItem(new Item.Properties()) {
+                @Override
+                public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+                    super.appendHoverText(stack, context, tooltip, flag);
+                    tooltip.add(Component.translatable("tooltip.styleoversubstance.tshirt.decal"));
+                }
+            });
+    public static final DeferredItem<Item> ARMORED_VEST = ITEMS.register("armored_vest",
+            () -> new StyleClothingItem(new Item.Properties(), "body", new StyleClothingItem.WornModifier(Attributes.ARMOR,
+                    new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "armored_vest_armor"), 4.0, AttributeModifier.Operation.ADD_VALUE))));
 
 //BUNDLE
 //QUIVER
 //HANDS
+    public static final DeferredItem<Item> FINGERLESS_GLOVES = ITEMS.register("fingerless_gloves",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> ARMORED_GAUNTLETS = ITEMS.register("armored_gauntlets",
+            () -> new StyleClothingItem(new Item.Properties(), "hands", new StyleClothingItem.WornModifier(Attributes.ARMOR,
+                    new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "armored_gauntlets_armor"), 1.0, AttributeModifier.Operation.ADD_VALUE))));
 //RING
 //BELT
+    public static final DeferredItem<Item> RUGGED_METAL_BELT = ITEMS.register("rugged_metal_belt",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> THICK_BELT_IRON = ITEMS.register("thick_belt_iron",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> THICK_BELT_GOLD = ITEMS.register("thick_belt_gold",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> BULLSKULL_BELT_IRON = ITEMS.register("bullskull_belt_iron",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> BULLSKULL_BELT_GOLD = ITEMS.register("bullskull_belt_gold",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> THIN_BELT_IRON = ITEMS.register("thin_belt_iron",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> THIN_BELT_GOLD = ITEMS.register("thin_belt_gold",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> STRAP_BELT_GOLD = ITEMS.register("strap_belt_gold",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> SUSPENDERS = ITEMS.register("suspenders",
+            () -> new StyleClothingItem(new Item.Properties()));
+
 //CHARM
 //PANTS
     public static final DeferredItem<Item> CAMO_PANTS = ITEMS.register("camo_pants",
@@ -206,6 +278,10 @@ public class ModItems {
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> TECHWEAR_PANTS = ITEMS.register("techwear_pants",
             () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> LEATHER_PANTS = ITEMS.register("leather_pants",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> KHAKI_PANTS = ITEMS.register("khaki_pants",
+            () -> new StyleClothingItem(new Item.Properties()));
 
 //FEET
     public static final DeferredItem<Item> SNEAKERS = ITEMS.register("sneakers",
@@ -217,6 +293,8 @@ public class ModItems {
     public static final DeferredItem<Item> LEATHER_COMBAT_BOOTS = ITEMS.register("leather_combat_boots",
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> LEATHER_HEELED_BOOTS = ITEMS.register("leather_heeled_boots",
+            () -> new StyleClothingItem(new Item.Properties()));
+    public static final DeferredItem<Item> LOAFERS = ITEMS.register("loafers",
             () -> new StyleClothingItem(new Item.Properties()));
 
 
@@ -323,6 +401,25 @@ public class ModItems {
 
 
 
+
+    /**
+     * Registers clothing for the specified UTC month at startup and adds it to the clothing tab.
+     * The returned handle is empty outside that month.
+     */
+    public static <T extends StyleClothingItem> Optional<DeferredItem<T>> registerHolidayClothing(
+            Month month, String name, Supplier<T> supplier) {
+        if (STARTUP_MONTH != month) {
+            return Optional.empty();
+        }
+
+        DeferredItem<T> item = ITEMS.register(name, supplier);
+        HOLIDAY_CLOTHING.add(item);
+        return Optional.of(item);
+    }
+
+    static List<DeferredItem<?>> holidayClothing() {
+        return List.copyOf(HOLIDAY_CLOTHING);
+    }
 
     public static <T extends Item> DeferredItem<T> registerIfLoaded(String modid, String name, Supplier<T> supplier) {
         if (ModList.get().isLoaded(modid)) {

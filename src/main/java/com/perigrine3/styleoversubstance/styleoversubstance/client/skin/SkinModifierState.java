@@ -14,6 +14,8 @@ public class SkinModifierState {
 
     private final List<SkinModifier> jacketModifiers = new ArrayList<>();
     private final List<SkinModifier> necklaceModifiers = new ArrayList<>();
+    private final List<SkinModifier> tieModifiers = new ArrayList<>();
+    private SkinModifier vestTieMask;
 
     void addJacketModifier(SkinModifier modifier) {
         addPantsCoveringModifier(modifier);
@@ -31,6 +33,23 @@ public class SkinModifierState {
 
     boolean isNecklaceModifier(SkinModifier modifier) {
         return necklaceModifiers.contains(modifier);
+    }
+
+    void addTieModifier(SkinModifier modifier) {
+        addNecklaceModifier(modifier);
+        tieModifiers.add(modifier);
+    }
+
+    List<SkinModifier> getTieModifiers() {
+        return tieModifiers;
+    }
+
+    void setVestTieMask(SkinModifier mask) {
+        vestTieMask = mask;
+    }
+
+    SkinModifier getVestTieMask() {
+        return vestTieMask;
     }
 
     void addPantsModifier(SkinModifier modifier) {
@@ -71,6 +90,7 @@ public class SkinModifierState {
         pantsModifiers.remove(modifier);
         jacketModifiers.remove(modifier);
         necklaceModifiers.remove(modifier);
+        tieModifiers.remove(modifier);
         pantsCoveringModifiers.remove(modifier);
         return modifiers.remove(modifier);
     }
@@ -80,6 +100,8 @@ public class SkinModifierState {
         pantsModifiers.clear();
         jacketModifiers.clear();
         necklaceModifiers.clear();
+        tieModifiers.clear();
+        vestTieMask = null;
         pantsCoveringModifiers.clear();
         clearHighlights();
     }

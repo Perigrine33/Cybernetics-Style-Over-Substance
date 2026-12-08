@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/thin_belt_iron",
+    "layer1": "styleoversubstance:item/thin_belt_iron_dye"
+  }
+}

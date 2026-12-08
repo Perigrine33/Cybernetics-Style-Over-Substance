@@ -1,5 +1,6 @@
 package com.perigrine3.styleoversubstance.styleoversubstance.api;
 
+import com.perigrine3.styleoversubstance.styleoversubstance.compat.cybernetics.BodyClothing;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -122,6 +123,10 @@ public final class StyleClothingApi {
     public static Optional<EquippedStyleItem> findFirst(LivingEntity entity, Predicate<ItemStack> predicate) {
         if (entity == null || predicate == null) return Optional.empty();
 
+        if (entity.level().isClientSide() && entity instanceof BodyClothing body) {
+            return body.styleoversubstance$getClothing().stream().filter(item -> predicate.test(item.stack())).findFirst();
+        }
+
         LivingEntity resolvedEntity = resolveVisualEntity(entity);
         if (resolvedEntity == null) return Optional.empty();
 
@@ -152,6 +157,10 @@ public final class StyleClothingApi {
 
     public static List<EquippedStyleItem> findAll(LivingEntity entity, Predicate<ItemStack> predicate) {
         if (entity == null || predicate == null) return Collections.emptyList();
+
+        if (entity.level().isClientSide() && entity instanceof BodyClothing body) {
+            return body.styleoversubstance$getClothing().stream().filter(item -> predicate.test(item.stack())).toList();
+        }
 
         LivingEntity resolvedEntity = resolveVisualEntity(entity);
         if (resolvedEntity == null) return Collections.emptyList();

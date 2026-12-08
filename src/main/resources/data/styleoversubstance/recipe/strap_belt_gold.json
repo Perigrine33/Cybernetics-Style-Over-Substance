@@ -1,0 +1,15 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:synthweave_fabric" },
+    "G": { "item": "minecraft:gold_ingot" }
+  },
+  "pattern": [
+    "     ",
+    " LLL ",
+    " L L ",
+    " LGLL",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:strap_belt_gold", "count": 1 }
+}

@@ -6,6 +6,8 @@ import com.perigrine3.createcybernetics.entity.client.models.CyberzombieModel;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.model.PlayerAttachmentLayer;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.model.PlayerAttachmentManager;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.model.PlayerAttachmentState;
+import com.perigrine3.styleoversubstance.styleoversubstance.compat.cybernetics.BodyClothing;
+import com.perigrine3.styleoversubstance.styleoversubstance.mixin.client.PlayerModelAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HierarchicalModel;
@@ -27,12 +29,19 @@ import net.minecraft.world.entity.player.Player;
 import top.theillusivec4.curios.api.CuriosApi;
 
 public final class MobClothingLayer<T extends Mob, M extends EntityModel<T>> extends RenderLayer<T, M> {
-    private final PlayerModel<T> clothingModel = new PlayerModel<>(
-            LayerDefinition.create(PlayerModel.createMesh(new CubeDeformation(0.02F), false), 64, 64).bakeRoot(), false);
+    private final PlayerModel<T> wideClothingModel = createClothingModel(false);
+    private final PlayerModel<T> slimClothingModel;
 
     public MobClothingLayer(RenderLayerParent<T, M> parent) {
         super(parent);
-        clothingModel.young = false;
+        slimClothingModel = parent.getModel() instanceof PlayerModel<?> ? createClothingModel(true) : null;
+    }
+
+    private PlayerModel<T> createClothingModel(boolean slim) {
+        PlayerModel<T> model = new PlayerModel<>(
+                LayerDefinition.create(PlayerModel.createMesh(new CubeDeformation(0.02F), slim), 64, 64).bakeRoot(), slim);
+        model.young = false;
+        return model;
     }
 
     @Override
@@ -41,41 +50,53 @@ public final class MobClothingLayer<T extends Mob, M extends EntityModel<T>> ext
                        float netHeadYaw, float headPitch) {
         var viewer = Minecraft.getInstance().getCameraEntity();
         if (viewer instanceof Player player ? mob.isInvisibleTo(player) : mob.isInvisible()) return;
-        if (CuriosApi.getCuriosInventory(mob).map(inventory -> inventory.findFirstCurio(stack -> !stack.isEmpty()).isEmpty())
-                .orElse(true)) return;
+        if (mob instanceof BodyClothing body) {
+            if (body.styleoversubstance$getClothing().isEmpty()) return;
+        } else if (CuriosApi.getCuriosInventory(mob).map(inventory -> inventory.findFirstCurio(stack -> !stack.isEmpty()).isEmpty())
+                .orElse(true)) {
+            return;
+        }
 
         SkinModifierState overlays = SkinModifierManager.getMobSkinState(mob);
         PlayerAttachmentState attachments = PlayerAttachmentManager.getMobState(mob);
+        boolean slim = mob instanceof BodyClothing && slimClothingModel != null
+                && getParentModel() instanceof PlayerModelAccessor accessor
+                && accessor.styleoversubstance$isSlim();
+        PlayerModel<T> clothingModel = slim ? slimClothingModel : wideClothingModel;
+        PlayerSkin.Model modelType = slim ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE;
         clothingModel.setAllVisible(true);
 
         poseStack.pushPose();
         try {
             if (getParentModel() instanceof HierarchicalModel<?> cyberModel
                     && (cyberModel instanceof CyberzombieModel<?> || cyberModel instanceof CyberskeletonModel<?>)) {
-                ModelPart waist = cyberModel.root().getChild("waist");
+                // Cybernetics may expose the waist directly or return its enclosing root.
+                ModelPart root = cyberModel.root();
+                ModelPart waist = root.hasChild("waist") ? root.getChild("waist") : root;
                 ModelPart body = waist.getChild("body");
                 waist.translateAndRotate(poseStack);
                 body.translateAndRotate(poseStack);
                 clothingModel.body.loadPose(PartPose.ZERO);
-                copyLimbs(body.getChild("head"), body.getChild("rightArm"), body.getChild("leftArm"),
+                copyLimbs(clothingModel, body.getChild("head"), body.getChild("rightArm"), body.getChild("leftArm"),
                         body.getChild("rightLeg"), body.getChild("leftLeg"));
             } else if (getParentModel() instanceof HumanoidModel<?> humanoid) {
                 clothingModel.body.copyFrom(humanoid.body);
-                copyLimbs(humanoid.head, humanoid.rightArm, humanoid.leftArm, humanoid.rightLeg, humanoid.leftLeg);
+                copyLimbs(clothingModel, humanoid.head, humanoid.rightArm, humanoid.leftArm, humanoid.rightLeg, humanoid.leftLeg);
                 if (humanoid.young) {
-                    renderBaby(mob, overlays, attachments, poseStack, buffer, light);
+                    renderBaby(mob, clothingModel, modelType, overlays, attachments, poseStack, buffer, light);
                     return;
                 }
             } else {
                 return;
             }
-            renderClothing(mob, overlays, attachments, poseStack, buffer, light);
+            renderClothing(mob, clothingModel, modelType, overlays, attachments, poseStack, buffer, light);
         } finally {
             poseStack.popPose();
         }
     }
 
-    private void copyLimbs(ModelPart head, ModelPart rightArm, ModelPart leftArm, ModelPart rightLeg, ModelPart leftLeg) {
+    private void copyLimbs(PlayerModel<T> clothingModel, ModelPart head, ModelPart rightArm, ModelPart leftArm,
+                           ModelPart rightLeg, ModelPart leftLeg) {
         clothingModel.head.copyFrom(head);
         clothingModel.rightArm.copyFrom(rightArm);
         clothingModel.leftArm.copyFrom(leftArm);
@@ -89,7 +110,8 @@ public final class MobClothingLayer<T extends Mob, M extends EntityModel<T>> ext
         clothingModel.leftPants.copyFrom(clothingModel.leftLeg);
     }
 
-    private void renderBaby(T mob, SkinModifierState overlays, PlayerAttachmentState attachments,
+    private void renderBaby(T mob, PlayerModel<T> clothingModel, PlayerSkin.Model modelType,
+                            SkinModifierState overlays, PlayerAttachmentState attachments,
                             PoseStack poseStack, MultiBufferSource buffer, int light) {
         // Vanilla humanoid models draw the baby's head and body at different scales.
         poseStack.pushPose();
@@ -99,7 +121,7 @@ public final class MobClothingLayer<T extends Mob, M extends EntityModel<T>> ext
             clothingModel.hat.visible = true;
             poseStack.scale(0.75F, 0.75F, 0.75F);
             poseStack.translate(0.0F, 1.0F, 0.0F);
-            renderClothing(mob, overlays, attachments, poseStack, buffer, light);
+            renderClothing(mob, clothingModel, modelType, overlays, attachments, poseStack, buffer, light);
         } finally {
             poseStack.popPose();
         }
@@ -109,16 +131,17 @@ public final class MobClothingLayer<T extends Mob, M extends EntityModel<T>> ext
         clothingModel.hat.visible = false;
         poseStack.scale(0.5F, 0.5F, 0.5F);
         poseStack.translate(0.0F, 1.5F, 0.0F);
-        renderClothing(mob, overlays, attachments, poseStack, buffer, light);
+        renderClothing(mob, clothingModel, modelType, overlays, attachments, poseStack, buffer, light);
     }
 
-    private void renderClothing(T mob, SkinModifierState overlays, PlayerAttachmentState attachments,
+    private void renderClothing(T mob, PlayerModel<T> clothingModel, PlayerSkin.Model modelType,
+                                SkinModifierState overlays, PlayerAttachmentState attachments,
                                 PoseStack poseStack, MultiBufferSource buffer, int light) {
-        PlayerSkin.Model modelType = PlayerSkin.Model.WIDE;
         SkinLayerHandler.renderOverlays(mob, modelType, clothingModel, overlays, poseStack, buffer, light);
+        var masks = new ClothingPixelMask.LayerMasks(mob, modelType, overlays);
 
         for (SkinHighlight highlight : overlays.getHighlights()) {
-            var texture = highlight.getTexture(modelType);
+            var texture = masks.texture(highlight);
             boolean tintedEmissive = highlight.isEmissive() && highlight.tintOnEmissive();
             var type = tintedEmissive ? SkinRenderTypes.emissiveTinted(texture) : RenderType.entityTranslucent(texture);
             int color = highlight.isEmissive() && !tintedEmissive ? -1 : highlight.getColor();

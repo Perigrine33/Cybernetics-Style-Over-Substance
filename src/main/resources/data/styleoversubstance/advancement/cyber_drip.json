@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "styleoversubstance:armored_vest"
+    },
+    "title": {
+      "translate": "advancement.styleoversubstance.cyber_drip.title"
+    },
+    "description": {
+      "translate": "advancement.styleoversubstance.cyber_drip.description"
+    }
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

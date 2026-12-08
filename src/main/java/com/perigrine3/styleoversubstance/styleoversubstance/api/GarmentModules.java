@@ -10,8 +10,8 @@ import static com.perigrine3.createcybernetics.item.ModItems.BRAINUPGRADES_RAMDE
 
 public final class GarmentModules {
     public static final int BATTERY_CAPACITY = 2500;
-    public static final double ARMOR_PER_PLATE = 2.0;
-    public static final double TOUGHNESS_PER_PLATE = 2.0;
+    public static final double ARMOR_PER_PLATE = 1.0;
+    public static final double TOUGHNESS_PER_PLATE = 1.0;
     public static final int FIRE_PROTECTION_PERCENT = 7;
     public static final int FARADAY_PERCENT = 10;
 

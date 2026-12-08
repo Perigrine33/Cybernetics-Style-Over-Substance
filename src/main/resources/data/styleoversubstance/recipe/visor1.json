@@ -5,14 +5,17 @@
     "S": {
       "item": "createcybernetics:plastic_sheet"
     },
+    "H": {
+      "item": "createcybernetics:eyeupgrades_hudjack"
+    },
     "G": {
-      "tag": "minecraft:glass_blocks"
+      "tag": "c:glass_panes"
     }
   },
   "pattern": [
     "     ",
     "S   S",
-    "S   S",
+    "S H S",
     "GGGGG",
     "GGGGG"
   ],

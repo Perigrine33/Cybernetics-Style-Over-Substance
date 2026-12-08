@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/respirator",
+    "layer1": "styleoversubstance:item/respirator_dye1",
+    "layer2": "styleoversubstance:item/respirator_dye2"
+  }
+}

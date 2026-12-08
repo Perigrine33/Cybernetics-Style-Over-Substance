@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "styleoversubstance:item/skinupgrades_skinwatch"
+    "layer0": "styleoversubstance:item/skinupgrades_skinwatch",
+    "layer1": "styleoversubstance:item/skinupgrades_skinwatch_dye"
   }
 }

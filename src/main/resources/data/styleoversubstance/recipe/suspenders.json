@@ -1,0 +1,14 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "I": { "item": "minecraft:gold_nugget" }
+  },
+  "pattern": [
+    "LL LL",
+    "L L L",
+    " L L ",
+    " ILI "
+  ],
+  "result": { "id": "styleoversubstance:suspenders", "count": 1 }
+}

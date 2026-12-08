@@ -1,0 +1,15 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "M": { "item": "minecraft:gold_ingot" }
+  },
+  "pattern": [
+    "     ",
+    " LLL ",
+    "LL LL",
+    " LML ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:thick_belt_gold", "count": 1 }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "accept_mirrored": true,
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "T": {
+      "item": "createcybernetics:titaniumingot"
+    },
+    "G": {
+      "item": "createcybernetics:component_graphicscard"
+    },
+    "L": {
+      "item": "styleoversubstance:module_leds"
+    }
+  },
+  "pattern": [
+    "     ",
+    " TTT ",
+    "ITTTI",
+    "ILGLI",
+    " TTT "
+  ],
+  "result": {
+    "id": "styleoversubstance:netrunner_helm",
+    "count": 1
+  }
+}

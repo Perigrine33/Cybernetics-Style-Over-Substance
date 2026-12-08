@@ -96,18 +96,20 @@ public final class GarmentTableCrafting {
         return result;
     }
 
-    public static void consumeInputs(GarmentTableBlockEntity blockEntity) {
-        if (!(blockEntity.getLevel() instanceof ServerLevel)) return;
+    public static boolean consumeInputs(GarmentTableBlockEntity blockEntity) {
+        if (!(blockEntity.getLevel() instanceof ServerLevel)) return false;
 
         ItemStack existingGarment = findExistingGarment(blockEntity);
 
-        if (existingGarment.isEmpty()) {
+        boolean constructed = existingGarment.isEmpty();
+        if (constructed) {
             consumeConstructionInputs(blockEntity);
         } else {
             consumeExistingGarmentInputs(blockEntity, existingGarment);
         }
 
         updateResult(blockEntity);
+        return constructed;
     }
 
     private static void consumeConstructionInputs(GarmentTableBlockEntity blockEntity) {

@@ -1,0 +1,13 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "F": { "item": "styleoversubstance:basic_fabric" }
+  },
+  "pattern": [
+    " F F ",
+    "FFFFF",
+    " FFF ",
+    " FFF "
+  ],
+  "result": { "id": "styleoversubstance:tshirt", "count": 1 }
+}

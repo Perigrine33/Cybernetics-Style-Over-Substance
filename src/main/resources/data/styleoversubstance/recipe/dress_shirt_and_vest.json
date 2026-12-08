@@ -1,0 +1,15 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "F": { "item": "styleoversubstance:basic_fabric" },
+    "S": { "item": "styleoversubstance:synthweave_fabric" }
+  },
+  "pattern": [
+    "     ",
+    " F F ",
+    "FSFSF",
+    "FSSSF",
+    " SSS "
+  ],
+  "result": { "id": "styleoversubstance:dress_shirt_and_vest", "count": 1 }
+}

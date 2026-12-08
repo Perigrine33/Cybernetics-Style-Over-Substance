@@ -8,11 +8,17 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 
 @EventBusSubscriber(modid = Styleoversubstance.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class PlayerAttachmentClient {
 
     private PlayerAttachmentClient() {}
+
+    @SubscribeEvent
+    public static void registerAttachmentModels(ModelEvent.RegisterAdditional event) {
+        event.register(SantaHatAttachmentModel.MODEL);
+    }
 
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

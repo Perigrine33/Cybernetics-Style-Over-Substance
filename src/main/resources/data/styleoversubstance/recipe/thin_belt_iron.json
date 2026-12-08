@@ -1,0 +1,16 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "S": { "item": "styleoversubstance:synthweave_fabric" },
+    "N": { "item": "minecraft:iron_ingot" }
+  },
+  "pattern": [
+    "     ",
+    " SLS ",
+    " L L ",
+    " SNS ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:thin_belt_iron", "count": 1 }
+}

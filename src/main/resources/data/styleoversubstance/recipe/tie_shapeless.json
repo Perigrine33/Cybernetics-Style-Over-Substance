@@ -1,5 +1,5 @@
 {
-  "type": "styleoversubstance:crafting_shapeless",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
     {
@@ -7,7 +7,7 @@
     }
   ],
   "result": {
-    "count": 2,
+    "count": 1,
     "id": "styleoversubstance:tie"
   }
 }

@@ -32,7 +32,7 @@ public abstract class CyberneticsFirstPersonSkinMixin {
                                                                       @Local(argsOnly = true) RenderArmEvent event,
                                                                       @Share("clothingCoverage") LocalRef<BitSet> coverage) {
         if (coverage.get() == null) coverage.set(ClothingPixelMask.forPlayer(event.getPlayer(), model));
-        return ClothingPixelMask.apply(original.call(modifier, model), coverage.get());
+        return ClothingPixelMask.mask(original.call(modifier, model), coverage.get());
     }
 
     // Draw the clothes before Cybernetics restores the arm pose and removes its first-person scale.

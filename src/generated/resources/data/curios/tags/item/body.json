@@ -6,6 +6,10 @@
     "styleoversubstance:trauma_team_padded_armor",
     "styleoversubstance:dress_shirt",
     "styleoversubstance:jumpsuit",
-    "styleoversubstance:tank_top"
+    "styleoversubstance:tank_top",
+    "styleoversubstance:tshirt",
+    "styleoversubstance:armored_vest",
+    "styleoversubstance:dress_shirt_and_vest",
+    "styleoversubstance:fancy_dress"
   ]
 }

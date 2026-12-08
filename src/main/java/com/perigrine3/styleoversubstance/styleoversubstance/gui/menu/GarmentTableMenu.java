@@ -5,6 +5,8 @@ import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentData;
 import com.perigrine3.styleoversubstance.styleoversubstance.block.entity.GarmentTableBlockEntity;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.ModMenuTypes;
 import com.perigrine3.styleoversubstance.styleoversubstance.recipe.garment_table.GarmentTableCrafting;
+import com.perigrine3.styleoversubstance.styleoversubstance.event.ClothingAdvancements;
+import net.minecraft.server.level.ServerPlayer;
 import com.perigrine3.styleoversubstance.styleoversubstance.util.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -109,7 +111,9 @@ public class GarmentTableMenu extends AbstractContainerMenu {
 
             @Override
             public void onTake(Player player, ItemStack stack) {
-                GarmentTableCrafting.consumeInputs(blockEntity);
+                if (GarmentTableCrafting.consumeInputs(blockEntity) && player instanceof ServerPlayer serverPlayer) {
+                    ClothingAdvancements.craftedGarment(serverPlayer);
+                }
                 super.onTake(player, stack);
             }
         });

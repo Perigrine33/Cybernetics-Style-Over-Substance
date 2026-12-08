@@ -25,11 +25,20 @@ public class SkinWatchItem extends Item implements ICyberwareItem {
     }
 
     public static boolean hasDisplay(PlayerCyberwareData data) {
-        return data != null && data.hasSpecificItem(ModItems.SKINUPGRADES_SKINWATCH.get(), CyberwareSlot.SKIN)
-                && (data.hasSpecificItem(com.perigrine3.createcybernetics.item.ModItems.BODYPART_SKIN.get(), CyberwareSlot.SKIN)
+        return !getDisplayStack(data).isEmpty();
+    }
+
+    public static ItemStack getDisplayStack(PlayerCyberwareData data) {
+        if (data == null) return ItemStack.EMPTY;
+
+        var watch = data.getInstalledSpecificItem(ModItems.SKINUPGRADES_SKINWATCH.get(), CyberwareSlot.SKIN);
+        if (watch == null) return ItemStack.EMPTY;
+
+        boolean hasCompatibleSkin = data.hasSpecificItem(com.perigrine3.createcybernetics.item.ModItems.BODYPART_SKIN.get(), CyberwareSlot.SKIN)
                 || data.hasSpecificItem(com.perigrine3.createcybernetics.item.ModItems.SKINUPGRADES_SYNTHSKIN.get(), CyberwareSlot.SKIN)
                 || data.hasSpecificItem(ModItems.SKINUPGRADES_PLASTICCASING.get(), CyberwareSlot.SKIN)
-                || data.hasSpecificItem(ModItems.SKINUPGRADES_CHEMSKIN.get(), CyberwareSlot.SKIN));
+                || data.hasSpecificItem(ModItems.SKINUPGRADES_CHEMSKIN.get(), CyberwareSlot.SKIN);
+        return hasCompatibleSkin ? watch.getItem() : ItemStack.EMPTY;
     }
 
     @Override

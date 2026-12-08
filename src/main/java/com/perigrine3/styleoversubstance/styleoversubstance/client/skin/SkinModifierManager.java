@@ -16,13 +16,35 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 
 import java.lang.reflect.Method;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class SkinModifierManager {
     private static final Map<UUID, SkinModifierState> PLAYER_STATES = new HashMap<>();
+    private static final Set<ResourceLocation> BELT_OVERLAYS = Set.of(
+            ModItems.RUGGED_METAL_BELT.getId(),
+            ModItems.THICK_BELT_IRON.getId(),
+            ModItems.THICK_BELT_GOLD.getId(),
+            ModItems.BULLSKULL_BELT_IRON.getId(),
+            ModItems.BULLSKULL_BELT_GOLD.getId(),
+            ModItems.THIN_BELT_IRON.getId(),
+            ModItems.THIN_BELT_GOLD.getId(),
+            ModItems.STRAP_BELT_GOLD.getId(),
+            ModItems.SUSPENDERS.getId());
+    private static final ResourceLocation THIN_BELT_IRON_DYE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/thin_belt_iron_dye.png");
+    private static final ResourceLocation SUSPENDERS_DYE1 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/suspenders_dye1.png");
+    private static final ResourceLocation SUSPENDERS_DYE2 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/suspenders_dye2.png");
+    private static final ResourceLocation LEATHER_PANTS =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/leather_pants.png");
+    private static final ResourceLocation LEATHER_PANTS_DYE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/leather_pants_dye.png");
 
     // ---- MERMOD COMPONENT-BASED MODIFIER DETECTION (soft compat) ----
     private static final ResourceLocation MERMOD_SEA_NECKLACE_ID = ResourceLocation.fromNamespaceAndPath("mermod", "sea_necklace");
@@ -88,6 +110,56 @@ public class SkinModifierManager {
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/camo_pants_dye1.png");
     private static final ResourceLocation CAMO_PANTS_DYE2 =
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/camo_pants_dye2.png");
+    private static final ResourceLocation BIKE_HELMET =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/bike_helmet.png");
+    private static final ResourceLocation BIKE_HELMET_DYE1 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/bike_helmet_dye1.png");
+    private static final ResourceLocation BIKE_HELMET_DYE2 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/bike_helmet_dye2.png");
+
+    private static final ResourceLocation USHANKA =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/ushanka.png");
+    private static final ResourceLocation USHANKA_DYE1 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/ushanka_dye1.png");
+    private static final ResourceLocation USHANKA_DYE2 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/ushanka_dye2.png");
+    private static final ResourceLocation RESPIRATOR =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/respirator.png");
+    private static final ResourceLocation RESPIRATOR_DYE1 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/respirator_dye1.png");
+    private static final ResourceLocation RESPIRATOR_DYE2 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/respirator_dye2.png");
+    private static final ResourceLocation PONCHO_WIDE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/poncho_wide.png");
+    private static final ResourceLocation PONCHO_WIDE_DYE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/poncho_wide_dye.png");
+    private static final ResourceLocation PONCHO_SLIM =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/poncho_slim.png");
+    private static final ResourceLocation PONCHO_SLIM_DYE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/poncho_slim_dye.png");
+    private static final ResourceLocation TECHWEAR_PONCHO =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/techwear_poncho.png");
+    private static final ResourceLocation TECHWEAR_PONCHO_DYE1 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/techwear_poncho_dye1.png");
+    private static final ResourceLocation TECHWEAR_PONCHO_DYE2 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/techwear_poncho_dye2.png");
+    private static final ResourceLocation TSHIRT_WIDE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/tshirt_wide.png");
+    private static final ResourceLocation TSHIRT_SLIM =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/tshirt_slim.png");
+    private static final ResourceLocation TSHIRT_WIDE_DYE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/tshirt_wide_dye.png");
+    private static final ResourceLocation TSHIRT_SLIM_DYE =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/tshirt_slim_dye.png");
+    private static final Map<Integer, ResourceLocation> TSHIRT_DECALS = Arrays.stream(DyeColor.values())
+            .collect(Collectors.toUnmodifiableMap(color -> color.getTextureDiffuseColor() & 0xFFFFFF,
+                    color -> ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID,
+                            "textures/entity/overlays/" + switch (color) {
+                                case LIGHT_BLUE -> "lightblue";
+                                case LIGHT_GRAY -> "lightgray";
+                                default -> color.getName();
+                            } + "_decal.png")));
+
     private static final ResourceLocation ONI_MASK =
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/oni_mask.png");
     private static final ResourceLocation ONI_MASK_DYE1 =
@@ -103,6 +175,13 @@ public class SkinModifierManager {
 
 
     //WIDE VARIANTS
+    private static final ResourceLocation ARMORED_VEST =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/armored_vest.png");
+    private static final ResourceLocation ARMORED_VEST_DYE1 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/armored_vest_dye1.png");
+    private static final ResourceLocation ARMORED_VEST_DYE2 =
+            ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/armored_vest_dye2.png");
+
     private static final ResourceLocation DRESS_SHIRT_WIDE =
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/dress_shirt_wide.png");
     private static final ResourceLocation DRESS_SHIRT_SLIM =
@@ -372,7 +451,7 @@ public class SkinModifierManager {
         return addClothing(player, state);
     }
 
-    static SkinModifierState getMobSkinState(LivingEntity mob) {
+    public static SkinModifierState getMobSkinState(LivingEntity mob) {
         return addClothing(mob, new SkinModifierState());
     }
 
@@ -435,8 +514,8 @@ public class SkinModifierManager {
 
 
 // HEAD
-        if (StyleClothingApi.hasSpecificItem(player, ModItems.BALACLAVA.get(), "head")) {
-            ItemStack balaclava = StyleClothingApi.getSpecificItem(player, ModItems.BALACLAVA.get(), "head");
+        if (StyleClothingApi.hasSpecificItem(player, ModItems.BALACLAVA.get(), "face")) {
+            ItemStack balaclava = StyleClothingApi.getSpecificItem(player, ModItems.BALACLAVA.get(), "face");
             int primaryTint = GarmentData.getPrimaryColor(balaclava, 0xFFFFFFFF);
             int secondaryTint = GarmentData.getSecondaryColor(balaclava, 0xFFFFFFFF);
 
@@ -454,14 +533,14 @@ public class SkinModifierManager {
                         secondaryTint, true, HEAD_OUTER_HIDE));
             }
         }
-        if (StyleClothingApi.hasSpecificItem(player, ModItems.GLASSES1.get(), "head") ||
-                StyleClothingApi.hasSpecificItem(player, ModItems.GLASSES2.get(), "head")) {
+        if (StyleClothingApi.hasSpecificItem(player, ModItems.GLASSES1.get(), "face") ||
+                StyleClothingApi.hasSpecificItem(player, ModItems.GLASSES2.get(), "face")) {
 
             state.addModifier(new SkinModifier(GLASSES, GLASSES,
                     0xFFFFFFFF, false));
         }
-        if (StyleClothingApi.hasSpecificItem(player, ModItems.MONOVISOR.get(), "head")) {
-            ItemStack monovisor = StyleClothingApi.getSpecificItem(player, ModItems.MONOVISOR.get(), "head");
+        if (StyleClothingApi.hasSpecificItem(player, ModItems.MONOVISOR.get(), "face")) {
+            ItemStack monovisor = StyleClothingApi.getSpecificItem(player, ModItems.MONOVISOR.get(), "face");
             int primaryTint = GarmentData.getPrimaryColor(monovisor, 0xFFFFFFFF);
             int secondaryTint = GarmentData.getSecondaryColor(monovisor, 0xFFFFFFFF);
 
@@ -531,8 +610,47 @@ public class SkinModifierManager {
                         0xFFFFFFFF, true, true));
             }
         }
-        if (StyleClothingApi.hasSpecificItem(player, ModItems.ONI_MASK.get(), "head")) {
-            ItemStack oniMask = StyleClothingApi.getSpecificItem(player, ModItems.ONI_MASK.get(), "head");
+        ItemStack bikeHelmet = StyleClothingApi.getSpecificItem(player, ModItems.BIKE_HELMET.get(), "head");
+        if (!bikeHelmet.isEmpty()) {
+            state.addModifier(new SkinModifier(BIKE_HELMET, BIKE_HELMET, 0xFFFFFFFF, true, HEAD_OUTER_HIDE));
+            if (GarmentData.hasPrimaryColor(bikeHelmet)) {
+                state.addModifier(new SkinModifier(BIKE_HELMET_DYE1, BIKE_HELMET_DYE1,
+                        GarmentData.getPrimaryColor(bikeHelmet, 0xFFFFFFFF), true, HEAD_OUTER_HIDE));
+            }
+            if (GarmentData.hasSecondaryColor(bikeHelmet)) {
+                state.addModifier(new SkinModifier(BIKE_HELMET_DYE2, BIKE_HELMET_DYE2,
+                        GarmentData.getSecondaryColor(bikeHelmet, 0xFFFFFFFF), true, HEAD_OUTER_HIDE));
+            }
+        }
+
+        ItemStack ushanka = StyleClothingApi.getSpecificItem(player, ModItems.USHANKA.get(), "head");
+        if (!ushanka.isEmpty()) {
+            state.addModifier(new SkinModifier(USHANKA, USHANKA, 0xFFFFFFFF, true, HEAD_OUTER_HIDE));
+            if (GarmentData.hasPrimaryColor(ushanka)) {
+                state.addModifier(new SkinModifier(USHANKA_DYE1, USHANKA_DYE1,
+                        GarmentData.getPrimaryColor(ushanka, 0xFFFFFFFF), true, HEAD_OUTER_HIDE));
+            }
+            if (GarmentData.hasSecondaryColor(ushanka)) {
+                state.addModifier(new SkinModifier(USHANKA_DYE2, USHANKA_DYE2,
+                        GarmentData.getSecondaryColor(ushanka, 0xFFFFFFFF), true, HEAD_OUTER_HIDE));
+            }
+        }
+
+        ItemStack respirator = StyleClothingApi.getSpecificItem(player, ModItems.RESPIRATOR.get(), "face");
+        if (!respirator.isEmpty()) {
+            state.addModifier(new SkinModifier(RESPIRATOR, RESPIRATOR, 0xFFFFFFFF, true, HEAD_OUTER_HIDE));
+            if (GarmentData.hasPrimaryColor(respirator)) {
+                state.addModifier(new SkinModifier(RESPIRATOR_DYE1, RESPIRATOR_DYE1,
+                        GarmentData.getPrimaryColor(respirator, 0xFFFFFFFF), true, HEAD_OUTER_HIDE));
+            }
+            if (GarmentData.hasSecondaryColor(respirator)) {
+                state.addModifier(new SkinModifier(RESPIRATOR_DYE2, RESPIRATOR_DYE2,
+                        GarmentData.getSecondaryColor(respirator, 0xFFFFFFFF), true, HEAD_OUTER_HIDE));
+            }
+        }
+
+        if (StyleClothingApi.hasSpecificItem(player, ModItems.ONI_MASK.get(), "face")) {
+            ItemStack oniMask = StyleClothingApi.getSpecificItem(player, ModItems.ONI_MASK.get(), "face");
             int primaryTint = GarmentData.getPrimaryColor(oniMask, 0xFFFFFFFF);
             int secondaryTint = GarmentData.getSecondaryColor(oniMask, 0xFFFFFFFF);
 
@@ -570,6 +688,17 @@ public class SkinModifierManager {
 
 
 // BODY
+        ItemStack fancyDress = StyleClothingApi.getSpecificItem(player, ModItems.FANCY_DRESS.get(), "body");
+        if (!fancyDress.isEmpty()) {
+            ResourceLocation base = garmentOverlay("fancy_dress");
+            state.addModifier(new BodysuitSkinModifier(base, base, 0xFFFFFFFF, true, BODY_ONLY_OUTER_HIDE));
+            if (GarmentData.hasPrimaryColor(fancyDress)) {
+                ResourceLocation dye = garmentOverlay("fancy_dress_dye1");
+                state.addModifier(new BodysuitSkinModifier(dye, dye,
+                        GarmentData.getPrimaryColor(fancyDress, 0xFFFFFFFF), true, BODY_ONLY_OUTER_HIDE));
+            }
+        }
+
         ItemStack jumpsuit = StyleClothingApi.getSpecificItem(player, ModItems.JUMPSUIT.get(), "body");
         if (!jumpsuit.isEmpty()) {
             state.addModifier(new BodysuitSkinModifier(JUMPSUIT_WIDE, JUMPSUIT_SLIM,
@@ -588,6 +717,22 @@ public class SkinModifierManager {
             }
         }
 
+        ItemStack tshirt = StyleClothingApi.getSpecificItem(player, ModItems.TSHIRT.get(), "body");
+        if (!tshirt.isEmpty()) {
+            state.addModifier(new BodysuitSkinModifier(TSHIRT_WIDE, TSHIRT_SLIM,
+                    0xFFFFFFFF, true, JACKET_OUTER_HIDE));
+            if (GarmentData.hasPrimaryColor(tshirt)) {
+                state.addModifier(new BodysuitSkinModifier(TSHIRT_WIDE_DYE, TSHIRT_SLIM_DYE,
+                        GarmentData.getPrimaryColor(tshirt, 0xFFFFFFFF), true, JACKET_OUTER_HIDE));
+            }
+            if (GarmentData.hasSecondaryColor(tshirt)) {
+                ResourceLocation decal = TSHIRT_DECALS.get(GarmentData.getSecondaryColor(tshirt, 0) & 0xFFFFFF);
+                if (decal != null) {
+                    state.addModifier(new BodysuitSkinModifier(decal, decal, 0xFFFFFFFF, true, JACKET_OUTER_HIDE));
+                }
+            }
+        }
+
         ItemStack tankTop = StyleClothingApi.getSpecificItem(player, ModItems.TANK_TOP.get(), "body");
         if (!tankTop.isEmpty()) {
             state.addModifier(new BodysuitSkinModifier(TANK_TOP, TANK_TOP,
@@ -597,6 +742,42 @@ public class SkinModifierManager {
                 int primaryTint = GarmentData.getPrimaryColor(tankTop, 0xFFFFFFFF);
                 state.addModifier(new BodysuitSkinModifier(TANK_TOP_DYE, TANK_TOP_DYE,
                         primaryTint, true, TORSO_OUTER_HIDE));
+            }
+        }
+
+        ItemStack armoredVest = StyleClothingApi.getSpecificItem(player, ModItems.ARMORED_VEST.get(), "body");
+        if (!armoredVest.isEmpty()) {
+            state.addModifier(new BodysuitSkinModifier(ARMORED_VEST, ARMORED_VEST,
+                    0xFFFFFFFF, true, TORSO_OUTER_HIDE));
+
+            if (GarmentData.hasPrimaryColor(armoredVest)) {
+                int primaryTint = GarmentData.getPrimaryColor(armoredVest, 0xFFFFFFFF);
+                state.addModifier(new BodysuitSkinModifier(ARMORED_VEST_DYE1, ARMORED_VEST_DYE1,
+                        primaryTint, true, TORSO_OUTER_HIDE));
+            }
+
+            if (GarmentData.hasSecondaryColor(armoredVest)) {
+                int secondaryTint = GarmentData.getSecondaryColor(armoredVest, 0xFFFFFFFF);
+                state.addModifier(new BodysuitSkinModifier(ARMORED_VEST_DYE2, ARMORED_VEST_DYE2,
+                        secondaryTint, true, TORSO_OUTER_HIDE));
+            }
+        }
+
+        ItemStack dressShirtAndVest = StyleClothingApi.getSpecificItem(player, ModItems.DRESS_SHIRT_AND_VEST.get(), "body");
+        if (!dressShirtAndVest.isEmpty()) {
+            ResourceLocation vestWide = garmentOverlay("dress_shirt_and_vest_wide_dye1");
+            ResourceLocation vestSlim = garmentOverlay("dress_shirt_and_vest_slim_dye1");
+            state.setVestTieMask(new SkinModifier(vestWide, vestSlim));
+            state.addModifier(new BodysuitSkinModifier(garmentOverlay("dress_shirt_and_vest_wide"),
+                    garmentOverlay("dress_shirt_and_vest_slim"), 0xFFFFFFFF, true, JACKET_OUTER_HIDE));
+            if (GarmentData.hasPrimaryColor(dressShirtAndVest)) {
+                state.addModifier(new BodysuitSkinModifier(vestWide, vestSlim,
+                        GarmentData.getPrimaryColor(dressShirtAndVest, 0xFFFFFFFF), true, JACKET_OUTER_HIDE));
+            }
+            if (GarmentData.hasSecondaryColor(dressShirtAndVest)) {
+                state.addModifier(new BodysuitSkinModifier(garmentOverlay("dress_shirt_and_vest_wide_dye2"),
+                        garmentOverlay("dress_shirt_and_vest_slim_dye2"),
+                        GarmentData.getSecondaryColor(dressShirtAndVest, 0xFFFFFFFF), true, JACKET_OUTER_HIDE));
             }
         }
 
@@ -689,7 +870,53 @@ public class SkinModifierManager {
             }
         }
 
+// HANDS
+        ItemStack fingerlessGloves = StyleClothingApi.getSpecificItem(player, ModItems.FINGERLESS_GLOVES.get(), "hands");
+        if (!fingerlessGloves.isEmpty()) {
+            addGloveLayer(state, "fingerless_gloves", "", 0xFFFFFFFF);
+            if (GarmentData.hasPrimaryColor(fingerlessGloves)) {
+                addGloveLayer(state, "fingerless_gloves", "_dye", GarmentData.getPrimaryColor(fingerlessGloves, 0xFFFFFFFF));
+            }
+        }
+
+        ItemStack armoredGauntlets = StyleClothingApi.getSpecificItem(player, ModItems.ARMORED_GAUNTLETS.get(), "hands");
+        if (!armoredGauntlets.isEmpty()) {
+            addGloveLayer(state, "armored_gauntlets", "", 0xFFFFFFFF);
+            if (GarmentData.hasPrimaryColor(armoredGauntlets)) {
+                addGloveLayer(state, "armored_gauntlets", "_dye1", GarmentData.getPrimaryColor(armoredGauntlets, 0xFFFFFFFF));
+            }
+            if (GarmentData.hasSecondaryColor(armoredGauntlets)) {
+                addGloveLayer(state, "armored_gauntlets", "_dye2", GarmentData.getSecondaryColor(armoredGauntlets, 0xFFFFFFFF));
+            }
+        }
+
+// BRACELET
+        for (var equipped : StyleClothingApi.findAll(player, ModItems.HOLOWATCH.get())) {
+            if (!equipped.slotIdentifier().equals("bracelet")) {
+                continue;
+            }
+            boolean leftWrist = equipped.slotIndex() % 2 == 1;
+            ItemStack watch = equipped.stack();
+            addHolowatchLayer(state, leftWrist, "", 0xFFFFFFFF);
+            if (GarmentData.hasPrimaryColor(watch)) {
+                addHolowatchLayer(state, leftWrist, "_dye1", GarmentData.getPrimaryColor(watch, 0xFFFFFFFF));
+            }
+            if (GarmentData.hasSecondaryColor(watch)) {
+                addHolowatchLayer(state, leftWrist, "_dye2", GarmentData.getSecondaryColor(watch, 0xFFFFFFFF));
+            }
+        }
+
 // NECKLACE
+        ItemStack ascot = StyleClothingApi.getSpecificItem(player, ModItems.ASCOT.get(), "necklace");
+        if (!ascot.isEmpty()) {
+            ResourceLocation base = garmentOverlay("ascot");
+            state.addNecklaceModifier(new SkinModifier(base, base));
+            if (GarmentData.hasPrimaryColor(ascot)) {
+                ResourceLocation dye = garmentOverlay("ascot_dye");
+                state.addNecklaceModifier(new SkinModifier(dye, dye, GarmentData.getPrimaryColor(ascot, 0xFFFFFFFF), false));
+            }
+        }
+
         ItemStack scarf = StyleClothingApi.getSpecificItem(player, ModItems.SCARF.get(), "necklace");
         if (!scarf.isEmpty()) {
             state.addNecklaceModifier(new SkinModifier(SCARF, SCARF));
@@ -707,11 +934,11 @@ public class SkinModifierManager {
             ItemStack messyTie = StyleClothingApi.getSpecificItem(player, ModItems.MESSY_TIE.get(), "necklace");
             int primaryTint = GarmentData.getPrimaryColor(messyTie, 0xFFFFFFFF);
 
-            state.addNecklaceModifier(new SkinModifier(MESSY_TIE, MESSY_TIE,
+            state.addTieModifier(new SkinModifier(MESSY_TIE, MESSY_TIE,
                     0xFFFFFFFF, false));
 
             if (GarmentData.hasPrimaryColor(messyTie)) {
-                state.addNecklaceModifier(new SkinModifier(MESSY_TIE, MESSY_TIE,
+                state.addTieModifier(new SkinModifier(MESSY_TIE, MESSY_TIE,
                         primaryTint, false));
             }
         }
@@ -719,16 +946,21 @@ public class SkinModifierManager {
             ItemStack neckTie = StyleClothingApi.getSpecificItem(player, ModItems.TIE.get(), "necklace");
             int primaryTint = GarmentData.getPrimaryColor(neckTie, 0xFFFFFFFF);
 
-            state.addNecklaceModifier(new SkinModifier(TIE, TIE,
+            state.addTieModifier(new SkinModifier(TIE, TIE,
                     0xFFFFFFFF, false));
 
             if (GarmentData.hasPrimaryColor(neckTie)) {
-                state.addNecklaceModifier(new SkinModifier(TIE, TIE,
+                state.addTieModifier(new SkinModifier(TIE, TIE,
                         primaryTint, false));
             }
         }
 
 // PANTS
+        if (StyleClothingApi.hasSpecificItem(player, ModItems.KHAKI_PANTS.get(), "pants")) {
+            ResourceLocation base = garmentOverlay("khaki_pants");
+            state.addPantsModifier(new SkinModifier(base, base, 0xFFFFFFFF, true, PANTS_OUTER_HIDE));
+        }
+
         ItemStack jeans = StyleClothingApi.getSpecificItem(player, ModItems.JEANS.get(), "pants");
         if (!jeans.isEmpty()) {
             state.addPantsModifier(new SkinModifier(JEANS, JEANS,
@@ -797,7 +1029,72 @@ public class SkinModifierManager {
             }
         }
 
+        ItemStack leatherPants = StyleClothingApi.getSpecificItem(player, ModItems.LEATHER_PANTS.get(), "pants");
+        if (!leatherPants.isEmpty()) {
+            state.addPantsModifier(new SkinModifier(LEATHER_PANTS, LEATHER_PANTS,
+                    0xFFFFFFFF, true, PANTS_OUTER_HIDE));
+            if (GarmentData.hasPrimaryColor(leatherPants)) {
+                state.addPantsModifier(new SkinModifier(LEATHER_PANTS_DYE, LEATHER_PANTS_DYE,
+                        GarmentData.getPrimaryColor(leatherPants, 0xFFFFFFFF), true, PANTS_OUTER_HIDE));
+            }
+        }
+
+// BELT
+        ItemStack belt = StyleClothingApi.getSpecificItem(player,
+                stack -> BELT_OVERLAYS.contains(BuiltInRegistries.ITEM.getKey(stack.getItem())), "belt");
+        if (!belt.isEmpty()) {
+            ResourceLocation texture = BuiltInRegistries.ITEM.getKey(belt.getItem())
+                    .withPath(path -> "textures/entity/overlays/" + path + ".png");
+            state.addPantsCoveringModifier(new SkinModifier(texture, texture));
+            if (belt.is(ModItems.THIN_BELT_IRON.get()) && GarmentData.hasPrimaryColor(belt)) {
+                state.addPantsCoveringModifier(new SkinModifier(THIN_BELT_IRON_DYE, THIN_BELT_IRON_DYE,
+                        GarmentData.getPrimaryColor(belt, 0xFFFFFFFF), false));
+            }
+            if (belt.is(ModItems.SUSPENDERS.get())) {
+                if (GarmentData.hasPrimaryColor(belt)) {
+                    state.addPantsCoveringModifier(new SkinModifier(SUSPENDERS_DYE1, SUSPENDERS_DYE1,
+                            GarmentData.getPrimaryColor(belt, 0xFFFFFFFF), false));
+                }
+                if (GarmentData.hasSecondaryColor(belt)) {
+                    state.addPantsCoveringModifier(new SkinModifier(SUSPENDERS_DYE2, SUSPENDERS_DYE2,
+                            GarmentData.getSecondaryColor(belt, 0xFFFFFFFF), false));
+                }
+            }
+        }
+
 // BACK
+        if (StyleClothingApi.hasSpecificItem(player, ModItems.PUNKLIN_JACKET.get(), "back")) {
+            ResourceLocation texture = garmentOverlay("punklin_jacket");
+            state.addJacketModifier(new SkinModifier(texture, texture, 0xFFFFFFFF, true, JACKET_OUTER_HIDE));
+        }
+
+        ItemStack poncho = StyleClothingApi.getSpecificItem(player, ModItems.PONCHO.get(), "back");
+        if (!poncho.isEmpty()) {
+            EnumSet<SkinModifier.HideVanilla> ponchoHide = EnumSet.copyOf(JACKET_OUTER_HIDE);
+            ponchoHide.add(SkinModifier.HideVanilla.HAT);
+            state.addJacketModifier(new SkinModifier(PONCHO_WIDE, PONCHO_SLIM, 0xFFFFFFFF, true, ponchoHide));
+            if (GarmentData.hasPrimaryColor(poncho)) {
+                state.addJacketModifier(new SkinModifier(PONCHO_WIDE_DYE, PONCHO_SLIM_DYE,
+                        GarmentData.getPrimaryColor(poncho, 0xFFFFFFFF), true, ponchoHide));
+            }
+        }
+
+        ItemStack techwearPoncho = StyleClothingApi.getSpecificItem(player, ModItems.TECHWEAR_PONCHO.get(), "back");
+        if (!techwearPoncho.isEmpty()) {
+            EnumSet<SkinModifier.HideVanilla> ponchoHide = EnumSet.copyOf(JACKET_OUTER_HIDE);
+            ponchoHide.add(SkinModifier.HideVanilla.HAT);
+            state.addJacketModifier(new SkinModifier(TECHWEAR_PONCHO, TECHWEAR_PONCHO,
+                    0xFFFFFFFF, true, ponchoHide));
+            if (GarmentData.hasPrimaryColor(techwearPoncho)) {
+                state.addJacketModifier(new SkinModifier(TECHWEAR_PONCHO_DYE1, TECHWEAR_PONCHO_DYE1,
+                        GarmentData.getPrimaryColor(techwearPoncho, 0xFFFFFFFF), true, ponchoHide));
+            }
+            if (GarmentData.hasSecondaryColor(techwearPoncho)) {
+                state.addJacketModifier(new SkinModifier(TECHWEAR_PONCHO_DYE2, TECHWEAR_PONCHO_DYE2,
+                        GarmentData.getSecondaryColor(techwearPoncho, 0xFFFFFFFF), true, ponchoHide));
+            }
+        }
+
         ItemStack techwearJacket = StyleClothingApi.getSpecificItem(player, ModItems.TECHWEAR_JACKET.get(), "back");
         if (!techwearJacket.isEmpty()) {
             state.addJacketModifier(new SkinModifier(TECHWEAR_JACKET_WIDE, TECHWEAR_JACKET_SLIM,
@@ -1023,6 +1320,17 @@ public class SkinModifierManager {
         EnumSet<SkinModifier.OverlayPart> footwearParts = EnumSet.of(
                 SkinModifier.OverlayPart.LEFT_LEG, SkinModifier.OverlayPart.RIGHT_LEG,
                 SkinModifier.OverlayPart.LEFT_PANTS, SkinModifier.OverlayPart.RIGHT_PANTS);
+        ItemStack loafers = StyleClothingApi.getSpecificItem(player, ModItems.LOAFERS.get(), "feet");
+        if (!loafers.isEmpty()) {
+            ResourceLocation base = garmentOverlay("loafers");
+            state.addPantsCoveringModifier(SkinModifier.overlayOnly(base, base, 0xFFFFFFFF, footwearParts));
+            if (GarmentData.hasPrimaryColor(loafers)) {
+                ResourceLocation dye = garmentOverlay("loafers_dye");
+                state.addPantsCoveringModifier(SkinModifier.overlayOnly(dye, dye,
+                        GarmentData.getPrimaryColor(loafers, 0xFFFFFFFF), footwearParts));
+            }
+        }
+
         ItemStack sneakers = StyleClothingApi.getSpecificItem(player, ModItems.SNEAKERS.get(), "feet");
         if (!sneakers.isEmpty()) {
             state.addPantsCoveringModifier(SkinModifier.overlayOnly(SNEAKERS, SNEAKERS, 0xFFFFFFFF, footwearParts));
@@ -1092,6 +1400,21 @@ public class SkinModifierManager {
         return state;
     }
 
+    private static void addGloveLayer(SkinModifierState state, String name, String suffix, int color) {
+        state.addModifier(new GloveSkinModifier(
+                garmentOverlay(name + "_wide" + suffix), garmentOverlay(name + "_slim" + suffix), color));
+    }
+
+    private static void addHolowatchLayer(SkinModifierState state, boolean leftWrist, String suffix, int color) {
+        String wide = leftWrist ? "holowatch_left_wide" : "holowatch";
+        String slim = leftWrist ? "holowatch_left_slim" : "holowatch_right_slim";
+        state.addModifier(new BraceletSkinModifier(garmentOverlay(wide + suffix), garmentOverlay(slim + suffix), color, false));
+    }
+
+    private static ResourceLocation garmentOverlay(String textureName) {
+        return ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/" + textureName + ".png");
+    }
+
     private static void addDatapackClothing(LivingEntity entity, SkinModifierState state,
                                           EnumSet<SkinModifier.HideVanilla> bodyHide,
                                           EnumSet<SkinModifier.HideVanilla> jacketHide,
@@ -1117,6 +1440,8 @@ public class SkinModifierManager {
                 case "pants" -> state.addPantsModifier(new SkinModifier(wide, slim, -1, true, pantsHide));
                 case "head" -> state.addModifier(new SkinModifier(wide, slim, -1, true, headHide));
                 case "necklace" -> state.addNecklaceModifier(new SkinModifier(wide, slim));
+                case "bracelet" -> state.addModifier(new BraceletSkinModifier(wide, slim, definition.overJacket()));
+                case "hands" -> state.addModifier(new GloveSkinModifier(wide, slim, -1));
                 case "feet" -> state.addPantsCoveringModifier(new SkinModifier(wide, slim));
                 default -> state.addModifier(new SkinModifier(wide, slim));
             }

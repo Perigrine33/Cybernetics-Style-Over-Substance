@@ -18,14 +18,19 @@ public class ModCuriosDataProvider extends CuriosDataProvider {
 
     @Override
     public void generate(HolderLookup.Provider registries, ExistingFileHelper fileHelper) {
+        createEntities("punklins")
+                .addEntities(com.perigrine3.createcybernetics.entity.ModEntities.PUNKLIN.get())
+                .addSlots("back");
+
         createEntities("zombies")
                 .addEntities(EntityType.ZOMBIE, EntityType.SKELETON, com.perigrine3.createcybernetics.entity.ModEntities.CYBERZOMBIE.get(), com.perigrine3.createcybernetics.entity.ModEntities.CYBERSKELETON.get())
-                .addSlots("head", "necklace", "back", "body", "pants", "feet");
+                .addSlots("head", "face", "necklace", "back", "body", "pants", "feet");
 
         createEntities("player")
                 .addPlayer()
                 .addSlots(
                         "head",
+                        "face",
                         "necklace",
                         "back",
                         "bracelet",
@@ -43,6 +48,11 @@ public class ModCuriosDataProvider extends CuriosDataProvider {
         createSlot("head")
                 .size(1)
                 .order(40)
+                .icon(ResourceLocation.fromNamespaceAndPath("curios", "slot/empty_head_slot"));
+
+        createSlot("face")
+                .size(1)
+                .order(45)
                 .icon(ResourceLocation.fromNamespaceAndPath("curios", "slot/empty_head_slot"));
 
         createSlot("necklace")
@@ -66,7 +76,7 @@ public class ModCuriosDataProvider extends CuriosDataProvider {
                 .icon(ResourceLocation.fromNamespaceAndPath("curios", "slot/empty_hands_slot"));
 
         createSlot("bracelet")
-                .size(1)
+                .size(2)
                 .order(90)
                 .icon(ResourceLocation.fromNamespaceAndPath("curios", "slot/empty_bracelet_slot"));
 

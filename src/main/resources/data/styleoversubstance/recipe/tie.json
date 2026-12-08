@@ -3,11 +3,11 @@
   "accept_mirrored": true,
   "key": {
     "X": {
-      "item": "styleoversubstance:basic fabric"
+      "item": "styleoversubstance:basic_fabric"
     }
   },
   "pattern": [
-    " XX  ",
+    "  X  ",
     " X X ",
     " XX  ",
     " XX  ",

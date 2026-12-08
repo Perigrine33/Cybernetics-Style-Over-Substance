@@ -1,18 +1,18 @@
 {
   "values": [
-    "styleoversubstance:balaclava",
     "styleoversubstance:cap",
-    "styleoversubstance:visor1",
-    "styleoversubstance:glasses1",
-    "styleoversubstance:glasses2",
-    "styleoversubstance:monovisor",
     "styleoversubstance:gm08",
     "styleoversubstance:tb3",
     "styleoversubstance:maxtac_helmet",
     "styleoversubstance:trauma_team_helmet",
-    "styleoversubstance:oni_mask",
+    "styleoversubstance:bike_helmet",
     "styleoversubstance:netrunner_helm",
     "styleoversubstance:cowboy_hat",
-    "styleoversubstance:gunslinger_hat"
+    "styleoversubstance:gunslinger_hat",
+    "styleoversubstance:ushanka",
+    {
+      "id": "styleoversubstance:santa_hat",
+      "required": false
+    }
   ]
 }

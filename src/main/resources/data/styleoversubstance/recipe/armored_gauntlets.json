@@ -1,0 +1,13 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "pattern": [
+    "II II",
+    "LL LL",
+    " L L "
+  ],
+  "result": { "id": "styleoversubstance:armored_gauntlets", "count": 1 }
+}

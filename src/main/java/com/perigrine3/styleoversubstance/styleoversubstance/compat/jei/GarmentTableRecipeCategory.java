@@ -57,14 +57,19 @@ public class GarmentTableRecipeCategory implements IRecipeCategory<GarmentTableR
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GarmentTableRecipe recipe, IFocusGroup focuses) {
-        int recipeOffsetX = (5 - recipe.getWidth()) / 2;
-        int recipeOffsetY = (5 - recipe.getHeight()) / 2;
+        int recipeOffsetX = (GarmentTableRecipe.MAX_WIDTH - recipe.getWidth()) / 2;
+        int recipeOffsetY = (GarmentTableRecipe.MAX_HEIGHT - recipe.getHeight()) / 2;
 
-        for (int row = 0; row < recipe.getHeight(); row++) {
-            for (int column = 0; column < recipe.getWidth(); column++) {
-                if (recipe.getIngredient(column, row).isEmpty()) continue;
-
-                builder.addSlot(RecipeIngredientRole.INPUT, 5 + (column + recipeOffsetX) * 18, 1 + (row + recipeOffsetY) * 18).addIngredients(recipe.getIngredient(column, row));
+        // JEI transfers by input-slot index, so blank cells must keep their positions.
+        for (int row = 0; row < GarmentTableRecipe.MAX_HEIGHT; row++) {
+            for (int column = 0; column < GarmentTableRecipe.MAX_WIDTH; column++) {
+                var slot = builder.addInputSlot(5 + column * 18, 1 + row * 18);
+                int recipeColumn = column - recipeOffsetX;
+                int recipeRow = row - recipeOffsetY;
+                if (recipeColumn >= 0 && recipeColumn < recipe.getWidth()
+                        && recipeRow >= 0 && recipeRow < recipe.getHeight()) {
+                    slot.addIngredients(recipe.getIngredient(recipeColumn, recipeRow));
+                }
             }
         }
 

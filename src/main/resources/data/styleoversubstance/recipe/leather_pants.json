@@ -1,0 +1,13 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" }
+  },
+  "pattern": [
+    " LLL ",
+    " LLL ",
+    " L L ",
+    " L L "
+  ],
+  "result": { "id": "styleoversubstance:leather_pants", "count": 1 }
+}

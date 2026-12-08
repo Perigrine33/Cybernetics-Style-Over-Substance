@@ -2,7 +2,9 @@
   "type": "styleoversubstance:garment_table",
   "key": {
     "B": { "item": "styleoversubstance:basic_fabric" },
-    "S": { "item": "styleoversubstance:synthweave_fabric" }
+    "S": { "item": "styleoversubstance:synthweave_fabric" },
+    "P": { "item": "createcybernetics:plastic_sheet" },
+    "T": { "item": "createcybernetics:tar" }
   },
   "pattern": [
     "SB BS",

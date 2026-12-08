@@ -7,7 +7,9 @@ import com.perigrine3.styleoversubstance.styleoversubstance.client.colors.StyleI
 import com.perigrine3.styleoversubstance.styleoversubstance.component.ModDataComponents;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.ModMenuTypes;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.screen.GarmentTableScreen;
+import com.perigrine3.styleoversubstance.styleoversubstance.gui.screen.VisorScreen;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.ModCreativeModeTabs;
+import com.perigrine3.styleoversubstance.styleoversubstance.item.clothing.StyleClothingItem;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
 import com.perigrine3.styleoversubstance.styleoversubstance.network.ChemSkinColor;
 import com.perigrine3.styleoversubstance.styleoversubstance.recipe.ModRecipes;
@@ -40,6 +42,7 @@ public class Styleoversubstance {
         eventBus.addListener(this::addCreative);
 
         NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.addListener(StyleClothingItem::addWornModifiers);
 
         ModCreativeModeTabs.register(eventBus);
         ModItems.register(eventBus);
@@ -129,6 +132,9 @@ public class Styleoversubstance {
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
             event.register(ModMenuTypes.GARMENT_TABLE.get(), GarmentTableScreen::new);
+            event.register(ModMenuTypes.VISOR_GLASSES.get(), VisorScreen::new);
+            event.register(ModMenuTypes.MONOVISOR.get(), VisorScreen::new);
+            event.register(ModMenuTypes.NETRUNNER_HELM.get(), VisorScreen::new);
         }
 
         @SubscribeEvent

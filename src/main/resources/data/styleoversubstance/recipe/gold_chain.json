@@ -1,6 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "type": "styleoversubstance:garment_table",
   "key": {
     "G": { "item": "minecraft:gold_ingot" }
   },

@@ -5,6 +5,8 @@ import com.perigrine3.createcybernetics.client.skin.ExosuitArmorStandLayer;
 import com.perigrine3.createcybernetics.entity.ModEntities;
 import com.perigrine3.createcybernetics.entity.client.renderers.CyberskeletonRenderer;
 import com.perigrine3.createcybernetics.entity.client.renderers.CyberzombieRenderer;
+import com.perigrine3.createcybernetics.entity.client.renderers.JackedInPlayerBodyRenderer;
+import com.perigrine3.createcybernetics.entity.client.renderers.PunklinRenderer;
 import com.perigrine3.styleoversubstance.styleoversubstance.Styleoversubstance;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -43,6 +45,14 @@ public final class SkinLayerRegistration {
 
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
+        if (event.getRenderer(ModEntities.JACKED_IN_PLAYER_BODY.get()) instanceof JackedInPlayerBodyRenderer bodyRenderer) {
+            bodyRenderer.addLayer(new MobClothingLayer<>(bodyRenderer));
+        }
+
+        if (event.getRenderer(ModEntities.PUNKLIN.get()) instanceof PunklinRenderer punklinRenderer) {
+            punklinRenderer.addLayer(new MobClothingLayer<>(punklinRenderer));
+        }
+
         if (event.getRenderer(EntityType.ZOMBIE) instanceof ZombieRenderer zombieRenderer) {
             zombieRenderer.addLayer(new MobClothingLayer<>(zombieRenderer));
         }

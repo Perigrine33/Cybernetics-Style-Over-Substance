@@ -1,0 +1,15 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "F": { "item": "styleoversubstance:basic_fabric" }
+  },
+  "pattern": [
+    " L L ",
+    "LF FL",
+    "LL LL",
+    "     ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:loafers", "count": 1 }
+}

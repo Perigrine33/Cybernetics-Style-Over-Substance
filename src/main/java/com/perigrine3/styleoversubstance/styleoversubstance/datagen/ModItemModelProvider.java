@@ -3,6 +3,7 @@ package com.perigrine3.styleoversubstance.styleoversubstance.datagen;
 import com.perigrine3.styleoversubstance.styleoversubstance.Styleoversubstance;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -33,7 +34,8 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         basicItem(ModItems.SKINUPGRADES_PLASTICCASING.get());
         basicItem(ModItems.SKINUPGRADES_TECHHAIR.get());
-        basicItem(ModItems.SKINUPGRADES_SKINWATCH.get());
+        basicItem(ModItems.SKINUPGRADES_SKINWATCH.get())
+                .texture("layer1", ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "item/skinupgrades_skinwatch_dye"));
         basicItem(ModItems.SKINUPGRADES_CHEMSKIN.get());
 
         basicItem(ModItems.SCAVENGED_PLASTICCASING.get());

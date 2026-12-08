@@ -1,0 +1,14 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "S": { "item": "styleoversubstance:synthweave_fabric" },
+    "L": { "item": "styleoversubstance:leather_fabric" }
+  },
+  "pattern": [
+    " S S ",
+    "SSSSS",
+    "LSSSL",
+    "  L  "
+  ],
+  "result": { "id": "styleoversubstance:techwear_poncho", "count": 1 }
+}

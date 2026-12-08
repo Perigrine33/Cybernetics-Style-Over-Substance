@@ -8,7 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Optional;
 import java.util.Set;
 
-public record DatapackClothing(String slot, Optional<ResourceLocation> wideOverlay, Optional<ResourceLocation> slimOverlay) {
+public record DatapackClothing(String slot, Optional<ResourceLocation> wideOverlay, Optional<ResourceLocation> slimOverlay,
+                              boolean overJacket) {
     private static final Set<String> SLOTS = Set.of("head", "necklace", "back", "body", "pants", "feet",
             "hands", "bracelet", "ring", "belt", "charm", "bundle", "quiver");
 
@@ -17,6 +18,7 @@ public record DatapackClothing(String slot, Optional<ResourceLocation> wideOverl
                     ? DataResult.success(slot) : DataResult.error(() -> "Unsupported clothing slot: " + slot))
                     .fieldOf("slot").forGetter(DatapackClothing::slot),
             ResourceLocation.CODEC.optionalFieldOf("wide_overlay").forGetter(DatapackClothing::wideOverlay),
-            ResourceLocation.CODEC.optionalFieldOf("slim_overlay").forGetter(DatapackClothing::slimOverlay)
+            ResourceLocation.CODEC.optionalFieldOf("slim_overlay").forGetter(DatapackClothing::slimOverlay),
+            Codec.BOOL.optionalFieldOf("over_jacket", false).forGetter(DatapackClothing::overJacket)
     ).apply(instance, DatapackClothing::new));
 }

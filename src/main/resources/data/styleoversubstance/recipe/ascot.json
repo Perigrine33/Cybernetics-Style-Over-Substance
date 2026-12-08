@@ -1,0 +1,14 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "F": { "item": "styleoversubstance:basic_fabric" }
+  },
+  "pattern": [
+    "     ",
+    " FFF ",
+    "  F  ",
+    " F F ",
+    "     "
+  ],
+  "result": { "id": "styleoversubstance:ascot", "count": 1 }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "styleoversubstance:cyber_drip",
+  "display": {
+    "icon": {
+      "id": "styleoversubstance:techwear_jacket"
+    },
+    "title": {
+      "translate": "advancement.styleoversubstance.thrifting_is_fun.title"
+    },
+    "description": {
+      "translate": "advancement.styleoversubstance.thrifting_is_fun.description"
+    }
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

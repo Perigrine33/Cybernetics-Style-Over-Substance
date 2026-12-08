@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/techwear_poncho",
+    "layer1": "styleoversubstance:item/techwear_poncho_dye1",
+    "layer2": "styleoversubstance:item/techwear_poncho_dye2"
+  }
+}

@@ -4,6 +4,7 @@
   ],
   "slots": [
     "head",
+    "face",
     "necklace",
     "back",
     "bracelet",

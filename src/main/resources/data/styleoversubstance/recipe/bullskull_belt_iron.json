@@ -1,0 +1,16 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "M": { "item": "minecraft:iron_ingot" },
+    "B": { "item": "minecraft:bone" }
+  },
+  "pattern": [
+    "     ",
+    " LLL ",
+    " L L ",
+    " LML ",
+    "  B  "
+  ],
+  "result": { "id": "styleoversubstance:bullskull_belt_iron", "count": 1 }
+}

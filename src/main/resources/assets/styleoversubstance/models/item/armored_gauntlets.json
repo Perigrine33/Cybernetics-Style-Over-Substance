@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "styleoversubstance:item/armored_gauntlets",
+    "layer1": "styleoversubstance:item/armored_gauntlets_dye1",
+    "layer2": "styleoversubstance:item/armored_gauntlets_dye2"
+  }
+}
