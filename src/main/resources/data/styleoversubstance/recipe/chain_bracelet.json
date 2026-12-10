@@ -1,0 +1,15 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "C": { "item": "minecraft:chain" },
+    "T": { "item": "createcybernetics:titaniumnugget" }
+  },
+  "pattern": [
+    "  T  ",
+    " TCT ",
+    "TC CT",
+    " TCT ",
+    "  T  "
+  ],
+  "result": { "id": "styleoversubstance:chain_bracelet", "count": 1 }
+}

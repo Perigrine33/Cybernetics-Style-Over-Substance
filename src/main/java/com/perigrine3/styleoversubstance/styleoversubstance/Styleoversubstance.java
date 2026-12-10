@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.perigrine3.styleoversubstance.styleoversubstance.block.ModBlocks;
 import com.perigrine3.styleoversubstance.styleoversubstance.block.entity.ModBlockEntities;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.colors.StyleItemColors;
+import com.perigrine3.styleoversubstance.styleoversubstance.compat.cybernetics.ClothingSnapshot;
 import com.perigrine3.styleoversubstance.styleoversubstance.component.ModDataComponents;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.ModMenuTypes;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.screen.GarmentTableScreen;
@@ -52,6 +53,7 @@ public class Styleoversubstance {
         ModMenuTypes.register(eventBus);
         ModDataComponents.register(eventBus);
         ChemSkinColor.ATTACHMENTS.register(eventBus);
+        ClothingSnapshot.ATTACHMENTS.register(eventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }

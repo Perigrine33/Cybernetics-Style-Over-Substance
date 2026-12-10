@@ -126,9 +126,12 @@ dependencies {
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
 
     implementation "curse.maven:cybernetics-1430192:9701739"
-    //implementation "com.perigrine3.createcybernetics:createcybernetics:${cybernetics_version}"
+
+    implementation "curse.maven:female-gender-neoforge-481655:5579007"
+    implementation "curse.maven:corpse-316582:9289316"
 
 //SOFT DEPENDENCIES
+    compileOnly "curse.maven:female-gender-neoforge-481655:5579007"
     implementation "curse.maven:cybernetics-cyberchems-1520237:9530862"
 
     implementation "curse.maven:jei-238222:8527020"

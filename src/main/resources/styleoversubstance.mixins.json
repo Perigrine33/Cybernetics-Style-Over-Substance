@@ -4,7 +4,11 @@
   "package": "com.perigrine3.styleoversubstance.styleoversubstance.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ResultSlotMixin",
+    "CrafterBlockMixin",
     "JackedInPlayerBodyMixin",
+    "CorpseEntityMixin",
+    "HoloprojectorBlockEntityMixin",
     "CurioSlotMixin",
     "CuriosStackHandlerMixin",
     "PlayerEnergyCapacityMixin",
@@ -23,6 +27,8 @@
   ],
   "client": [
     "client.PlayerModelAccessor",
+    "client.CorpseRendererMixin",
+    "client.HoloprojectorRendererMixin",
     "client.VisorHudMixin",
     "client.VisorNavigationMixin",
     "client.VisorTrajectoryMixin",
@@ -39,6 +45,7 @@
     "client.CyberneticsSkinHighlightLayerMixin",
     "client.CyberneticsSkinLayerMixin",
     "client.CyberneticsSkinModifierManagerMixin",
+    "client.WildfireClothingLayerMixin",
     "client.SandevistanMirageTrailMixin",
     "client.CyberspaceColorConfigScreenMixin",
     "client.LivingEntityRendererMixin",

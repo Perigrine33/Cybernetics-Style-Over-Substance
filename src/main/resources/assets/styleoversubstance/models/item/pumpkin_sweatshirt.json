@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "styleoversubstance:item/pumpkin_sweatshirt"
+                 },
+    "parent":  "minecraft:item/generated"
+}

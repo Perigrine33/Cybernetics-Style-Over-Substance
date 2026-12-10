@@ -18,7 +18,7 @@
       "item": "createcybernetics:component_wiring"
     },
     "G": {
-      "tag": "createcybernetics:component_led"
+      "item": "createcybernetics:component_led"
     }
   },
   "pattern": [

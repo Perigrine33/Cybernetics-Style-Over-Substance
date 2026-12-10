@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.perigrine3.createcybernetics.client.render.CyberwareLimbHider;
 import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentData;
-import com.perigrine3.styleoversubstance.styleoversubstance.api.StyleClothingApi;
+import com.perigrine3.styleoversubstance.styleoversubstance.api.VisibleClothing;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.cyberware.skin.SkinWatchItem;
 import net.minecraft.client.Minecraft;
@@ -47,9 +47,8 @@ public final class SkinWatchLayer extends RenderLayer<AbstractClientPlayer, Play
     private static void renderWatches(AbstractClientPlayer player, PlayerModel<AbstractClientPlayer> model,
                                       PoseStack poseStack, MultiBufferSource buffer, ModelPart renderedArm) {
         boolean mainArmHasHolowatch = false;
-        for (var equipped : StyleClothingApi.findAll(player, ModItems.HOLOWATCH.get())) {
-            if (!equipped.slotIdentifier().equals("bracelet") || equipped.slotIndex() > 1) continue;
-            HumanoidArm wrist = equipped.slotIndex() == 0 ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
+        for (var equipped : VisibleClothing.forEntity(player).findAll(ModItems.HOLOWATCH.get())) {
+            HumanoidArm wrist = equipped.slotIndex() % 2 == 0 ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
             int color = GarmentData.getSecondaryColor(equipped.stack(), DEFAULT_DISPLAY_COLOR);
             renderWatch(player, model, poseStack, buffer, renderedArm, wrist, color, 7.0F);
             mainArmHasHolowatch |= wrist == player.getMainArm();

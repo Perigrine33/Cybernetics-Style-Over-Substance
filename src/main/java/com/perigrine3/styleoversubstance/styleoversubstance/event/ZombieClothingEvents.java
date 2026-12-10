@@ -10,6 +10,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
@@ -20,7 +21,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.event.CurioDropsEvent;
 
+import java.time.MonthDay;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,6 +48,7 @@ public final class ZombieClothingEvents {
         var random = mob.getRandom();
         if (random.nextFloat() < 0.65F) return;
 
+        MonthDay today = MonthDay.now(ZoneOffset.UTC);
         CuriosApi.getCuriosInventory(mob).ifPresent(inventory -> {
             List<ClothingSlot> available = new ArrayList<>();
             for (TagKey<Item> tag : CLOTHING_SLOTS) {
@@ -54,6 +59,7 @@ public final class ZombieClothingEvents {
                 List<Item> items = BuiltInRegistries.ITEM.getTag(tag).stream().flatMap(holders -> holders.stream())
                         .map(Holder::value)
                         .filter(item -> item instanceof IStyleClothingItem && item != ModItems.PUNKLIN_JACKET.get())
+                        .filter(item -> ModItems.isClothingInSeason(item, today))
                         .toList();
                 if (!items.isEmpty()) available.add(new ClothingSlot(identifier, items));
             }
@@ -66,6 +72,18 @@ public final class ZombieClothingEvents {
                 dyeGarment(garment, random);
                 inventory.setEquippedCurio(slot.identifier(), 0, garment);
             }
+        });
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void filterHolidayDrops(CurioDropsEvent event) {
+        if (!(event.getEntity() instanceof Mob)) return;
+
+        MonthDay today = MonthDay.now(ZoneOffset.UTC);
+        event.getDrops().removeIf(drop -> {
+            Item item = drop.getItem().getItem();
+            return !ModItems.isClothingInSeason(item, today)
+                    || !event.isRecentlyHit() && ModItems.isHolidayClothing(item);
         });
     }
 

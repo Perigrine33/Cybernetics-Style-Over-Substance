@@ -2,6 +2,8 @@ package com.perigrine3.styleoversubstance.styleoversubstance.compat.jei;
 
 import com.perigrine3.styleoversubstance.styleoversubstance.Styleoversubstance;
 import com.perigrine3.styleoversubstance.styleoversubstance.block.ModBlocks;
+import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
+import com.perigrine3.styleoversubstance.styleoversubstance.recipe.ThreadCraftingRecipe;
 import com.perigrine3.styleoversubstance.styleoversubstance.recipe.garment_table.GarmentTableRecipe;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -73,7 +75,9 @@ public class GarmentTableRecipeCategory implements IRecipeCategory<GarmentTableR
             }
         }
 
-        builder.addSlot(RecipeIngredientRole.INPUT, 104, 1).addItemStack(new ItemStack(Items.STRING));
+        builder.addSlot(RecipeIngredientRole.INPUT, 104, 1)
+                .addItemStack(new ItemStack(Items.STRING, ThreadCraftingRecipe.GARMENT_STRING_COST))
+                .addItemStack(new ItemStack(ModItems.THREAD_SPOOL.get()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 146, 37).addItemStack(recipe.getResult());
     }
 

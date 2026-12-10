@@ -6,7 +6,6 @@ import com.perigrine3.styleoversubstance.styleoversubstance.util.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
@@ -48,7 +47,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.COWBOY_HAT.get())
                 .add(ModItems.GUNSLINGER_HAT.get())
                 .add(ModItems.USHANKA.get())
-                .addOptional(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "santa_hat"));
+                .add(ModItems.SANTA_HAT.get());
 
         tag(ModTags.Items.FACE)
                 .add(ModItems.BALACLAVA.get())
@@ -74,6 +73,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.LABCOAT1.get())
                 .add(ModItems.LABCOAT2.get())
                 .add(ModItems.BAGGY_SWEATSHIRT.get())
+                .add(ModItems.PUMPKIN_SWEATSHIRT.get())
                 .add(ModItems.DENIM_JACKET.get())
                 .add(ModItems.SUIT_JACKET.get())
                 .add(ModItems.BOMBER_JACKET.get())
@@ -85,7 +85,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.PUNKLIN_JACKET.get());
 
         tag(ModTags.Items.BANGLE)
-                .add(ModItems.HOLOWATCH.get());
+                .add(ModItems.HOLOWATCH.get())
+                .add(ModItems.CHAIN_BRACELET.get());
 
         tag(ModTags.Items.BODY)
                 .add(ModItems.NETRUNNING_BODYSUIT.get())
@@ -94,6 +95,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.TRAUMA_TEAM_PADDED_ARMOR.get())
                 .add(ModItems.DRESS_SHIRT.get())
                 .add(ModItems.JUMPSUIT.get())
+                .add(ModItems.TURKEY_ONESIE.get())
                 .add(ModItems.TANK_TOP.get())
                 .add(ModItems.TSHIRT.get())
                 .add(ModItems.ARMORED_VEST.get())

@@ -18,6 +18,9 @@ public class ModRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<WaterBottleShapelessRecipe>> WATER_BOTTLE_SHAPELESS =
             RECIPE_SERIALIZERS.register("water_bottle_shapeless", WaterBottleShapelessRecipe.Serializer::new);
 
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ThreadCraftingRecipe>> THREAD_CRAFTING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("thread_crafting", ThreadCraftingRecipe.Serializer::new);
+
     public static final DeferredHolder<RecipeType<?>, RecipeType<GarmentTableRecipe>> GARMENT_TABLE_TYPE = RECIPE_TYPES.register("garment_table",
             () -> new RecipeType<GarmentTableRecipe>() {
                 @Override

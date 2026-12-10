@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.perigrine3.styleoversubstance.styleoversubstance.Styleoversubstance;
 import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentData;
-import com.perigrine3.styleoversubstance.styleoversubstance.api.StyleClothingApi;
+import com.perigrine3.styleoversubstance.styleoversubstance.api.VisibleClothing;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.model.attachments.*;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
 import net.minecraft.client.Minecraft;
@@ -233,48 +233,46 @@ public final class PlayerAttachmentManager {
     }
 
     private static PlayerAttachmentState addAttachments(LivingEntity player, PlayerAttachmentState state) {
-        ItemStack cap = StyleClothingApi.getSpecificItem(player, ModItems.CAP.get(), "head");
+        VisibleClothing clothing = VisibleClothing.forEntity(player);
+        ItemStack cap = clothing.get(ModItems.CAP.get(), "head");
         if (!cap.isEmpty()) {
             state.add(new CapAttachment(cap));
         }
 
-        ItemStack cowboyHat = StyleClothingApi.getSpecificItem(player, ModItems.COWBOY_HAT.get(), "head");
-        ModItems.SANTA_HAT.ifPresent(item -> {
-            ItemStack santaHat = StyleClothingApi.getSpecificItem(player, item.get(), "head");
-            if (!santaHat.isEmpty()) {
-                state.add(new SantaHatAttachment());
-            }
-        });
+        ItemStack cowboyHat = clothing.get(ModItems.COWBOY_HAT.get(), "head");
+        if (clothing.has(ModItems.SANTA_HAT.get(), "head")) {
+            state.add(new SantaHatAttachment());
+        }
         if (!cowboyHat.isEmpty()) {
             state.add(new HatAttachment(cowboyHat, cowboyHatModel(), "cowboy_hat"));
         }
 
-        ItemStack gunslingerHat = StyleClothingApi.getSpecificItem(player, ModItems.GUNSLINGER_HAT.get(), "head");
+        ItemStack gunslingerHat = clothing.get(ModItems.GUNSLINGER_HAT.get(), "head");
         if (!gunslingerHat.isEmpty()) {
             state.add(new HatAttachment(gunslingerHat, gunslingerHatModel(), "gunslinger_hat"));
         }
 
-        ItemStack visor1 = StyleClothingApi.getSpecificItem(player, ModItems.VISOR1.get(), "face");
+        ItemStack visor1 = clothing.get(ModItems.VISOR1.get(), "face");
         if (!visor1.isEmpty()) {
             state.add(new Visor1Attachment(visor1));
         }
 
-        ResolvedGlassesSource glassesSource = findGlassesSource(player);
+        ResolvedGlassesSource glassesSource = findGlassesSource(clothing);
         if (glassesSource != null) {
             state.add(new GlassesAttachment(glassesSource));
         }
 
-        ItemStack oniMask = StyleClothingApi.getSpecificItem(player, ModItems.ONI_MASK.get(), "face");
+        ItemStack oniMask = clothing.get(ModItems.ONI_MASK.get(), "face");
         if (!oniMask.isEmpty()) {
             state.add(new OniMaskAttachment(oniMask));
         }
 
-        ItemStack netrunnerHelm = StyleClothingApi.getSpecificItem(player, ModItems.NETRUNNER_HELM.get(), "head");
+        ItemStack netrunnerHelm = clothing.get(ModItems.NETRUNNER_HELM.get(), "head");
         if (!netrunnerHelm.isEmpty()) {
             state.add(new NetrunnerHelmAttachment(netrunnerHelm));
         }
 
-        ResolvedFunnelCollarSource funnelCollarSource = findFunnelCollarSource(player);
+        ResolvedFunnelCollarSource funnelCollarSource = findFunnelCollarSource(clothing);
         if (funnelCollarSource != null) {
             state.add(new FunnelCollarAttachment(funnelCollarSource));
         }
@@ -282,9 +280,9 @@ public final class PlayerAttachmentManager {
         return state;
     }
 
-    private static ResolvedGlassesSource findGlassesSource(LivingEntity player) {
+    private static ResolvedGlassesSource findGlassesSource(VisibleClothing clothing) {
         for (GlassesSource source : GLASSES_SOURCES) {
-            ItemStack stack = StyleClothingApi.getSpecificItem(player, source.item().get(), source.slot());
+            ItemStack stack = clothing.get(source.item().get(), source.slot());
 
             if (!stack.isEmpty()) {
                 return new ResolvedGlassesSource(stack.copyWithCount(1), source.texture(), source.dye1Texture());
@@ -294,9 +292,9 @@ public final class PlayerAttachmentManager {
         return null;
     }
 
-    private static ResolvedFunnelCollarSource findFunnelCollarSource(LivingEntity player) {
+    private static ResolvedFunnelCollarSource findFunnelCollarSource(VisibleClothing clothing) {
         for (FunnelCollarSource source : FUNNEL_COLLAR_SOURCES) {
-            ItemStack stack = StyleClothingApi.getSpecificItem(player, source.item().get(), source.slot());
+            ItemStack stack = clothing.get(source.item().get(), source.slot());
 
             if (!stack.isEmpty()) {
                 return new ResolvedFunnelCollarSource(stack.copyWithCount(1), source.undyedPrimaryTexture(), source.primaryDyeTexture(), source.undyedSecondaryHighlightTexture());

@@ -26,7 +26,7 @@ public final class SkinLayerHandler extends RenderLayer<AbstractClientPlayer, Pl
         this.overlayModel = overlayModel;
     }
 
-    private static boolean shouldRenderOverlaysFor(AbstractClientPlayer target) {
+    static boolean shouldRenderOverlaysFor(AbstractClientPlayer target) {
         Minecraft mc = Minecraft.getInstance();
         Entity camera = mc.getCameraEntity();
 

@@ -1,6 +1,7 @@
 package com.perigrine3.styleoversubstance.styleoversubstance.api;
 
 import com.perigrine3.styleoversubstance.styleoversubstance.item.ModItems;
+import com.perigrine3.styleoversubstance.styleoversubstance.util.ModTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +22,10 @@ public final class GarmentModules {
         return stack.is(ModItems.MODULE_LEDS.get()) || stack.is(ModItems.MODULE_BATTERY.get())
                 || stack.is(ModItems.MODULE_ARMOREDPLATING.get()) || stack.is(ModItems.MODULE_FIREPROOFGEL.get())
                 || stack.is(ModItems.MODULE_FARADAYTHREADING.get()) || stack.is(BRAINUPGRADES_RAMDECK.get());
+    }
+
+    public static boolean canInstall(ItemStack stack) {
+        return isModule(stack) || stack.is(ModTags.Items.CLOTHING_MODS);
     }
 
     public static int countInstalled(ItemStack garment, Item module) {

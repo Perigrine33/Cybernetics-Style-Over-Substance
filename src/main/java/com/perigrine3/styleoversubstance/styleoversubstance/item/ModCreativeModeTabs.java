@@ -22,6 +22,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.GARMENT_TABLE);
 
                         output.accept(ModItems.BASIC_FABRIC);
+                        output.accept(ModItems.THREAD_SPOOL);
                         output.accept(ModItems.DENIM_FABRIC);
                         output.accept(ModItems.LEATHER_FABRIC);
                         output.accept(ModItems.SYNTHWEAVE_FABRIC);
@@ -31,6 +32,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.MODULE_ARMOREDPLATING);
                         output.accept(ModItems.MODULE_FIREPROOFGEL);
                         output.accept(ModItems.MODULE_FARADAYTHREADING);
+                        output.accept(com.perigrine3.createcybernetics.item.ModItems.BRAINUPGRADES_RAMDECK);
 
                     }).build());
 
@@ -95,6 +97,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.GOLD_CHAIN);
                 //BRACELET
                         output.accept(ModItems.HOLOWATCH);
+                        output.accept(ModItems.CHAIN_BRACELET);
                 //HANDS
                         output.accept(ModItems.FINGERLESS_GLOVES);
                         output.accept(ModItems.ARMORED_GAUNTLETS);
@@ -123,8 +126,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.LEATHER_COMBAT_BOOTS);
                         output.accept(ModItems.LEATHER_HEELED_BOOTS);
                         output.accept(ModItems.LOAFERS);
-
-                        ModItems.holidayClothing().forEach(output::accept);
 
                     }).build());
 

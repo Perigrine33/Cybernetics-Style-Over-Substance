@@ -10,6 +10,7 @@ import com.perigrine3.styleoversubstance.styleoversubstance.item.cyberware.skin.
 import com.perigrine3.styleoversubstance.styleoversubstance.item.cyberware.skin.PlasticCasingItem;
 import com.perigrine3.styleoversubstance.styleoversubstance.item.cyberware.skin.SkinWatchItem;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -21,23 +22,23 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.time.Month;
-import java.time.YearMonth;
-import java.time.ZoneOffset;
-import java.util.ArrayList;
+import java.time.MonthDay;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Styleoversubstance.MODID);
-    private static final Month STARTUP_MONTH = YearMonth.now(ZoneOffset.UTC).getMonth();
-    private static final List<DeferredItem<?>> HOLIDAY_CLOTHING = new ArrayList<>();
+    private static final Map<ResourceLocation, Predicate<MonthDay>> HOLIDAY_SCHEDULES = new HashMap<>();
 
     public static final DeferredItem<Item> CUSTOM_CLOTHING = ITEMS.register("custom_clothing",
             () -> new DatapackClothingItem(new Item.Properties()));
 
 
 //BASIC ITEMS
+
     //FABRICS
     public static final DeferredItem<Item> BASIC_FABRIC = ITEMS.register("basic_fabric",
             () -> new Item(new Item.Properties()) {
@@ -95,11 +96,19 @@ public class ModItems {
                     tooltipComponents.add(Component.translatable("tooltip.styleoversubstance.clothing_module"));
                 }});
     //OTHER
+    public static final DeferredItem<Item> THREAD_SPOOL = ITEMS.register("thread_spool",
+            () -> new Item(new Item.Properties()) {
+                @Override
+                public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+                    tooltipComponents.add(Component.translatable("tooltip.styleoversubstance.thread_spool"));
+                }
+            });
 
 
 
-//HEAD
-    public static final Optional<DeferredItem<StyleClothingItem>> SANTA_HAT = registerHolidayClothing(Month.DECEMBER, "santa_hat",
+
+    //HEAD
+    public static final DeferredItem<StyleClothingItem> SANTA_HAT = registerHolidayClothingByMonth(Month.DECEMBER, "santa_hat",
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> CAP = ITEMS.register("cap",
             () -> new StyleClothingItem(new Item.Properties()));
@@ -160,6 +169,8 @@ public class ModItems {
 
 
 //BACK
+    public static final DeferredItem<StyleClothingItem> PUMPKIN_SWEATSHIRT = registerHolidayClothingByMonth(Month.OCTOBER, "pumpkin_sweatshirt",
+            () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> LEATHER_JACKET1 = ITEMS.register("leather_jacket1",
             () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> EMT_JACKET = ITEMS.register("emt_jacket",
@@ -198,6 +209,8 @@ public class ModItems {
             () -> new StyleClothingItem(new Item.Properties()));
 
 //BODY
+    public static final DeferredItem<StyleClothingItem> TURKEY_ONESIE = registerHolidayClothingByMonth(Month.NOVEMBER, "turkey_onesie",
+            () -> new StyleClothingItem(new Item.Properties()));
     public static final DeferredItem<Item> NETRUNNING_BODYSUIT = ITEMS.register("netrunning_bodysuit",
             () -> new StyleClothingItem(new Item.Properties(), "body", new StyleClothingItem.WornModifier(ModAttributes.RAM,
                             new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "netrunning_bodysuit_ram"), 4.0, AttributeModifier.Operation.ADD_VALUE)),
@@ -238,7 +251,9 @@ public class ModItems {
                     new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "armored_vest_armor"), 4.0, AttributeModifier.Operation.ADD_VALUE))));
 
 //BUNDLE
+
 //QUIVER
+
 //HANDS
     public static final DeferredItem<Item> FINGERLESS_GLOVES = ITEMS.register("fingerless_gloves",
             () -> new StyleClothingItem(new Item.Properties()));
@@ -246,6 +261,7 @@ public class ModItems {
             () -> new StyleClothingItem(new Item.Properties(), "hands", new StyleClothingItem.WornModifier(Attributes.ARMOR,
                     new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "armored_gauntlets_armor"), 1.0, AttributeModifier.Operation.ADD_VALUE))));
 //RING
+
 //BELT
     public static final DeferredItem<Item> RUGGED_METAL_BELT = ITEMS.register("rugged_metal_belt",
             () -> new StyleClothingItem(new Item.Properties()));
@@ -267,6 +283,7 @@ public class ModItems {
             () -> new StyleClothingItem(new Item.Properties()));
 
 //CHARM
+
 //PANTS
     public static final DeferredItem<Item> CAMO_PANTS = ITEMS.register("camo_pants",
             () -> new StyleClothingItem(new Item.Properties()));
@@ -402,23 +419,31 @@ public class ModItems {
 
 
 
-    /**
-     * Registers clothing for the specified UTC month at startup and adds it to the clothing tab.
-     * The returned handle is empty outside that month.
-     */
-    public static <T extends StyleClothingItem> Optional<DeferredItem<T>> registerHolidayClothing(
+    private static <T extends StyleClothingItem> DeferredItem<T> registerHolidayClothingByMonth(
             Month month, String name, Supplier<T> supplier) {
-        if (STARTUP_MONTH != month) {
-            return Optional.empty();
-        }
-
-        DeferredItem<T> item = ITEMS.register(name, supplier);
-        HOLIDAY_CLOTHING.add(item);
-        return Optional.of(item);
+        return registerHolidayClothingWithSchedule(name, supplier, date -> date.getMonth() == month);
     }
 
-    static List<DeferredItem<?>> holidayClothing() {
-        return List.copyOf(HOLIDAY_CLOTHING);
+    private static <T extends StyleClothingItem> DeferredItem<T> registerHolidayClothingByDay(
+            Month month, int day, String name, Supplier<T> supplier) {
+        MonthDay holiday = MonthDay.of(month, day);
+        return registerHolidayClothingWithSchedule(name, supplier, holiday::equals);
+    }
+
+    private static <T extends StyleClothingItem> DeferredItem<T> registerHolidayClothingWithSchedule(
+            String name, Supplier<T> supplier, Predicate<MonthDay> schedule) {
+        DeferredItem<T> item = ITEMS.register(name, supplier);
+        HOLIDAY_SCHEDULES.put(item.getId(), schedule);
+        return item;
+    }
+
+    public static boolean isHolidayClothing(Item item) {
+        return HOLIDAY_SCHEDULES.containsKey(BuiltInRegistries.ITEM.getKey(item));
+    }
+
+    public static boolean isClothingInSeason(Item item, MonthDay date) {
+        var schedule = HOLIDAY_SCHEDULES.get(BuiltInRegistries.ITEM.getKey(item));
+        return schedule == null || schedule.test(date);
     }
 
     public static <T extends Item> DeferredItem<T> registerIfLoaded(String modid, String name, Supplier<T> supplier) {

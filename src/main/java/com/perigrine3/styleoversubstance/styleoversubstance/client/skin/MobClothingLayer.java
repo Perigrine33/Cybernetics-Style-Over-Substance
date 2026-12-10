@@ -3,6 +3,7 @@ package com.perigrine3.styleoversubstance.styleoversubstance.client.skin;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.perigrine3.createcybernetics.entity.client.models.CyberskeletonModel;
 import com.perigrine3.createcybernetics.entity.client.models.CyberzombieModel;
+import com.perigrine3.styleoversubstance.styleoversubstance.api.VisibleClothing;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.model.PlayerAttachmentLayer;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.model.PlayerAttachmentManager;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.model.PlayerAttachmentState;
@@ -26,7 +27,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import top.theillusivec4.curios.api.CuriosApi;
 
 public final class MobClothingLayer<T extends Mob, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private final PlayerModel<T> wideClothingModel = createClothingModel(false);
@@ -50,10 +50,7 @@ public final class MobClothingLayer<T extends Mob, M extends EntityModel<T>> ext
                        float netHeadYaw, float headPitch) {
         var viewer = Minecraft.getInstance().getCameraEntity();
         if (viewer instanceof Player player ? mob.isInvisibleTo(player) : mob.isInvisible()) return;
-        if (mob instanceof BodyClothing body) {
-            if (body.styleoversubstance$getClothing().isEmpty()) return;
-        } else if (CuriosApi.getCuriosInventory(mob).map(inventory -> inventory.findFirstCurio(stack -> !stack.isEmpty()).isEmpty())
-                .orElse(true)) {
+        if (VisibleClothing.forEntity(mob).items().isEmpty()) {
             return;
         }
 

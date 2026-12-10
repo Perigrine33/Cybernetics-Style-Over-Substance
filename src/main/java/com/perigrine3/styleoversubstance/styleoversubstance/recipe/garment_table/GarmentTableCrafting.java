@@ -4,10 +4,10 @@ import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentData;
 import com.perigrine3.styleoversubstance.styleoversubstance.api.StyleClothingColorHelper;
 import com.perigrine3.styleoversubstance.styleoversubstance.block.entity.GarmentTableBlockEntity;
 import com.perigrine3.styleoversubstance.styleoversubstance.recipe.ModRecipes;
+import com.perigrine3.styleoversubstance.styleoversubstance.recipe.ThreadCraftingRecipe;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -47,7 +47,10 @@ public final class GarmentTableCrafting {
     private static ItemStack createConstructionResult(GarmentTableBlockEntity blockEntity, ServerLevel level) {
         ItemStackHandler inventory = blockEntity.getInventory();
 
-        if (!inventory.getStackInSlot(GarmentTableBlockEntity.STRING_SLOT).is(Items.STRING)) return ItemStack.EMPTY;
+        ItemStack thread = inventory.getStackInSlot(GarmentTableBlockEntity.STRING_SLOT);
+        if (!ThreadCraftingRecipe.isThread(thread) || thread.getCount() < ThreadCraftingRecipe.garmentThreadCost(thread)) {
+            return ItemStack.EMPTY;
+        }
 
         GarmentTableRecipeInput input = createRecipeInput(blockEntity);
         Optional<RecipeHolder<GarmentTableRecipe>> recipe = level.getRecipeManager().getRecipeFor(ModRecipes.GARMENT_TABLE_TYPE.get(), input, level);
@@ -80,7 +83,6 @@ public final class GarmentTableCrafting {
         boolean modifiersChanged = modifiersDiffer(existingGarment, getModifierStacks(blockEntity));
 
         if (!hasPrimaryDye && !hasSecondaryDye && !modifiersChanged) return ItemStack.EMPTY;
-        if (modifiersChanged && !inventory.getStackInSlot(GarmentTableBlockEntity.STRING_SLOT).is(Items.STRING)) return ItemStack.EMPTY;
 
         ItemStack result = existingGarment.copyWithCount(1);
 
@@ -121,7 +123,8 @@ public final class GarmentTableCrafting {
             }
         }
 
-        inventory.extractItem(GarmentTableBlockEntity.STRING_SLOT, 1, false);
+        ItemStack thread = inventory.getStackInSlot(GarmentTableBlockEntity.STRING_SLOT);
+        inventory.extractItem(GarmentTableBlockEntity.STRING_SLOT, ThreadCraftingRecipe.garmentThreadCost(thread), false);
         consumeDyes(inventory);
         consumeModifiers(inventory);
     }
@@ -140,7 +143,6 @@ public final class GarmentTableCrafting {
         consumeDyes(inventory);
 
         if (modifiersChanged) {
-            inventory.extractItem(GarmentTableBlockEntity.STRING_SLOT, 1, false);
             consumeModifiers(inventory);
         }
     }

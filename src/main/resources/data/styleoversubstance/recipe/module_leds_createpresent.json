@@ -15,7 +15,7 @@
       "item": "createcybernetics:component_wiring"
     },
     "G": {
-      "tag": "minecraft:glass_blocks"
+      "item": "minecraft:glass_blocks"
     }
   },
   "pattern": [

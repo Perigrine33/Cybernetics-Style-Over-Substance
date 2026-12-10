@@ -10,9 +10,6 @@
     "styleoversubstance:cowboy_hat",
     "styleoversubstance:gunslinger_hat",
     "styleoversubstance:ushanka",
-    {
-      "id": "styleoversubstance:santa_hat",
-      "required": false
-    }
+    "styleoversubstance:santa_hat"
   ]
 }

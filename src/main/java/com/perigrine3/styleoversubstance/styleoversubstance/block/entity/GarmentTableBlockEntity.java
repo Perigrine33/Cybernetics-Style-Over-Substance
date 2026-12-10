@@ -1,7 +1,8 @@
 package com.perigrine3.styleoversubstance.styleoversubstance.block.entity;
 
 import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentData;
-import com.perigrine3.styleoversubstance.styleoversubstance.util.ModTags;
+import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentModules;
+import com.perigrine3.styleoversubstance.styleoversubstance.recipe.ThreadCraftingRecipe;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.menu.GarmentTableMenu;
 import com.perigrine3.styleoversubstance.styleoversubstance.recipe.garment_table.GarmentTableCrafting;
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,9 +55,9 @@ public class GarmentTableBlockEntity extends BlockEntity implements MenuProvider
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             if (slot == OUTPUT_SLOT) return false;
-            if (slot == STRING_SLOT) return stack.is(Items.STRING);
+            if (slot == STRING_SLOT) return ThreadCraftingRecipe.isThread(stack);
             if (slot == PRIMARY_DYE_SLOT || slot == SECONDARY_DYE_SLOT) return stack.getItem() instanceof DyeItem;
-            if (slot >= MODIFIER_START && slot < MODIFIER_START + MODIFIER_COUNT) return stack.is(ModTags.Items.CLOTHING_MODS);
+            if (slot >= MODIFIER_START && slot < MODIFIER_START + MODIFIER_COUNT) return GarmentModules.canInstall(stack);
             if (slot < CRAFTING_COUNT && GarmentData.isGarment(stack) && GarmentData.hasModifiers(stack)) {
                 // Never accept a garment whose installed modules cannot all be displayed safely.
                 if (!displayedGarment.isEmpty()) return false;

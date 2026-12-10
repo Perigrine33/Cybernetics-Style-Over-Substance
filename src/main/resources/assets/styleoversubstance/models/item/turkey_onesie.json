@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "styleoversubstance:item/turkey_onesie"
+                 },
+    "parent":  "minecraft:item/generated"
+}

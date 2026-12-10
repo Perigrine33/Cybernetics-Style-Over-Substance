@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.Util;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -11,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiFunction;
 
 public final class SkinRenderTypes {
     private SkinRenderTypes() {}
@@ -61,6 +63,40 @@ public final class SkinRenderTypes {
                         RenderSystem.defaultBlendFunc();
                         RenderSystem.disableBlend();
                     });
+
+    enum WildfirePass {
+        COLOR,
+        GLINT,
+        EMISSIVE_TINTED
+    }
+
+    private static final BiFunction<ResourceLocation, WildfirePass, RenderType> WILDFIRE_OVERLAYS =
+            Util.memoize((texture, pass) -> {
+                var state = RenderType.CompositeState.builder()
+                        .setShaderState(RenderStateShard.RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
+                        .setTextureState(new RenderStateShard.TextureStateShard(texture, false, false))
+                        .setTransparencyState(pass == WildfirePass.EMISSIVE_TINTED
+                                ? CC_ADDITIVE_ALPHA : RenderStateShard.TRANSLUCENT_TRANSPARENCY)
+                        .setCullState(RenderStateShard.NO_CULL)
+                        .setLightmapState(RenderStateShard.LIGHTMAP)
+                        .setOverlayState(RenderStateShard.OVERLAY)
+                        .setLayeringState(RenderStateShard.POLYGON_OFFSET_LAYERING)
+                        .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST);
+
+                if (pass == WildfirePass.GLINT) {
+                    state.setTexturingState(RenderStateShard.GLINT_TEXTURING);
+                }
+                if (pass != WildfirePass.COLOR) {
+                    state.setWriteMaskState(RenderStateShard.COLOR_WRITE);
+                }
+
+                return RenderType.create("style_wildfire_clothing", DefaultVertexFormat.NEW_ENTITY,
+                        VertexFormat.Mode.QUADS, 1536, true, true, state.createCompositeState(true));
+            });
+
+    static RenderType wildfireOverlay(ResourceLocation texture, WildfirePass pass) {
+        return WILDFIRE_OVERLAYS.apply(texture, pass);
+    }
 
     public static RenderType emissiveTinted(ResourceLocation tex) {
         return EMISSIVE_TINTED_CACHE.computeIfAbsent(tex, t ->

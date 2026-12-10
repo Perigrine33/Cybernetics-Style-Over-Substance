@@ -2,12 +2,13 @@ package com.perigrine3.styleoversubstance.styleoversubstance.gui.menu;
 
 import com.perigrine3.styleoversubstance.styleoversubstance.block.ModBlocks;
 import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentData;
+import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentModules;
 import com.perigrine3.styleoversubstance.styleoversubstance.block.entity.GarmentTableBlockEntity;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.ModMenuTypes;
+import com.perigrine3.styleoversubstance.styleoversubstance.recipe.ThreadCraftingRecipe;
 import com.perigrine3.styleoversubstance.styleoversubstance.recipe.garment_table.GarmentTableCrafting;
 import com.perigrine3.styleoversubstance.styleoversubstance.event.ClothingAdvancements;
 import net.minecraft.server.level.ServerPlayer;
-import com.perigrine3.styleoversubstance.styleoversubstance.util.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,7 +18,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 public class GarmentTableMenu extends AbstractContainerMenu {
@@ -80,7 +80,7 @@ public class GarmentTableMenu extends AbstractContainerMenu {
         addSlot(new SlotItemHandler(blockEntity.getInventory(), STRING_SLOT, 147, 29) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.is(Items.STRING);
+                return ThreadCraftingRecipe.isThread(stack);
             }
         });
 
@@ -146,11 +146,11 @@ public class GarmentTableMenu extends AbstractContainerMenu {
             if (!moveItemStackTo(stack, PLAYER_INVENTORY_START, HOTBAR_END, true)) return ItemStack.EMPTY;
         } else if (index < BLOCK_SLOT_COUNT) {
             if (!moveItemStackTo(stack, PLAYER_INVENTORY_START, HOTBAR_END, false)) return ItemStack.EMPTY;
-        } else if (stack.is(ModTags.Items.CLOTHING_MODS)) {
+        } else if (GarmentModules.canInstall(stack)) {
             // Vanilla stops after filling one empty slot, so repeat for our single-item slots.
             while (!stack.isEmpty() && moveItemStackTo(stack, MODIFIER_START, MODIFIER_END, false)) {
             }
-        } else if (stack.is(Items.STRING)) {
+        } else if (ThreadCraftingRecipe.isThread(stack)) {
             if (!moveItemStackTo(stack, STRING_SLOT, STRING_SLOT + 1, false)) {
                 if (!moveItemStackTo(stack, CRAFTING_START, CRAFTING_END, false)) return ItemStack.EMPTY;
             }
