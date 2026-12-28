@@ -1,0 +1,15 @@
+{
+  "type": "styleoversubstance:garment_table",
+  "key": {
+    "L": { "item": "styleoversubstance:leather_fabric" },
+    "P": { "item": "createcybernetics:component_plating" }
+  },
+  "pattern": [
+    " F F ",
+    " FPF ",
+    "FPFPF",
+    "FPPPF",
+    " FFF "
+  ],
+  "result": { "id": "styleoversubstance:armored_vest", "count": 1 }
+}

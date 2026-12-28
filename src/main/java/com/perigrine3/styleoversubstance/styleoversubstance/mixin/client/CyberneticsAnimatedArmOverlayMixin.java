@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.perigrine3.createcybernetics.compat.playeranimator.PlayerAnimatorFirstPersonOverlayCompat;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.ClothingPixelMask;
 import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.SkinRenderTypes;
+import com.perigrine3.styleoversubstance.styleoversubstance.client.skin.StyleFirstPersonOverlayRender;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -34,6 +35,10 @@ abstract class CyberneticsAnimatedArmOverlayMixin {
             return;
         }
         styleoversubstance$withCoverage(player, () -> original.call(player, model, pose, buffer, light));
+        // Cybernetics can return early when the player only has clothing equipped.
+        if (model == null || pose == null || buffer == null) return;
+        StyleFirstPersonOverlayRender.render(player, HumanoidArm.RIGHT, model.rightArm, model.rightSleeve, pose, buffer, light);
+        StyleFirstPersonOverlayRender.render(player, HumanoidArm.LEFT, model.leftArm, model.leftSleeve, pose, buffer, light);
     }
 
     @WrapMethod(method = "renderVanillaFirstPersonArmOverlays")

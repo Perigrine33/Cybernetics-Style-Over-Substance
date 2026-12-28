@@ -20,7 +20,7 @@
 
   "pattern": [
     "     ",
-    "  s  ",
+    "  S  ",
     "XLCLX",
     "  L  ",
     "     "
@@ -28,6 +28,6 @@
 
   "result": {
     "count": 1,
-    "id": "createcybernetics:skinupgrades_plasticcasing"
+    "id": "styleoversubstance:skinupgrades_skinwatch"
   }
 }

@@ -1,6 +1,7 @@
 package com.perigrine3.styleoversubstance.styleoversubstance.recipe.garment_table;
 
 import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentData;
+import com.perigrine3.styleoversubstance.styleoversubstance.api.IStyleClothingItem;
 import com.perigrine3.styleoversubstance.styleoversubstance.api.StyleClothingColorHelper;
 import com.perigrine3.styleoversubstance.styleoversubstance.block.entity.GarmentTableBlockEntity;
 import com.perigrine3.styleoversubstance.styleoversubstance.recipe.ModRecipes;
@@ -37,11 +38,16 @@ public final class GarmentTableCrafting {
     private static ItemStack createResult(GarmentTableBlockEntity blockEntity, ServerLevel level) {
         ItemStack existingGarment = findExistingGarment(blockEntity);
 
-        if (!existingGarment.isEmpty()) {
-            return createExistingGarmentResult(blockEntity, existingGarment);
-        }
+        ItemStack result = existingGarment.isEmpty()
+                ? createConstructionResult(blockEntity, level)
+                : createExistingGarmentResult(blockEntity, existingGarment);
 
-        return createConstructionResult(blockEntity, level);
+        // Count occupied slots on the proposed garment, including previously installed modules.
+        if (result.getItem() instanceof IStyleClothingItem clothing) {
+            long occupied = GarmentData.getModifiers(result).stream().filter(stack -> !stack.isEmpty()).count();
+            if (occupied > clothing.getModSlots(result)) return ItemStack.EMPTY;
+        }
+        return result;
     }
 
     private static ItemStack createConstructionResult(GarmentTableBlockEntity blockEntity, ServerLevel level) {

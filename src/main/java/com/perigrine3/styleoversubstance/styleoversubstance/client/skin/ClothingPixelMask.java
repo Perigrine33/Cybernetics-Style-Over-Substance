@@ -35,6 +35,7 @@ public final class ClothingPixelMask {
     private static final Map<ResourceLocation, int[]> CLOTHING_ALPHA = new HashMap<>();
     private static final Map<MaskedTexture, ResourceLocation> MASKED_TEXTURES = new LinkedHashMap<>(16, 0.75F, true);
     private static final ArrayDeque<ResourceLocation> FREE_TEXTURE_IDS = new ArrayDeque<>();
+    private static final Map<ResourceLocation, ResourceLocation> TANK_TOP_DECALS = new HashMap<>();
     private static int nextTextureId;
 
     // The inner and outer cubes use matching unfolded faces at different atlas offsets.
@@ -50,7 +51,10 @@ public final class ClothingPixelMask {
     private ClothingPixelMask() {}
 
     public static BitSet forPlayer(AbstractClientPlayer player, PlayerSkin.Model model) {
-        SkinModifierState state = SkinModifierManager.getPlayerSkinState(player);
+        return forPlayer(player, model, SkinModifierManager.getPlayerSkinState(player));
+    }
+
+    public static BitSet forPlayer(AbstractClientPlayer player, PlayerSkin.Model model, SkinModifierState state) {
         return state == null ? new BitSet() : buildCoverage(player, model, state.getModifiers(), List.of(), false);
     }
 
@@ -209,18 +213,44 @@ public final class ClothingPixelMask {
 
     private static int[] readClothingAlpha(ResourceLocation texture) {
         try (NativeImage image = readTexture(texture)) {
-            int[] alpha = new int[SKIN_SIZE * SKIN_SIZE];
-            for (int y = 0; y < SKIN_SIZE; y++) {
-                for (int x = 0; x < SKIN_SIZE; x++) {
-                    int sourceX = (2 * x + 1) * image.getWidth() / (2 * SKIN_SIZE);
-                    int sourceY = (2 * y + 1) * image.getHeight() / (2 * SKIN_SIZE);
-                    alpha[index(x, y)] = image.getPixelRGBA(sourceX, sourceY) >>> 24;
-                }
-            }
-            return alpha;
+            return clothingAlpha(image);
         } catch (IOException ignored) {
             return new int[0];
         }
+    }
+
+    static ResourceLocation tankTopDecal(ResourceLocation decal) {
+        return TANK_TOP_DECALS.computeIfAbsent(decal, source -> {
+            try (NativeImage image = readTexture(source)) {
+                // Shift before masking so coverage and rendering use the same pixels.
+                int offset = 2 * image.getHeight() / SKIN_SIZE;
+                for (int y = image.getHeight() - 1; y >= 0; y--) {
+                    for (int x = 0; x < image.getWidth(); x++) {
+                        image.setPixelRGBA(x, y, y < offset ? 0 : image.getPixelRGBA(x, y - offset));
+                    }
+                }
+                ResourceLocation id = source.withPrefix("tank_top/");
+                CLOTHING_ALPHA.put(id, clothingAlpha(image));
+                NativeImage pixels = new NativeImage(image.getWidth(), image.getHeight(), false);
+                pixels.copyFrom(image);
+                Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(pixels));
+                return id;
+            } catch (IOException ignored) {
+                return source;
+            }
+        });
+    }
+
+    private static int[] clothingAlpha(NativeImage image) {
+        int[] alpha = new int[SKIN_SIZE * SKIN_SIZE];
+        for (int y = 0; y < SKIN_SIZE; y++) {
+            for (int x = 0; x < SKIN_SIZE; x++) {
+                int sourceX = (2 * x + 1) * image.getWidth() / (2 * SKIN_SIZE);
+                int sourceY = (2 * y + 1) * image.getHeight() / (2 * SKIN_SIZE);
+                alpha[index(x, y)] = image.getPixelRGBA(sourceX, sourceY) >>> 24;
+            }
+        }
+        return alpha;
     }
 
     private static ResourceLocation createMaskedTexture(MaskedTexture key) {
@@ -278,6 +308,10 @@ public final class ClothingPixelMask {
     @SubscribeEvent
     public static void registerReloadListener(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) manager -> {
+            TANK_TOP_DECALS.forEach((source, id) -> {
+                if (!source.equals(id)) Minecraft.getInstance().getTextureManager().release(id);
+            });
+            TANK_TOP_DECALS.clear();
             CLOTHING_ALPHA.clear();
             MASKED_TEXTURES.forEach(ClothingPixelMask::release);
             MASKED_TEXTURES.clear();

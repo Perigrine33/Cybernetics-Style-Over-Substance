@@ -46,7 +46,7 @@ public final class ZombieClothingEvents {
                 && type != ModEntities.CYBERZOMBIE.get() && type != ModEntities.CYBERSKELETON.get())) return;
 
         var random = mob.getRandom();
-        if (random.nextFloat() < 0.65F) return;
+        if (random.nextFloat() < 0.85F) return;
 
         MonthDay today = MonthDay.now(ZoneOffset.UTC);
         CuriosApi.getCuriosInventory(mob).ifPresent(inventory -> {

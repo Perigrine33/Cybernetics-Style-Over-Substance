@@ -151,7 +151,7 @@ public class SkinModifierManager {
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/tshirt_wide_dye.png");
     private static final ResourceLocation TSHIRT_SLIM_DYE =
             ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID, "textures/entity/overlays/tshirt_slim_dye.png");
-    private static final Map<Integer, ResourceLocation> TSHIRT_DECALS = Arrays.stream(DyeColor.values())
+    private static final Map<Integer, ResourceLocation> SHIRT_DECALS = Arrays.stream(DyeColor.values())
             .collect(Collectors.toUnmodifiableMap(color -> color.getTextureDiffuseColor() & 0xFFFFFF,
                     color -> ResourceLocation.fromNamespaceAndPath(Styleoversubstance.MODID,
                             "textures/entity/overlays/" + switch (color) {
@@ -731,12 +731,7 @@ public class SkinModifierManager {
                 state.addModifier(new BodysuitSkinModifier(TSHIRT_WIDE_DYE, TSHIRT_SLIM_DYE,
                         GarmentData.getPrimaryColor(tshirt, 0xFFFFFFFF), true, JACKET_OUTER_HIDE));
             }
-            if (GarmentData.hasSecondaryColor(tshirt)) {
-                ResourceLocation decal = TSHIRT_DECALS.get(GarmentData.getSecondaryColor(tshirt, 0) & 0xFFFFFF);
-                if (decal != null) {
-                    state.addModifier(new BodysuitSkinModifier(decal, decal, 0xFFFFFFFF, true, JACKET_OUTER_HIDE));
-                }
-            }
+            addShirtDecal(state, tshirt, JACKET_OUTER_HIDE, false);
         }
 
         ItemStack tankTop = clothing.get(ModItems.TANK_TOP.get(), "body");
@@ -749,6 +744,7 @@ public class SkinModifierManager {
                 state.addModifier(new BodysuitSkinModifier(TANK_TOP_DYE, TANK_TOP_DYE,
                         primaryTint, true, TORSO_OUTER_HIDE));
             }
+            addShirtDecal(state, tankTop, TORSO_OUTER_HIDE, true);
         }
 
         ItemStack armoredVest = clothing.get(ModItems.ARMORED_VEST.get(), "body");
@@ -1414,6 +1410,15 @@ public class SkinModifierManager {
 
         addDatapackClothing(clothing, state, BODY_ONLY_OUTER_HIDE, JACKET_OUTER_HIDE, PANTS_OUTER_HIDE, HEAD_OUTER_HIDE);
         return state;
+    }
+
+    private static void addShirtDecal(SkinModifierState state, ItemStack shirt,
+                                      EnumSet<SkinModifier.HideVanilla> hideMask, boolean tankTop) {
+        if (!GarmentData.hasSecondaryColor(shirt)) return;
+        ResourceLocation decal = SHIRT_DECALS.get(GarmentData.getSecondaryColor(shirt, 0) & 0xFFFFFF);
+        if (decal == null) return;
+        if (tankTop) decal = ClothingPixelMask.tankTopDecal(decal);
+        state.addModifier(new BodysuitSkinModifier(decal, decal, 0xFFFFFFFF, true, hideMask));
     }
 
     private static void addGloveLayer(SkinModifierState state, String name, String suffix, int color) {

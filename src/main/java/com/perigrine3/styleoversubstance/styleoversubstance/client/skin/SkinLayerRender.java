@@ -90,7 +90,7 @@ public final class SkinLayerRender {
                 }
             }
 
-            boolean hideVanillaSleeve = shouldHideVanillaSleeve(state, arm);
+            boolean hideVanillaSleeve = state.hidesVanillaSleeve(arm);
             boolean vanillaSleeveEnabled = isSleeveEnabled(player, arm);
 
             FirstPersonArmRenderRequest request =
@@ -314,14 +314,6 @@ public final class SkinLayerRender {
 
                 poseStack.popPose();
             }
-        }
-
-        private static boolean shouldHideVanillaSleeve(SkinModifierState state, HumanoidArm arm) {
-            var hide = state.getHideMask();
-
-            return arm == HumanoidArm.RIGHT
-                    ? hide.contains(SkinModifier.HideVanilla.RIGHT_SLEEVE)
-                    : hide.contains(SkinModifier.HideVanilla.LEFT_SLEEVE);
         }
 
         private static boolean isSleeveEnabled(AbstractClientPlayer player, HumanoidArm arm) {

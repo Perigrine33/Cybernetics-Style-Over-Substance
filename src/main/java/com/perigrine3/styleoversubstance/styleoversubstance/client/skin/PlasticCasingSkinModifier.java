@@ -22,12 +22,12 @@ public final class PlasticCasingSkinModifier extends SkinModifier {
     }
 
     public static void renderHand(AbstractClientPlayer player, PoseStack poseStack, MultiBufferSource buffer,
-                                  int light, ModelPart arm, ModelPart sleeve) {
+                                  int light, ModelPart arm, ModelPart sleeve, boolean drawSleeve) {
         if (player.isInvisible() || !isInstalled(PlayerCyberwareData.getForVisual(player, player.registryAccess()))) return;
 
         var vertices = buffer.getBuffer(SkinRenderTypes.plasticCasingGloss(player.getSkin().texture()));
         arm.render(poseStack, vertices, light, OverlayTexture.NO_OVERLAY);
-        sleeve.render(poseStack, vertices, light, OverlayTexture.NO_OVERLAY);
+        if (drawSleeve) sleeve.render(poseStack, vertices, light, OverlayTexture.NO_OVERLAY);
     }
 
     @Override

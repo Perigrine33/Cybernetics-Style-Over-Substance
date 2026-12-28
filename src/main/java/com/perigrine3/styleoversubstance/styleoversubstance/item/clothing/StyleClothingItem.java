@@ -21,6 +21,7 @@ import java.util.List;
 
 public class StyleClothingItem extends Item implements IStyleClothingItem {
     private final String attributeSlot;
+    private final int modSlots;
     private final List<WornModifier> wornModifiers;
 
     public StyleClothingItem(Properties properties) {
@@ -28,9 +29,26 @@ public class StyleClothingItem extends Item implements IStyleClothingItem {
     }
 
     public StyleClothingItem(Properties properties, String curiosSlot, WornModifier... wornModifiers) {
+        this(properties, GarmentData.MODIFIER_SLOT_COUNT, curiosSlot, wornModifiers);
+    }
+
+    public StyleClothingItem(Properties properties, int modSlots) {
+        this(properties, modSlots, "");
+    }
+
+    public StyleClothingItem(Properties properties, int modSlots, String curiosSlot, WornModifier... wornModifiers) {
         super(properties);
+        if (modSlots < 0 || modSlots > GarmentData.MODIFIER_SLOT_COUNT) {
+            throw new IllegalArgumentException("Clothing mod slots must be between 0 and 4");
+        }
+        this.modSlots = modSlots;
         this.attributeSlot = curiosSlot;
         this.wornModifiers = List.of(wornModifiers);
+    }
+
+    @Override
+    public int getModSlots(ItemStack stack) {
+        return modSlots;
     }
 
     public static void addWornModifiers(CurioAttributeModifierEvent event) {

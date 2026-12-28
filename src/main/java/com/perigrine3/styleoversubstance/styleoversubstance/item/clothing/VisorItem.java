@@ -1,5 +1,6 @@
 package com.perigrine3.styleoversubstance.styleoversubstance.item.clothing;
 
+import com.perigrine3.styleoversubstance.styleoversubstance.api.GarmentData;
 import com.perigrine3.styleoversubstance.styleoversubstance.component.ModDataComponents;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.menu.VisorMenu;
 import com.perigrine3.styleoversubstance.styleoversubstance.gui.menu.VisorMenu.Layout;
@@ -20,7 +21,11 @@ public final class VisorItem extends StyleClothingItem {
     private final Layout layout;
 
     public VisorItem(Properties properties, Layout layout, WornModifier... modifiers) {
-        super(properties, layout.equipmentSlot(), modifiers);
+        this(properties, GarmentData.MODIFIER_SLOT_COUNT, layout, modifiers);
+    }
+
+    public VisorItem(Properties properties, int modSlots, Layout layout, WornModifier... modifiers) {
+        super(properties, modSlots, layout.equipmentSlot(), modifiers);
         this.layout = layout;
     }
 

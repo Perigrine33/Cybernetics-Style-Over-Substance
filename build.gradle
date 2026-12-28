@@ -135,6 +135,14 @@ dependencies {
     implementation "curse.maven:cybernetics-cyberchems-1520237:9530862"
 
     implementation "curse.maven:jei-238222:8527020"
+
+//TESTING
+    implementation "curse.maven:vics-point-blank-961053:8855569"
+    implementation "curse.maven:geckolib-388172:9939003"
+
+    implementation "curse.maven:better-combat-by-daedelus-639842:8430183"
+    implementation "curse.maven:playeranimator-658587:7389814"
+    implementation "curse.maven:cloth-config-348521:10271212"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

@@ -26,6 +26,7 @@
     "MobGoalSelectorAccessor"
   ],
   "client": [
+    "client.JeiCategoryOrderMixin",
     "client.PlayerModelAccessor",
     "client.CorpseRendererMixin",
     "client.HoloprojectorRendererMixin",
@@ -42,6 +43,8 @@
     "client.CyberneticsFirstPersonHighlightMixin",
     "client.CyberneticsFirstPersonSkinMixin",
     "client.CyberneticsAnimatedArmOverlayMixin",
+    "client.CyberneticsPointBlankOverlayMixin",
+    "client.PointBlankArmMixin",
     "client.CyberneticsSkinHighlightLayerMixin",
     "client.CyberneticsSkinLayerMixin",
     "client.CyberneticsSkinModifierManagerMixin",
